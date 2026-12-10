@@ -80,11 +80,31 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<MentionsLegales />` | Mentions légales générées automatiquement | Informations |
 | `<BoutonAppel />` | Bouton d'appel et WhatsApp flottants sur mobile (dans le Layout) | Informations |
 | `<BandeauCookies />` | Bandeau RGPD (dans le Layout) | — |
+| `<DerniersArticles nombre={3} categorie="…" />` | Les derniers articles du blog (ex. sur l'accueil) | Articles du blog |
 | `<Header />`, `<Footer />` | En-tête (menu, logo, téléphone), pied de page (coordonnées, horaires, réseaux) | Informations (logo), Menus, Réglages (nom du site) |
 
 Props communes à la plupart : `fond="defaut" | "alterne" | "accent"` et `id="ancre"` (pour un lien `#ancre`).
 
 ---
+
+## Le module blog
+
+| Adresse | Contenu |
+|---|---|
+| `/blog` | Liste des articles (9 par page, du plus récent au plus ancien), filtres par catégorie |
+| `/blog/<article>` | Un article : image à la une, contenu, étiquettes, boutons de partage |
+| `/blog/categorie/<slug>` | Articles d'une catégorie (indexée par Google) |
+| `/blog/etiquette/<slug>` | Articles d'une étiquette (**exclue de Google par défaut** : `INDEXER_ETIQUETTES` dans le fichier de la page) |
+| `/blog/rss.xml` | Flux RSS |
+
+Dans l'admin : **Articles du blog** (titre, extrait, image à la une, contenu, catégories, étiquettes, SEO, date de publication programmable), **Catégories du blog**, **Étiquettes du blog**.
+
+Dans le contenu d'un article, le client tape `/` pour insérer :
+- une **image** ;
+- une **vidéo YouTube ou Vimeo** (bloc *Iframe*, coller le lien) : elle ne se charge qu'après accord du visiteur (composant `VideoExterne.astro`) ;
+- des **boutons** (bloc *Boutons*, ex. « Demander un devis ») : style du site (composant `BoutonsArticle.astro`).
+
+Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
 
 ## Ce que le client peut modifier
 
@@ -132,11 +152,14 @@ Créer une fiche dans « Textes de page » (ex. identifiant `services-intro`), p
 
 Pour un module agenda, réservation, devis…
 
-1. Créer `src/modules/<id>/module.json` avec `{ "id", "label", "description", "dependsOn": ["core"], "components": ["Agenda.astro"] }`.
+1. Créer `src/modules/<id>/module.json` avec `{ "id", "label", "description", "dependsOn": ["core"], "components": ["Agenda.astro"], "pages": ["agenda"] }`.
+   `pages` liste les pages propres au module (fichiers ou dossiers de `src/pages/`), supprimées par `forge remove`.
 2. Déclarer ses rubriques dans `seed.json` (`collections`, `content`). Format : https://docs.emdashcms.com
 3. Écrire la lecture des données dans `data.ts`, en s'appuyant sur `getListe()` et `getFiche()` de `src/lib/contenus.ts`.
 4. Créer le composant `src/components/Agenda.astro`.
 5. Si le module a besoin de formulaires, les déclarer dans `forms/<slug>.json`.
+   S'il a des pages à faire connaître à Google, exporter `sitemapUrls()` depuis `sitemap.ts` (voir le module blog).
+   Pour ajouter un lien au menu, déclarer dans `seed.json` un menu `primary` avec ses `items` : il est fusionné avec le menu existant.
 6. Ajouter le module dans `forge.config.json`, puis lancer `pnpm forge init`.
 
 ---

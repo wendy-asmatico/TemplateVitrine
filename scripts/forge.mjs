@@ -71,8 +71,14 @@ function buildSeed() {
 	for (const m of modules) {
 		const s = m.seed;
 		Object.assign(seed.settings, s.settings ?? {});
-		for (const key of ["blockTypes", "collections", "taxonomies", "menus", "widgetAreas", "sections"]) {
+		for (const key of ["blockTypes", "collections", "taxonomies", "widgetAreas", "sections"]) {
 			if (s[key]) seed[key].push(...s[key]);
+		}
+		// Menus fusionnés par nom : un module peut ajouter des liens à un menu existant
+		for (const menu of s.menus ?? []) {
+			const existing = seed.menus.find((m) => m.name === menu.name);
+			if (existing) existing.items.push(...(menu.items ?? []));
+			else seed.menus.push(structuredClone(menu));
 		}
 		for (const [col, entries] of Object.entries(s.content ?? {})) {
 			(seed.content[col] ??= []).push(...entries);
@@ -103,6 +109,7 @@ function list() {
 		console.log(`  ${m.meta.required ? "■" : "□"} ${m.id.padEnd(13)} ${m.meta.label}${m.meta.required ? " (obligatoire)" : ""}`);
 		console.log(`      ${m.meta.description}`);
 		if (comps.length) console.log(`      composants : ${comps.map((c) => `<${c} />`).join(" ")}`);
+		if (m.meta.pages?.length) console.log(`      pages : ${m.meta.pages.map((p) => `src/pages/${p}`).join(", ")}`);
 	}
 	console.log("");
 }
@@ -129,6 +136,13 @@ function remove(ids) {
 				rmSync(path);
 				removedComponents.push(file);
 				log(`composant src/components/${file} supprimé`);
+			}
+		}
+		for (const page of m.meta.pages ?? []) {
+			const path = join(ROOT, "src/pages", page);
+			if (existsSync(path)) {
+				rmSync(path, { recursive: true, force: true });
+				log(`page(s) src/pages/${page} supprimée(s)`);
 			}
 		}
 		rmSync(m.dir, { recursive: true, force: true });
