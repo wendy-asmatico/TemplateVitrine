@@ -82,9 +82,19 @@
 				},
 				{
 					"slug": "description",
-					"label": "Description courte",
+					"label": "Petite description (2 à 3 lignes)",
 					"type": "text",
 					"searchable": true
+				},
+				{
+					"slug": "prix",
+					"label": "Prix (ex. « 60 € », « À partir de 45 € », « Sur devis ») — vide = non affiché",
+					"type": "string"
+				},
+				{
+					"slug": "duree",
+					"label": "Durée (ex. « 1 h », « 45 min », « 1 h 30 ») — vide = non affichée",
+					"type": "string"
 				},
 				{
 					"slug": "image",
@@ -317,7 +327,9 @@
 					"title": "Agencement intérieur",
 					"description": "Dressings, placards, bibliothèques et rangements sur mesure.",
 					"accueil": true,
-					"ordre": 1
+					"ordre": 1,
+					"prix": "À partir de 1 500 €",
+					"duree": "4 à 6 semaines"
 				}
 			},
 			{
@@ -328,7 +340,9 @@
 					"title": "Cuisines",
 					"description": "Conception et fabrication de cuisines en bois massif ou plaqué.",
 					"accueil": true,
-					"ordre": 2
+					"ordre": 2,
+					"prix": "Sur devis",
+					"duree": ""
 				}
 			},
 			{
@@ -339,7 +353,9 @@
 					"title": "Escaliers",
 					"description": "Escaliers droits, quart tournant ou suspendus, adaptés à votre espace.",
 					"accueil": true,
-					"ordre": 3
+					"ordre": 3,
+					"prix": "À partir de 3 000 €",
+					"duree": "2 à 3 semaines"
 				}
 			},
 			{
@@ -350,7 +366,9 @@
 					"title": "Portes et fenêtres",
 					"description": "Menuiseries intérieures et extérieures en bois.",
 					"accueil": false,
-					"ordre": 4
+					"ordre": 4,
+					"prix": "",
+					"duree": ""
 				}
 			},
 			{
@@ -361,7 +379,9 @@
 					"title": "Aménagement de commerces",
 					"description": "Comptoirs, présentoirs, mobilier de boutique.",
 					"accueil": false,
-					"ordre": 5
+					"ordre": 5,
+					"prix": "",
+					"duree": ""
 				}
 			},
 			{
@@ -372,7 +392,9 @@
 					"title": "Restauration",
 					"description": "Remise en état de meubles anciens.",
 					"accueil": false,
-					"ordre": 6
+					"ordre": 6,
+					"prix": "",
+					"duree": ""
 				}
 			}
 		],
