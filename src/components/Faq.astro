@@ -5,13 +5,17 @@
  *   <Faq titre="Questions fréquentes" />            ← toutes les questions
  *   <Faq titre="…" rubrique="services" />            ← seulement la rubrique « services »
  */
+import { getSection } from "../lib/sections";
 import { toParagraphs } from "../lib/text";
 import { getFaq } from "../modules/sections/data";
 import Section from "./ui/Section.astro";
 import Icon from "./ui/Icon.astro";
-interface Props { titre?: string; rubrique?: string; fond?: string; id?: string }
-const { titre, rubrique, fond, id } = Astro.props;
+interface Props { titre?: string; rubrique?: string; fond?: string; id?: string; section?: string }
+const { titre: titreCode, rubrique, fond, id, section } = Astro.props;
 const questions = await getFaq(rubrique);
+const r = await getSection(section);
+const titre = r.titre ?? titreCode;
+
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "FAQPage",
@@ -21,8 +25,10 @@ const jsonLd = {
 
 {
 	questions.length > 0 && (
-		<Section fond={fond} anchor={id} largeur="etroit">
+		<Section fond={fond} anchor={id} largeur="etroit" reglage={r}>
+			{r.surtitre && <p class="mb-3 text-sm font-semibold tracking-wider text-primaire uppercase">{r.surtitre}</p>}
 			{titre && <h2 class="mb-10 text-3xl md:text-4xl">{titre}</h2>}
+			{r.intro && <p class="-mt-6 mb-10 text-lg opacity-80">{r.intro}</p>}
 			<div class="divide-y divide-bordure border-y border-bordure">
 				{questions.map((q) => (
 					<details class="group py-5">

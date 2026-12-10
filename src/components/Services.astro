@@ -4,24 +4,27 @@
  * Contenu : admin › Services (le client ajoute / retire / réordonne).
  *   <Services titre="Ce que nous faisons" accueil />   ← accueil = seulement ceux cochés pour l'accueil
  */
+import { getSection } from "../lib/sections";
 import { Image } from "emdash/ui";
 import { toParagraphs } from "../lib/text";
 import { getServices } from "../modules/sections/data";
 import Section from "./ui/Section.astro";
 import SectionHeader from "./ui/SectionHeader.astro";
 import Button from "./ui/Button.astro";
-interface Props { titre?: string; intro?: string; accueil?: boolean; lienTout?: string; fond?: string; id?: string }
-const { titre, intro, accueil, lienTout, fond, id } = Astro.props;
+interface Props { titre?: string; intro?: string; accueil?: boolean; lienTout?: string; fond?: string; id?: string; section?: string }
+const { titre, intro, accueil, lienTout, fond, id, section } = Astro.props;
 const services = await getServices({ accueil });
+const r = await getSection(section);
+
 ---
 
 {
 	services.length > 0 && (
-		<Section fond={fond} anchor={id}>
-			<SectionHeader titre={titre} intro={intro} />
+		<Section fond={fond} anchor={id} reglage={r}>
+			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} />
 			<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
 				{services.map((s) => (
-					<li class="flex flex-col overflow-hidden rounded-carte border border-bordure bg-fond text-texte">
+					<li class="flex flex-col overflow-hidden rounded-carte border border-bordure carte">
 						{s.image && <Image image={s.image} class="aspect-[16/10] w-full object-cover" />}
 						<div class="p-7">
 							<h3 class="text-xl">{s.title}</h3>

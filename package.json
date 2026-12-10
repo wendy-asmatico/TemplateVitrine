@@ -20,6 +20,7 @@
   "dependencies": {
     "@astrojs/node": "^11.1.15",
     "@astrojs/react": "^7.1.9",
+    "@emdash-cms/plugin-color": "0.2.1",
     "@emdash-cms/plugin-forms": "^0.2.16",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
@@ -30,11 +31,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@cloudflare/workers-types": "^5.20261207.1",
-    "typescript": "^7.0.2",
-    "wrangler": "^4.172.1",
     "@astrojs/cloudflare": "^14.4.10",
-    "@emdash-cms/cloudflare": "^1.7.1"
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "@emdash-cms/cloudflare": "^1.7.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.172.1"
   },
   "packageManager": "pnpm@11.29.0",
   "engines": {

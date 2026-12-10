@@ -4,20 +4,23 @@
  * Contenu : admin › Équipe.
  *   <Equipe titre="L'équipe" />
  */
+import { getSection } from "../lib/sections";
 import { Image } from "emdash/ui";
 import { toParagraphs } from "../lib/text";
 import { getEquipe } from "../modules/sections/data";
 import Section from "./ui/Section.astro";
 import SectionHeader from "./ui/SectionHeader.astro";
-interface Props { titre?: string; intro?: string; fond?: string; id?: string }
-const { titre, intro, fond, id } = Astro.props;
+interface Props { titre?: string; intro?: string; fond?: string; id?: string; section?: string }
+const { titre, intro, fond, id, section } = Astro.props;
 const membres = await getEquipe();
+const r = await getSection(section);
+
 ---
 
 {
 	membres.length > 0 && (
-		<Section fond={fond} anchor={id}>
-			<SectionHeader titre={titre} intro={intro} />
+		<Section fond={fond} anchor={id} reglage={r}>
+			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} />
 			<ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
 				{membres.map((m) => (
 					<li>
