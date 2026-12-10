@@ -1,0 +1,244 @@
+{
+	"collections": [
+		{
+			"slug": "evenements",
+			"label": "Agenda",
+			"labelSingular": "Événement",
+			"urlPattern": "/agenda/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"seo",
+				"search"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom de l'événement",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "debut",
+					"label": "Début (date et heure)",
+					"type": "datetime",
+					"required": true
+				},
+				{
+					"slug": "fin",
+					"label": "Fin (facultatif — même jour ou plusieurs jours)",
+					"type": "datetime"
+				},
+				{
+					"slug": "journee",
+					"label": "Toute la journée (n'affiche pas les heures)",
+					"type": "boolean",
+					"defaultValue": false
+				},
+				{
+					"slug": "resume",
+					"label": "Résumé (1 à 2 phrases, affiché dans la liste et sur Google)",
+					"type": "text",
+					"searchable": true,
+					"validation": {
+						"maxLength": 300
+					}
+				},
+				{
+					"slug": "image",
+					"label": "Image",
+					"type": "image"
+				},
+				{
+					"slug": "lieu",
+					"label": "Lieu (ex. « À l'atelier », « Salon de l'habitat ») — vide = à l'adresse de l'entreprise",
+					"type": "string"
+				},
+				{
+					"slug": "adresse",
+					"label": "Adresse du lieu — vide = adresse de l'entreprise",
+					"type": "string"
+				},
+				{
+					"slug": "en_ligne",
+					"label": "Événement en ligne (visio)",
+					"type": "boolean",
+					"defaultValue": false
+				},
+				{
+					"slug": "prix",
+					"label": "Prix (ex. « Gratuit », « 25 € ») — vide = non affiché",
+					"type": "string"
+				},
+				{
+					"slug": "lien_inscription",
+					"label": "Lien d'inscription / billetterie (facultatif)",
+					"type": "url"
+				},
+				{
+					"slug": "complet",
+					"label": "Complet",
+					"type": "boolean",
+					"defaultValue": false
+				},
+				{
+					"slug": "annule",
+					"label": "Annulé",
+					"type": "boolean",
+					"defaultValue": false
+				},
+				{
+					"slug": "description",
+					"label": "Description complète (tapez « / » pour insérer une image, une vidéo ou des boutons)",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Navigation principale",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Agenda",
+					"url": "/agenda"
+				}
+			]
+		}
+	],
+	"content": {
+		"evenements": [
+			{
+				"id": "portes-ouvertes",
+				"slug": "portes-ouvertes",
+				"status": "published",
+				"data": {
+					"title": "[Portes ouvertes de l'atelier]",
+					"debut": "2027-03-13T09:00:00.000Z",
+					"fin": "2027-03-14T17:00:00.000Z",
+					"journee": false,
+					"resume": "[Résumé : venez découvrir l'atelier, les machines et nos dernières réalisations.]",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-1.jpg",
+							"alt": "Événement 1",
+							"filename": "evenement-1.jpg"
+						}
+					},
+					"lieu": "",
+					"adresse": "",
+					"en_ligne": false,
+					"prix": "Gratuit",
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "[Description complète de l'événement : programme, déroulé, public concerné, ce qu'il faut apporter…]",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "atelier-initiation",
+				"slug": "atelier-initiation",
+				"status": "published",
+				"data": {
+					"title": "[Atelier d'initiation]",
+					"debut": "2027-05-22T13:30:00.000Z",
+					"fin": "2027-05-22T16:30:00.000Z",
+					"journee": false,
+					"resume": "[Résumé : un après-midi pour apprendre les bases, en petit groupe.]",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-2.jpg",
+							"alt": "Événement 2",
+							"filename": "evenement-2.jpg"
+						}
+					},
+					"lieu": "[Nom du lieu]",
+					"adresse": "[Adresse du lieu]",
+					"en_ligne": false,
+					"prix": "[45 €]",
+					"lien_inscription": "https://example.com/inscription",
+					"complet": false,
+					"annule": false,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "[Description complète de l'atelier.]",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "salon-habitat",
+				"slug": "salon-habitat",
+				"status": "published",
+				"data": {
+					"title": "[Salon de l'habitat]",
+					"debut": "2026-10-03T08:00:00.000Z",
+					"fin": "2026-10-05T16:00:00.000Z",
+					"journee": true,
+					"resume": "[Exemple d'événement passé : il n'apparaît plus dans « À venir ».]",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-3.jpg",
+							"alt": "Événement 3",
+							"filename": "evenement-3.jpg"
+						}
+					},
+					"lieu": "[Parc des expositions]",
+					"adresse": "[Adresse du salon]",
+					"en_ligne": false,
+					"prix": "",
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "[Description de l'événement passé.]",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

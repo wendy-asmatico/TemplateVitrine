@@ -10,7 +10,6 @@
 		"ArticleCarte.astro",
 		"ArticleContenu.astro",
 		"ListeArticles.astro",
-		"Partage.astro",
 		"VideoExterne.astro",
 		"BoutonsArticle.astro"
 	],

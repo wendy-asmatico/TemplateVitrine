@@ -1,0 +1,25 @@
+/**
+ * /agenda/<slug>.ics — fichier « Ajouter à mon calendrier » (Google Agenda, Apple Calendrier, Outlook).
+ */
+import type { APIRoute } from "astro";
+import { decodeSlug } from "emdash";
+import { getEvenement, lieuComplet, ics } from "../../modules/agenda/data";
+import { getInfos } from "../../modules/infos/data";
+
+export const GET: APIRoute = async ({ params, url }) => {
+	const slug = decodeSlug(params.slug);
+	const { evenement: e } = slug ? await getEvenement(slug) : { evenement: null };
+	if (!e) return new Response("Événement introuvable", { status: 404 });
+	const [{ lieu, adresse }, infos] = await Promise.all([lieuComplet(e), getInfos()]);
+	const corps = ics(e, {
+		url: new URL(e.url, url.origin).href,
+		lieu: [lieu, adresse].filter(Boolean).join(", "),
+		organisateur: infos.nomCommercial || url.host,
+	});
+	return new Response(corps, {
+		headers: {
+			"Content-Type": "text/calendar; charset=utf-8",
+			"Content-Disposition": `attachment; filename="${e.slug}.ics"`,
+		},
+	});
+};

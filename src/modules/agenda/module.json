@@ -1,0 +1,8 @@
+{
+	"id": "agenda",
+	"label": "Agenda / événements",
+	"description": "Événements gérés par le client (ateliers, salons, portes ouvertes…). Page /agenda (à venir + passés), page de chaque événement avec ajout au calendrier (.ics) et données pour Google. Composant <Agenda /> pour l'accueil. Les événements passés disparaissent tout seuls de la liste.",
+	"dependsOn": ["core", "infos"],
+	"components": ["Agenda.astro", "EvenementCarte.astro", "EvenementDate.astro"],
+	"pages": ["agenda"]
+}

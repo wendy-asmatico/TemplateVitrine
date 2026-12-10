@@ -9,7 +9,8 @@
 		"TitrePage.astro",
 		"Texte.astro",
 		"TexteImage.astro",
-		"AppelAction.astro"
+		"AppelAction.astro",
+		"Partage.astro"
 	],
 	"plugins": [
 		"@emdash-cms/plugin-color"

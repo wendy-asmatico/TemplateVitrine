@@ -4,7 +4,8 @@
 		"tagline": "Menuiserie sur mesure à Lyon et alentours",
 		"seo": {
 			"titleSeparator": "—"
-		}
+		},
+		"timezone": "Europe/Paris"
 	},
 	"collections": [
 		{
