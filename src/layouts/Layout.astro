@@ -4,6 +4,7 @@
  * bouton d'appel mobile et bandeau cookies.
  */
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import DonneesEntreprise from "../components/DonneesEntreprise.astro";
 import { createPublicPageContext } from "emdash/page";
 import { getSite } from "../lib/site";
 import { getInfos } from "../modules/infos/data";
@@ -53,6 +54,8 @@ const pageCtx = createPublicPageContext({
 	content,
 	siteName: site.title,
 });
+/** Pages qui portent la fiche « entreprise locale » (données structurées Google) */
+const PAGES_FICHE_ENTREPRISE = ["/", "/contact"];
 ---
 
 <!doctype html>
@@ -66,6 +69,8 @@ const pageCtx = createPublicPageContext({
 		<!-- description, canonical, Open Graph, Twitter et JSON-LD : générés par <EmDashHead> -->
 		{favicon ? <link rel="icon" href={favicon} /> : <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
 		<EmDashHead page={pageCtx} />
+		{/* Fiche « entreprise locale » pour Google, sur l'accueil et la page contact */}
+		{PAGES_FICHE_ENTREPRISE.includes(Astro.url.pathname.replace(/\/$/, "") || "/") && <DonneesEntreprise image={image} />}
 	</head>
 	<body class="flex min-h-dvh flex-col">
 		<EmDashBodyStart page={pageCtx} />

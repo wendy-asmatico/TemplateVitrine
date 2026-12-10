@@ -127,6 +127,15 @@ Dans le contenu d'un article, le client tape `/` pour insérer :
 
 Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
 
+## Fiche « entreprise locale » pour Google (référencement local)
+
+Sur l'accueil et la page contact, le site envoie à Google, de façon invisible, une fiche de l'entreprise (données structurées schema.org) : nom, **type d'activité**, adresse, téléphone, e-mail, logo, zone d'intervention, horaires, réseaux sociaux, raison sociale et SIRET. Tout est lu dans **Informations de l'entreprise** : rien à coder.
+
+- **Type d'activité** (champ de « Informations de l'entreprise », à régler par La Forge) : artisan / bâtiment, beauté / bien-être / massage, restaurant, commerce, santé… Il indique à Google la catégorie exacte.
+- **Horaires** : ils sont compris s'ils sont écrits simplement — jours « Lundi – Vendredi », « Du mardi au samedi », « Lundi, mercredi et vendredi », « Week-end », « Tous les jours » ; heures « 9h–12h / 14h–18h », « 9h00 - 19h », « 10:00 à 18:30 ». « Fermé » ou « Sur rendez-vous » ne sont simplement pas transmis.
+- Pages concernées : `PAGES_FICHE_ENTREPRISE` dans `src/layouts/Layout.astro`. Code : `src/modules/infos/donnees-structurees.ts`.
+- Vérifier une fois en ligne avec le **test des résultats enrichis** de Google (search.google.com/test/rich-results) ; cela ne remplace pas la fiche **Google Business Profile** du client, qui reste à créer de son côté.
+
 ## Le module agenda (événements)
 
 Rubrique **Agenda** de l'admin : une fiche par événement — nom, début et fin (date + heure), « toute la journée », résumé, image, lieu et adresse (vides = à l'adresse de l'entreprise), en ligne, prix, lien d'inscription, complet, annulé, description.

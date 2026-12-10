@@ -21,6 +21,21 @@ export const RESEAUX_LABELS: Record<Reseau, string> = {
 	google: "Google",
 };
 
+/** Libellé affiché dans l'admin → type schema.org (données structurées pour Google) */
+export const TYPES_ACTIVITE: Record<string, string> = {
+	"Entreprise locale (général)": "LocalBusiness",
+	"Artisan, bâtiment, rénovation": "HomeAndConstructionBusiness",
+	"Beauté, bien-être, massage, coiffure": "HealthAndBeautyBusiness",
+	"Santé, paramédical": "MedicalBusiness",
+	"Restaurant, café, traiteur": "FoodEstablishment",
+	"Commerce, boutique": "Store",
+	"Services aux entreprises, conseil": "ProfessionalService",
+	"Sport, loisirs": "SportsActivityLocation",
+	"Hébergement (gîte, hôtel, chambres d'hôtes)": "LodgingBusiness",
+	"Auto, moto": "AutomotiveBusiness",
+	"Formation, cours, école": "EducationalOrganization",
+};
+
 type Raw = Record<string, any>;
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
@@ -40,6 +55,8 @@ export async function getInfos() {
 		edit: (entry?.edit ?? {}) as Record<string, Record<string, string>>,
 		id: (entry?.data as Raw)?.id as string | undefined,
 		nomCommercial: str(d.nom_commercial),
+		/** Type schema.org (LocalBusiness, HealthAndBeautyBusiness…) choisi dans « Type d'activité » */
+		typeActivite: TYPES_ACTIVITE[str(d.type_activite)] ?? "LocalBusiness",
 		/** Logo et favicon : objets image EmDash (afficher avec <Image image={…} /> ou mediaUrl()) */
 		logo: (d.logo ?? null) as Record<string, any> | null,
 		favicon: (d.favicon ?? null) as Record<string, any> | null,

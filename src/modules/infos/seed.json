@@ -20,6 +20,27 @@
 					"type": "string"
 				},
 				{
+					"slug": "type_activite",
+					"label": "Type d'activité (pour Google — réglé par La Forge)",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Entreprise locale (général)",
+							"Artisan, bâtiment, rénovation",
+							"Beauté, bien-être, massage, coiffure",
+							"Santé, paramédical",
+							"Restaurant, café, traiteur",
+							"Commerce, boutique",
+							"Services aux entreprises, conseil",
+							"Sport, loisirs",
+							"Hébergement (gîte, hôtel, chambres d'hôtes)",
+							"Auto, moto",
+							"Formation, cours, école"
+						]
+					},
+					"defaultValue": "Entreprise locale (général)"
+				},
+				{
 					"slug": "logo",
 					"label": "Logo (affiché dans l'en-tête — PNG transparent ou SVG)",
 					"type": "image"
@@ -229,7 +250,8 @@
 					"rcs": "RCS Lyon 000 000 000",
 					"tva": "",
 					"directeur_publication": "Paul Martin",
-					"hebergeur": "Site hébergé par La Forge pour le compte du client, sur l'infrastructure de Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis."
+					"hebergeur": "Site hébergé par La Forge pour le compte du client, sur l'infrastructure de Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis.",
+					"type_activite": "Artisan, bâtiment, rénovation"
 				}
 			}
 		]
