@@ -5,6 +5,24 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
+export interface Apparence {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  personnaliser?: boolean;
+  couleur_principale?: string;
+  couleur_secondaire?: string;
+  couleur_accent?: string;
+  couleur_fond?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Article {
   id: string;
   slug: string | null;
@@ -216,6 +234,7 @@ export interface Texte {
 
 declare module "emdash" {
   interface EmDashCollections {
+    apparence: Apparence;
     articles: Article;
     chiffres: Chiffre;
     equipe: Equipe;

@@ -8,6 +8,9 @@ import { createPublicPageContext } from "emdash/page";
 import { getSite } from "../lib/site";
 import { getInfos } from "../modules/infos/data";
 import { mediaUrl } from "../lib/media";
+
+// Module « apparence » (facultatif) : couleurs choisies par le client dans l'admin
+const apparence = import.meta.glob<{ getThemeVariables: () => Promise<Record<string, string> | null> }>("../modules/apparence/data.ts", { eager: true });
 import BoutonAppel from "../components/BoutonAppel.astro";
 import BandeauCookies from "../components/BandeauCookies.astro";
 import Header from "../components/Header.astro";
@@ -32,6 +35,8 @@ const fullTitle = title ? `${title} ${site.separator} ${site.title}` : site.tagl
 // Logo et favicon : ceux saisis par le client dans « Informations de l'entreprise », sinon ceux des Paramètres
 const logo = infos.logo ?? site.logo?.url ?? null;
 const favicon = mediaUrl(infos.favicon) ?? site.favicon;
+const themeVars = (await Object.values(apparence)[0]?.getThemeVariables()) ?? null;
+const themeStyle = themeVars ? Object.entries(themeVars).map(([k, v]) => `${k}: ${v}`).join("; ") : undefined;
 const metaDescription = description || site.tagline || undefined;
 
 const pageCtx = createPublicPageContext({
@@ -50,7 +55,7 @@ const pageCtx = createPublicPageContext({
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="fr" style={themeStyle}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

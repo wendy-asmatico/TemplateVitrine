@@ -106,6 +106,22 @@ Dans le contenu d'un article, le client tape `/` pour insérer :
 
 Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
 
+## Le module apparence (couleurs modifiables par le client)
+
+Dans l'admin, rubrique **Apparence du site** : 4 couleurs à choisir avec un sélecteur, et une case **« Utiliser mes couleurs »** (décochée = design d'origine de `global.css`, les couleurs choisies restent enregistrées).
+
+| Couleur choisie | Variable du thème | Utilisée pour |
+|---|---|---|
+| Principale | `primaire` | Boutons, liens, éléments mis en avant |
+| Secondaire | `secondaire` | Décorations, formes, fonds d'accompagnement |
+| Foncée | `accent` | Pied de page, bandeaux |
+| Fond | `fond` | Fond du site |
+
+Tout le reste est **calculé automatiquement** pour rester lisible : couleur du texte (foncée ou claire selon le fond), texte atténué, fond des sections alternées (`surface`), bordures, texte des boutons, survol. Si la couleur principale est trop pâle (ou trop sombre) par rapport au fond pour des liens lisibles, elle est ajustée jusqu'à un contraste de 3:1.
+
+**Règle de design pour que ça marche :** dans les composants, n'utiliser que les couleurs du thème (`bg-primaire`, `text-texte`, `bg-secondaire`, `border-bordure`…), jamais une couleur fixe (`bg-[#5a6e4f]`, `text-black`). Une couleur fixe ne suivra pas les choix du client.
+Le logo, lui, est une image : il ne change pas de couleur (prévoir une version adaptée si le client choisit un fond sombre).
+
 ## Ce que le client peut modifier
 
 | Rubrique de l'admin | Le client peut… |
@@ -114,6 +130,7 @@ Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/bl
 | **En-têtes de page** | Changer photo, titre, sous-titre, texte des boutons |
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
 | **Services, Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
+| **Apparence du site** | Choisir les couleurs principale, secondaire, foncée et de fond ; revenir au design d'origine |
 | **Formulaires** | Consulter les messages reçus |
 | **Réglages** (Paramètres) | Réservé à l'Administrateur : nom du site, slogan. Le logo et le favicon se gèrent dans « Informations de l'entreprise » |
 

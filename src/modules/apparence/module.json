@@ -1,0 +1,12 @@
+{
+	"id": "apparence",
+	"label": "Apparence (couleurs)",
+	"description": "Le client choisit ses couleurs dans l'admin (sélecteur de couleur). Les couleurs de texte et les nuances sont calculées pour rester lisibles. Une case permet de revenir au design d'origine.",
+	"dependsOn": [
+		"core"
+	],
+	"components": [],
+	"plugins": [
+		"@emdash-cms/plugin-color"
+	]
+}

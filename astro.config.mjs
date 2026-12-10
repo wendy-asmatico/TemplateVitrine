@@ -25,6 +25,11 @@ if (hasModule("contact")) {
 	plugins.push(formsPlugin({ defaultSpamProtection: "honeypot" }));
 }
 
+if (hasModule("apparence")) {
+	const { colorPlugin } = await import("@emdash-cms/plugin-color");
+	plugins.push(colorPlugin());
+}
+
 let adapter;
 let database;
 let storage;
