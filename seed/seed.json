@@ -423,7 +423,7 @@
 				},
 				{
 					"slug": "icone",
-					"label": "Icône (choisir dans la liste)",
+					"label": "Icône (voir toutes les icônes sur la page /icones du site)",
 					"type": "select",
 					"validation": {
 						"options": [
