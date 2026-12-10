@@ -2,7 +2,7 @@
 /**
  * Liste des services.
  * Contenu : admin › Services (le client ajoute / retire / réordonne).
- * Chaque service : titre, petite description, prix et durée (facultatifs : vides = non affichés), image.
+ * Chaque service : icône, titre, petite description, prix et durée (facultatifs : vides = non affichés), image.
  *   <Services titre="Ce que nous faisons" accueil />   ← accueil = seulement ceux cochés pour l'accueil
  *   <Services prix={false} />                           ← ne jamais afficher les prix sur cette page
  *   <Services duree={false} />                          ← ne jamais afficher les durées sur cette page
@@ -15,6 +15,7 @@ import Section from "./ui/Section.astro";
 import SectionHeader from "./ui/SectionHeader.astro";
 import Button from "./ui/Button.astro";
 import Icon from "./ui/Icon.astro";
+import IconeChoisie from "./ui/IconeChoisie.astro";
 interface Props { titre?: string; intro?: string; accueil?: boolean; prix?: boolean; duree?: boolean; lienTout?: string; fond?: string; id?: string; section?: string }
 const { titre, intro, accueil, prix: avecPrix = true, duree: avecDuree = true, lienTout, fond, id, section } = Astro.props;
 const services = await getServices({ accueil });
@@ -31,6 +32,11 @@ const r = await getSection(section);
 					<li class="flex flex-col overflow-hidden rounded-carte border border-bordure carte">
 						{s.image && <Image image={s.image} class="aspect-[16/10] w-full object-cover" />}
 						<div class="flex flex-1 flex-col p-7">
+							{(s.icone_image || (s.icone && s.icone !== "Aucune")) && (
+								<span class="mb-5 grid size-14 place-items-center rounded-carte bg-primaire/10 text-primaire">
+									<IconeChoisie nom={s.icone} image={s.icone_image} class="size-7" />
+								</span>
+							)}
 							<h3 class="text-xl">{s.title}</h3>
 							{toParagraphs(s.description).map((p) => <p class="mt-3 text-attenue">{p}</p>)}
 							{((avecPrix && s.prix?.trim()) || (avecDuree && s.duree?.trim())) && (

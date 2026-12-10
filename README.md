@@ -67,7 +67,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<Texte texte="a-propos-histoire" />` | Texte mis en forme | Textes de page |
 | `<TexteImage texte="accueil-atelier" imageAGauche />` | Texte + image | Textes de page |
 | `<AppelAction texte="appel-devis" />` | Bandeau avec boutons | Textes de page |
-| `<Services titre="…" accueil prix={false} duree={false} />` | Cartes de services : titre, petite description, durée et prix (facultatifs). `accueil` = seulement ceux cochés pour l'accueil ; `prix={false}` / `duree={false}` = ne jamais les afficher sur cette page | Services |
+| `<Services titre="…" accueil prix={false} duree={false} />` | Cartes de services : icône, titre, petite description, durée et prix (facultatifs). `accueil` = seulement ceux cochés pour l'accueil ; `prix={false}` / `duree={false}` = ne jamais les afficher sur cette page | Services |
 | `<Chiffres />` | Chiffres clés | Chiffres clés |
 | `<Temoignages titre="…" />` | Avis clients avec étoiles | Témoignages |
 | `<Faq titre="…" rubrique="services" />` | Questions dépliables + données pour Google | Questions fréquentes |
@@ -126,6 +126,13 @@ Dans le contenu d'un article, le client tape `/` pour insérer :
 - des **boutons** (bloc *Boutons*, ex. « Demander un devis ») : style du site (composant `BoutonsArticle.astro`).
 
 Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
+
+## Icônes
+
+- 66 icônes (dessins [Lucide](https://lucide.dev), licence ISC) dans `src/lib/icones.ts`, avec un nom en français ; la planche est visible sur la page **`/icones`** du site (non référencée par Google), que l'on peut montrer au client.
+- Le client choisit l'icône d'un service dans la liste, ou envoie la sienne (« Icône personnalisée »).
+- Pour afficher une icône dans un autre composant : `<IconeChoisie nom={…} image={…} class="size-7" />` (`src/components/ui/IconeChoisie.astro`).
+- Pour en ajouter une : copier le contenu d'un SVG de lucide.dev dans `src/lib/icones.ts` **et** ajouter le même nom dans les options du champ `icone` (`src/modules/sections/seed.json`).
 
 ## Fiche « entreprise locale » pour Google (référencement local)
 
@@ -186,7 +193,7 @@ Le logo, lui, est une image : il ne change pas de couleur (prévoir une version 
 | **Informations de l'entreprise** | Changer nom, **logo, favicon**, adresse (la carte et l'itinéraire suivent), téléphone (le bouton d'appel suit), e-mail, WhatsApp, horaires, réseaux sociaux (ajouter, retirer, changer un lien), informations légales (reprises dans les mentions légales) |
 | **En-têtes de page** | Changer photo, titre, sous-titre, texte des boutons |
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
-| **Services** | Ajouter, modifier, supprimer un service : titre, petite description, **prix** et **durée** (laisser vide = non affiché), image, ordre |
+| **Services** | Ajouter, modifier, supprimer un service : **icône** (liste visible sur la page `/icones` du site, ou sa propre image), titre, petite description, **prix** et **durée** (laisser vide = non affiché), image, ordre |
 | **Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
 | **Apparence du site** | Choisir les couleurs principale, secondaire, foncée, de fond et des cartes ; revenir au design d'origine |
 | **Sections des pages** | Masquer / réafficher une section, changer son surtitre, titre, intro, et sa couleur de fond |

@@ -8,7 +8,7 @@ import type { APIRoute } from "astro";
 
 const pages = Object.keys(import.meta.glob("./*.astro"))
 	.map((p) => p.replace(/^\.\//, "").replace(/\.astro$/, ""))
-	.filter((p) => p !== "404" && !p.startsWith("[") && !p.startsWith("_"))
+	.filter((p) => !["404", "icones"].includes(p) && !p.startsWith("[") && !p.startsWith("_"))
 	.map((p) => (p === "index" ? "/" : `/${p}`));
 
 type ModuleSitemap = { sitemapUrls: () => Promise<{ loc: string; lastmod?: Date | null }[]> };
