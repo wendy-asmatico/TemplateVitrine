@@ -18,6 +18,11 @@
 	--color-primaire: #b4471f;
 	--color-primaire-fonce: #8f3616;
 	--color-primaire-texte: #ffffff;
+	--color-secondaire: #d8c3a5; /* décorations, formes, fonds d'accompagnement */
+	--color-secondaire-texte: #1c1917;
+	--color-carte: #ffffff; /* cartes et encadrés */
+	--color-carte-texte: #1c1917;
+	--color-carte-attenue: #57534e;
 	--color-accent: #1f2a2e;
 	--color-accent-texte: #f5f2ed;
 
@@ -51,6 +56,30 @@
 }
 
 @layer components {
+	/* Carte / encadré : fond « carte » et texte toujours lisible dessus,
+	   même dans une section dont la cliente a changé le fond. */
+	/* Sections sur fond foncé ou secondaire : le texte (et les couleurs de texte
+	   utilisées à l'intérieur) s'adapte à ce fond. */
+	.fond-accent {
+		background-color: var(--color-accent);
+		color: var(--color-accent-texte);
+		--color-texte: var(--color-accent-texte);
+		--color-attenue: color-mix(in srgb, var(--color-accent-texte) 75%, var(--color-accent));
+		--color-bordure: color-mix(in srgb, var(--color-accent-texte) 20%, var(--color-accent));
+	}
+	.fond-secondaire {
+		background-color: var(--color-secondaire);
+		color: var(--color-secondaire-texte);
+		--color-texte: var(--color-secondaire-texte);
+		--color-attenue: color-mix(in srgb, var(--color-secondaire-texte) 75%, var(--color-secondaire));
+		--color-bordure: color-mix(in srgb, var(--color-secondaire-texte) 20%, var(--color-secondaire));
+	}
+	.carte {
+		background-color: var(--color-carte);
+		color: var(--color-carte-texte);
+		--color-texte: var(--color-carte-texte);
+		--color-attenue: var(--color-carte-attenue);
+	}
 	.conteneur {
 		@apply mx-auto w-full px-5 md:px-8;
 		max-width: var(--container-site);

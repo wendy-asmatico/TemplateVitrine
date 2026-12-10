@@ -70,6 +70,65 @@
 					}
 				}
 			]
+		},
+		{
+			"slug": "reglages_sections",
+			"label": "Sections des pages",
+			"labelSingular": "Section",
+			"supports": [
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Emplacement (repère interne, non affiché)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "afficher",
+					"label": "Afficher cette section sur le site",
+					"type": "boolean",
+					"defaultValue": true
+				},
+				{
+					"slug": "surtitre",
+					"label": "Surtitre (petit texte au-dessus du titre, facultatif)",
+					"type": "string"
+				},
+				{
+					"slug": "titre",
+					"label": "Titre de la section (vide = titre prévu par le design)",
+					"type": "string"
+				},
+				{
+					"slug": "intro",
+					"label": "Texte d'introduction (facultatif)",
+					"type": "text"
+				},
+				{
+					"slug": "fond",
+					"label": "Fond de la section",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Couleur prévue par le design",
+							"Couleur libre (ci-dessous)"
+						]
+					},
+					"defaultValue": "Couleur prévue par le design"
+				},
+				{
+					"slug": "couleur_fond",
+					"label": "Couleur libre du fond (utilisée si « Couleur libre » est choisi ; le texte s'adapte automatiquement)",
+					"type": "string",
+					"widget": "color:picker",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"defaultValue": "#ffffff"
+				}
+			]
 		}
 	],
 	"menus": [

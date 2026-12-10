@@ -15,17 +15,19 @@ import Partenaires from "../components/Partenaires.astro";
 import Faq from "../components/Faq.astro";
 import AppelAction from "../components/AppelAction.astro";
 import DerniersArticles from "../components/DerniersArticles.astro";
+import Reseaux from "../components/Reseaux.astro";
 ---
 
 <Layout>
 	<Hero page="accueil" />
-	<Services titre="Ce que nous faisons" intro="Du premier croquis à la pose, un seul interlocuteur." accueil lienTout="/services" />
-	<Chiffres />
-	<TexteImage texte="accueil-atelier" />
-	<Galerie titre="Nos réalisations" intro="Quelques projets récents." id="realisations" />
-	<Temoignages titre="Ils nous ont fait confiance" />
-	<Partenaires titre="Nos partenaires" />
-	<DerniersArticles titre="Nos derniers articles" fond="alterne" />
-	<Faq titre="Questions fréquentes" rubrique="general" />
-	<AppelAction texte="appel-devis" />
+	<Services section="accueil-services" titre="Ce que nous faisons" intro="Du premier croquis à la pose, un seul interlocuteur." accueil lienTout="/services" />
+	<Chiffres section="accueil-chiffres" titre="" />
+	<TexteImage texte="accueil-atelier" section="accueil-atelier" />
+	<Galerie section="accueil-realisations" titre="Nos réalisations" intro="Quelques projets récents." id="realisations" />
+	<Reseaux section="accueil-reseaux" titre="En coulisses, en vidéo" />
+	<Temoignages section="accueil-temoignages" titre="Ils nous ont fait confiance" />
+	<Partenaires section="accueil-partenaires" titre="Nos partenaires" />
+	<DerniersArticles section="accueil-articles" titre="Nos derniers articles" fond="alterne" />
+	<Faq section="accueil-faq" titre="Questions fréquentes" rubrique="general" />
+	<AppelAction texte="appel-devis" section="accueil-appel" />
 </Layout>

@@ -7,13 +7,14 @@
  */
 import { getEmDashEntry } from "emdash";
 
-export type Reseau = "facebook" | "instagram" | "linkedin" | "tiktok" | "youtube" | "x" | "pinterest" | "google";
+export type Reseau = "facebook" | "instagram" | "linkedin" | "tiktok" | "snapchat" | "youtube" | "x" | "pinterest" | "google";
 
 export const RESEAUX_LABELS: Record<Reseau, string> = {
 	facebook: "Facebook",
 	instagram: "Instagram",
 	linkedin: "LinkedIn",
 	tiktok: "TikTok",
+	snapchat: "Snapchat",
 	youtube: "YouTube",
 	x: "X (Twitter)",
 	pinterest: "Pinterest",

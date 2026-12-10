@@ -4,21 +4,24 @@
  * Contenu : admin › Textes de page › fiche `texte` (titre, texte, boutons).
  *   <AppelAction texte="appel-devis" />
  */
+import { getSection } from "../lib/sections";
 import { PortableText } from "emdash/ui";
 import { getTexte } from "../modules/core/data";
 import Section from "./ui/Section.astro";
 import Button from "./ui/Button.astro";
-interface Props { texte: string; fond?: string; id?: string }
-const { texte, fond = "accent", id } = Astro.props;
+interface Props { texte: string; fond?: string; id?: string; section?: string }
+const { texte, fond = "accent", id, section } = Astro.props;
 const t = await getTexte(texte);
+const r = await getSection(section);
+
 ---
 
 {
 	t && (
-		<Section fond={fond} anchor={id} espacement="reduit">
+		<Section fond={fond} anchor={id} espacement="reduit" reglage={r}>
 			<div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
 				<div class="max-w-2xl">
-					{t.titre && <h2 class="text-3xl md:text-4xl">{t.titre}</h2>}
+					{(r.titre ?? t.titre) && <h2 class="text-3xl md:text-4xl">{r.titre ?? t.titre}</h2>}
 					{t.contenu && <div class="mt-3 text-lg opacity-85"><PortableText value={t.contenu} /></div>}
 				</div>
 				<div class="flex flex-wrap gap-4">

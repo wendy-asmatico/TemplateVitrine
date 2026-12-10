@@ -9,7 +9,7 @@ interface Props { article: ArticleResume; titreNiveau?: "h2" | "h3" }
 const { article: a, titreNiveau: Titre = "h3" } = Astro.props;
 ---
 
-<article class="group flex h-full flex-col overflow-hidden rounded-carte border border-bordure bg-fond text-texte">
+<article class="group flex h-full flex-col overflow-hidden rounded-carte border border-bordure carte">
 	<a href={a.url} class="block overflow-hidden" tabindex="-1" aria-hidden="true">
 		{
 			a.image ? (

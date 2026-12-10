@@ -1,30 +1,42 @@
 ---
 /**
- * Primitive de section : fond, ancre, largeur. Utilisée par tous les blocs par défaut.
- * fond : "defaut" | "alterne" | "accent"
+ * Primitive de section : fond, ancre, largeur. Utilisée par tous les composants de section.
+ * fond : "defaut" | "alterne" | "accent" | "secondaire"
+ * reglage : réglages saisis par le client (rubrique « Sections des pages ») —
+ *   section masquée = rien n'est affiché ; fond libre = remplace le fond prévu.
  */
+import type { ReglageSection } from "../../lib/sections";
 interface Props {
 	fond?: string | null;
 	anchor?: string | null;
 	largeur?: "etroit" | "normal" | "large";
 	class?: string;
 	espacement?: "normal" | "reduit";
+	reglage?: ReglageSection;
 }
-const { fond, anchor, largeur = "normal", class: className, espacement = "normal" } = Astro.props;
-const fondClass = {
-	alterne: "bg-surface",
-	accent: "bg-accent text-accent-texte",
-	defaut: "",
-}[fond || "defaut"] ?? "";
+const { fond, anchor, largeur = "normal", class: className, espacement = "normal", reglage } = Astro.props;
+const fondClass = reglage?.style
+	? ""
+	: ({
+			alterne: "bg-surface",
+			accent: "fond-accent",
+			secondaire: "fond-secondaire",
+			defaut: "",
+		}[fond || "defaut"] ?? "");
 const maxW = { etroit: "max-w-3xl", normal: "", large: "max-w-none" }[largeur];
 ---
 
-<section
-	id={anchor || undefined}
-	class:list={[fondClass, espacement === "reduit" ? "py-10 md:py-14" : "py-16 md:py-24", className]}
-	data-fond={fond || "defaut"}
->
-	<div class:list={["conteneur", maxW]}>
-		<slot />
-	</div>
-</section>
+{
+	reglage?.afficher !== false && (
+		<section
+			id={anchor || undefined}
+			class:list={[fondClass, espacement === "reduit" ? "py-10 md:py-14" : "py-16 md:py-24", className]}
+			style={reglage?.style}
+			data-fond={reglage?.style ? "libre" : fond || "defaut"}
+		>
+			<div class:list={["conteneur", maxW]}>
+				<slot />
+			</div>
+		</section>
+	)
+}

@@ -6,20 +6,23 @@
  *   <DerniersArticles titre="…" nombre={6} categorie="conseils" />
  * La section disparaît s'il n'y a aucun article publié.
  */
+import { getSection } from "../lib/sections";
 import { getArticles, BLOG_URL } from "../modules/blog/data";
 import Section from "./ui/Section.astro";
 import SectionHeader from "./ui/SectionHeader.astro";
 import Button from "./ui/Button.astro";
 import ArticleCarte from "./ArticleCarte.astro";
-interface Props { titre?: string; intro?: string; nombre?: number; categorie?: string; lienTout?: string | false; fond?: string; id?: string }
-const { titre, intro, nombre = 3, categorie, lienTout = BLOG_URL, fond, id } = Astro.props;
+interface Props { titre?: string; intro?: string; nombre?: number; categorie?: string; lienTout?: string | false; fond?: string; id?: string; section?: string }
+const { titre, intro, nombre = 3, categorie, lienTout = BLOG_URL, fond, id, section } = Astro.props;
 const { articles } = await getArticles({ limite: nombre, categorie });
+const r = await getSection(section);
+
 ---
 
 {
 	articles.length > 0 && (
-		<Section fond={fond} anchor={id}>
-			<SectionHeader titre={titre} intro={intro} />
+		<Section fond={fond} anchor={id} reglage={r}>
+			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} />
 			<ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
 				{articles.map((a) => (
 					<li>

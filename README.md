@@ -81,9 +81,29 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<BoutonAppel />` | Bouton d'appel et WhatsApp flottants sur mobile (dans le Layout) | Informations |
 | `<BandeauCookies />` | Bandeau RGPD (dans le Layout) | — |
 | `<DerniersArticles nombre={3} categorie="…" />` | Les derniers articles du blog (ex. sur l'accueil) | Articles du blog |
+| `<Reseaux titre="…" limite={8} filtres />` | Carrousel des publications (vidéos, photos) avec filtres par réseau | Réseaux sociaux |
 | `<Header />`, `<Footer />` | En-tête (menu, logo, téléphone), pied de page (coordonnées, horaires, réseaux) | Informations (logo), Menus, Réglages (nom du site) |
 
-Props communes à la plupart : `fond="defaut" | "alterne" | "accent"` et `id="ancre"` (pour un lien `#ancre`).
+Props communes à la plupart : `fond="defaut" | "alterne" | "accent" | "secondaire"`, `id="ancre"` (pour un lien `#ancre`) et `section="…"` (voir ci-dessous).
+
+### Sections réglables par le client (`section="…"`)
+
+Quand on pose un composant sur une page avec un identifiant de section, le client peut le régler dans l'admin, rubrique **Sections des pages** :
+
+```astro
+<Services section="accueil-services" titre="Ce que nous faisons" />
+```
+
+- **Afficher** : décocher masque la section sur le site (sans rien supprimer) ;
+- **Surtitre, titre, intro** : remplacent ceux écrits dans le code (vide = on garde ceux du code) ;
+- **Fond** : « Couleur prévue par le design » ou « Couleur libre » + sélecteur de couleur. Avec une couleur libre, le texte passe automatiquement en clair ou en foncé, et les cartes restent lisibles.
+
+`pnpm forge build-seed` (et donc `pnpm forge init`) crée **tout seul** une fiche pour chaque `section="…"` trouvé dans `src/pages`, nommée « Page — titre ». Règles :
+- un identifiant **unique** par section, de la forme `page-nom` (`accueil-avis`, `a-propos-equipe`) ;
+- sans `section="…"`, le composant n'est pas réglable par le client (utile pour un bloc qu'on veut figer) ;
+- sur un site **déjà en ligne**, la base existe déjà : si on ajoute une section, créer sa fiche à la main dans l'admin (Sections des pages › Nouveau, avec le même identifiant en slug).
+
+Pour qu'un nouveau composant soit réglable : ajouter la prop `section`, puis `const r = await getSection(section)` (`src/lib/sections.ts`), passer `reglage={r}` à `<Section>` et utiliser `r.titre ?? titre`, `r.intro ?? intro`, `r.surtitre` (voir `Services.astro`).
 
 ---
 
@@ -106,6 +126,33 @@ Dans le contenu d'un article, le client tape `/` pour insérer :
 
 Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
 
+## Le module réseaux sociaux
+
+Rubrique **Réseaux sociaux** de l'admin : une fiche par publication (légende, Vidéo ou Photo, réseau, lien, image, ordre). Composant `<Reseaux />` : carrousel avec flèches et filtres « Tous / Instagram / TikTok… » (seulement les réseaux présents).
+
+- **Vidéos TikTok, YouTube, Instagram et Facebook** : la vidéo se lit **sur le site**, dans une fenêtre, après accord pour les contenus externes (cookies). Il suffit de coller le lien tel que le réseau le donne (« Copier le lien » / « Partager ») : `tiktok.com/@compte/video/…` ou lien court `vm.tiktok.com/…`, `instagram.com/reel/…` ou `/p/…`, `youtube.com/watch?v=…`, `/shorts/…`, `youtu.be/…`, `facebook.com/…/videos/…`.
+- **Snapchat** (et les fiches de type Photo) : la carte ouvre la publication sur le réseau, dans un nouvel onglet.
+- **Image de la carte** : récupérée automatiquement pour TikTok et YouTube si la cliente n'en met pas ; à fournir pour Instagram, Facebook et Snapchat (capture ou photo d'origine).
+- Pas de récupération automatique de toutes les publications : l'API Instagram demande un compte professionnel et une application Meta, celle de TikTok une validation développeur, et Snapchat n'en a pas pour ça.
+- Le design se refait dans `src/components/Reseaux.astro` (taille des cartes, grille au lieu du carrousel, etc.).
+
+## Le module apparence (couleurs modifiables par le client)
+
+Dans l'admin, rubrique **Apparence du site** : 5 couleurs à choisir avec un sélecteur, et une case **« Utiliser mes couleurs »** (décochée = design d'origine de `global.css`, les couleurs choisies restent enregistrées).
+
+| Couleur choisie | Variable du thème | Utilisée pour |
+|---|---|---|
+| Principale | `primaire` | Boutons, liens, éléments mis en avant |
+| Secondaire | `secondaire` | Décorations, formes, fonds d'accompagnement |
+| Foncée | `accent` | Pied de page, bandeaux |
+| Fond | `fond` | Fond du site |
+| Cartes et encadrés | `carte` (classe CSS `carte`) | Cartes de services, avis, formulaires, encadrés |
+
+Tout le reste est **calculé automatiquement** pour rester lisible : couleur du texte (foncée ou claire selon le fond, et selon la couleur des cartes), texte atténué, fond des sections alternées (`surface`), bordures, texte des boutons, survol. Si la couleur principale est trop pâle (ou trop sombre) par rapport au fond pour des liens lisibles, elle est ajustée jusqu'à un contraste de 3:1.
+
+**Règle de design pour que ça marche :** dans les composants, n'utiliser que les couleurs du thème (`bg-primaire`, `text-texte`, `bg-secondaire`, `border-bordure`…), jamais une couleur fixe (`bg-[#5a6e4f]`, `text-black`). Pour une carte ou un encadré, utiliser la classe **`carte`** (fond + texte lisible, même dans une section au fond personnalisé). Une couleur fixe ne suivra pas les choix du client.
+Le logo, lui, est une image : il ne change pas de couleur (prévoir une version adaptée si le client choisit un fond sombre).
+
 ## Ce que le client peut modifier
 
 | Rubrique de l'admin | Le client peut… |
@@ -114,6 +161,9 @@ Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/bl
 | **En-têtes de page** | Changer photo, titre, sous-titre, texte des boutons |
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
 | **Services, Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
+| **Apparence du site** | Choisir les couleurs principale, secondaire, foncée, de fond et des cartes ; revenir au design d'origine |
+| **Sections des pages** | Masquer / réafficher une section, changer son surtitre, titre, intro, et sa couleur de fond |
+| **Réseaux sociaux** | Ajouter une vidéo ou une photo publiée sur Instagram, TikTok, Snapchat, Facebook ou YouTube (lien + image), en retirer, changer l'ordre |
 | **Formulaires** | Consulter les messages reçus |
 | **Réglages** (Paramètres) | Réservé à l'Administrateur : nom du site, slogan. Le logo et le favicon se gèrent dans « Informations de l'entreprise » |
 
