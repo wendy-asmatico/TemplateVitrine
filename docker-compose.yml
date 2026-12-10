@@ -1,0 +1,18 @@
+# Lancer le site dans Docker :
+#   1. cp .env.example .env     (puis compléter .env)
+#   2. docker compose up --build
+#   3. ouvrir http://localhost:4321 puis http://localhost:4321/_emdash/admin
+#
+# Les données du client (base + images) sont dans le dossier ./data,
+# conservé entre les redémarrages et les mises à jour.
+services:
+  site:
+    build: .
+    image: la-forge/site-vitrine:latest
+    restart: unless-stopped
+    ports:
+      - "4321:4321"
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    stop_grace_period: 15s

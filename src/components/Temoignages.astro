@@ -1,0 +1,46 @@
+---
+/**
+ * Témoignages / avis clients.
+ * Contenu : admin › Témoignages.
+ *   <Temoignages titre="Ils nous ont fait confiance" />
+ */
+import { Image } from "emdash/ui";
+import { getTemoignages } from "../modules/sections/data";
+import Section from "./ui/Section.astro";
+import SectionHeader from "./ui/SectionHeader.astro";
+import Icon from "./ui/Icon.astro";
+interface Props { titre?: string; intro?: string; fond?: string; id?: string }
+const { titre, intro, fond = "alterne", id } = Astro.props;
+const items = await getTemoignages();
+---
+
+{
+	items.length > 0 && (
+		<Section fond={fond} anchor={id}>
+			<SectionHeader titre={titre} intro={intro} align="centre" />
+			<ul class="grid gap-6 md:grid-cols-3" role="list">
+				{items.map((t) => (
+					<li>
+						<figure class="flex h-full flex-col rounded-carte border border-bordure bg-fond p-7 text-texte">
+							{Number(t.note) > 0 && (
+								<p class="mb-4 flex gap-1 text-primaire" aria-label={`Note : ${t.note} sur 5`}>
+									{Array.from({ length: 5 }, (_, i) => (
+										<Icon name="star" class={i < Number(t.note) ? "size-5 fill-current" : "size-5 opacity-30"} />
+									))}
+								</p>
+							)}
+							<blockquote class="flex-1 text-lg">« {t.citation} »</blockquote>
+							<figcaption class="mt-6 flex items-center gap-3">
+								{t.photo && <Image image={t.photo} class="size-11 rounded-full object-cover" />}
+								<span>
+									<span class="block font-semibold">{t.title}</span>
+									{t.detail && <span class="block text-sm text-attenue">{t.detail}</span>}
+								</span>
+							</figcaption>
+						</figure>
+					</li>
+				))}
+			</ul>
+		</Section>
+	)
+}

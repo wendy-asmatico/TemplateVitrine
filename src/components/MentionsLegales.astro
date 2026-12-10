@@ -1,0 +1,38 @@
+---
+/**
+ * Mentions légales générées depuis admin › Informations de l'entreprise.
+ * Modèle La Forge : le client complète et valide, il en reste responsable.
+ */
+import { getInfos } from "../modules/infos/data";
+import Section from "./ui/Section.astro";
+const i = await getInfos();
+const l = i.legal;
+const manquant = (v: string) => v || "[à compléter]";
+const editeur = manquant(l.raisonSociale || i.nomCommercial);
+---
+
+<Section largeur="etroit">
+	<div class="prose-forge">
+		<h2>Éditeur du site</h2>
+		<p>
+			Le site <strong>{Astro.url.host}</strong> est édité par <strong>{editeur}</strong>{l.formeJuridique && <>, {l.formeJuridique}</>}{l.capital && <> au capital de {l.capital}</>}.
+		</p>
+		<ul>
+			<li>Siège social : {manquant(i.adresseComplete)}</li>
+			<li>SIRET : {manquant(l.siret)}</li>
+			{l.rcs && <li>Immatriculation : {l.rcs}</li>}
+			{l.tva && <li>N° TVA intracommunautaire : {l.tva}</li>}
+			{i.telephone && <li>Téléphone : {i.telephone}</li>}
+			{i.email && <li>E-mail : <a href={`mailto:${i.email}`}>{i.email}</a></li>}
+		</ul>
+		<p>Directeur·rice de la publication : {manquant(l.directeurPublication)}</p>
+		<h2>Hébergement</h2>
+		<p>{manquant(l.hebergeur)}</p>
+		<h2>Conception et réalisation</h2>
+		<p>La Forge — création digitale.</p>
+		<h2>Propriété intellectuelle</h2>
+		<p>L'ensemble des contenus de ce site (textes, images, logos) est la propriété de {editeur} ou de ses partenaires, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
+		<h2>Données personnelles</h2>
+		<p>Le traitement des données personnelles est détaillé dans la <a href="/politique-de-confidentialite">politique de confidentialité</a>.</p>
+	</div>
+</Section>

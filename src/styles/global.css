@@ -1,0 +1,73 @@
+/*
+ * Thème — La Forge, template site vitrine.
+ *
+ * Tout l'habillage visuel part de ces variables. Pour un nouveau client,
+ * commencer par adapter les couleurs, polices et arrondis ci-dessous :
+ * les blocs par défaut des modules les utilisent via les classes Tailwind
+ * (bg-fond, text-attenue, bg-primaire, rounded-carte…).
+ */
+@import "tailwindcss";
+
+@theme {
+	/* Couleurs */
+	--color-fond: #fffdfa;
+	--color-texte: #1c1917;
+	--color-attenue: #57534e;
+	--color-surface: #f5f2ed;
+	--color-bordure: #e7e2da;
+	--color-primaire: #b4471f;
+	--color-primaire-fonce: #8f3616;
+	--color-primaire-texte: #ffffff;
+	--color-accent: #1f2a2e;
+	--color-accent-texte: #f5f2ed;
+
+	/* Typographie */
+	--font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-titre: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+
+	/* Formes */
+	--radius-carte: 0.75rem;
+	--radius-bouton: 999px;
+
+	/* Mise en page */
+	--container-site: 72rem;
+}
+
+@layer base {
+	html {
+		@apply bg-fond text-texte font-sans antialiased;
+		scroll-behavior: smooth;
+	}
+	h1, h2, h3, h4 {
+		@apply font-titre text-balance;
+		line-height: 1.15;
+	}
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-primaire;
+	}
+	[id] {
+		scroll-margin-top: 5rem;
+	}
+}
+
+@layer components {
+	.conteneur {
+		@apply mx-auto w-full px-5 md:px-8;
+		max-width: var(--container-site);
+	}
+	/* Texte riche (Portable Text) */
+	.prose-forge {
+		@apply text-lg leading-relaxed text-texte;
+	}
+	.prose-forge > * + * { @apply mt-4; }
+	.prose-forge h2 { @apply mt-10 text-2xl md:text-3xl; }
+	.prose-forge h3 { @apply mt-8 text-xl; }
+	.prose-forge a { @apply text-primaire underline underline-offset-2; }
+	.prose-forge ul { @apply list-disc pl-6; }
+	.prose-forge ol { @apply list-decimal pl-6; }
+	.prose-forge blockquote { @apply border-l-4 border-primaire pl-4 italic text-attenue; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+}

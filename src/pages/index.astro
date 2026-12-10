@@ -1,0 +1,29 @@
+---
+/**
+ * Page d'accueil — composée par La Forge.
+ * Ajouter / retirer / réordonner les composants ci-dessous selon le client.
+ * Le contenu de chaque composant est modifiable par le client dans l'admin.
+ */
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Chiffres from "../components/Chiffres.astro";
+import TexteImage from "../components/TexteImage.astro";
+import Galerie from "../components/Galerie.astro";
+import Temoignages from "../components/Temoignages.astro";
+import Partenaires from "../components/Partenaires.astro";
+import Faq from "../components/Faq.astro";
+import AppelAction from "../components/AppelAction.astro";
+---
+
+<Layout>
+	<Hero page="accueil" />
+	<Services titre="Ce que nous faisons" intro="Du premier croquis à la pose, un seul interlocuteur." accueil lienTout="/services" />
+	<Chiffres />
+	<TexteImage texte="accueil-atelier" />
+	<Galerie titre="Nos réalisations" intro="Quelques projets récents." id="realisations" />
+	<Temoignages titre="Ils nous ont fait confiance" />
+	<Partenaires titre="Nos partenaires" />
+	<Faq titre="Questions fréquentes" rubrique="general" />
+	<AppelAction texte="appel-devis" />
+</Layout>

@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Faq from "../components/Faq.astro";
+import AppelAction from "../components/AppelAction.astro";
+---
+
+<Layout title="Services">
+	<Hero page="services" />
+	<Services />
+	<Faq titre="Questions fréquentes" rubrique="services" fond="alterne" />
+	<AppelAction texte="appel-devis" />
+</Layout>

@@ -1,0 +1,50 @@
+---
+/**
+ * En-tête de page (titre principal en <h1>).
+ * Contenu : admin › En-têtes de page › fiche `page`.
+ *   <Hero page="accueil" />
+ * Avec image : image en fond. Sans image : en-tête simple sur fond clair.
+ */
+import { Image } from "emdash/ui";
+import { toParagraphs } from "../lib/text";
+import { getHero } from "../modules/sections/data";
+import Button from "./ui/Button.astro";
+interface Props { page: string; id?: string }
+const { page, id } = Astro.props;
+const h = await getHero(page);
+---
+
+{
+	h &&
+		(h.image ? (
+			<section id={id} class="relative isolate overflow-hidden bg-accent text-white">
+				<Image image={h.image} class="absolute inset-0 -z-10 h-full w-full object-cover" loading="eager" fetchpriority="high" />
+				<div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/50 to-black/20" />
+				<div class="conteneur flex min-h-[70vh] flex-col justify-center py-24">
+					<div class="max-w-2xl">
+						{h.surtitre && <p class="mb-4 text-sm font-semibold tracking-wider uppercase opacity-90">{h.surtitre}</p>}
+						<h1 class="text-4xl md:text-6xl">{h.titre}</h1>
+						{toParagraphs(h.sous_titre).map((p) => <p class="mt-6 text-lg opacity-90 md:text-xl">{p}</p>)}
+						<div class="mt-10 flex flex-wrap gap-4">
+							<Button href={h.bouton_url} label={h.bouton_label} />
+							<Button href={h.bouton2_url} label={h.bouton2_label} variante="secondaire" />
+						</div>
+					</div>
+				</div>
+			</section>
+		) : (
+			<section id={id} class="border-b border-bordure bg-surface py-16 md:py-24">
+				<div class="conteneur max-w-3xl">
+					{h.surtitre && <p class="mb-4 text-sm font-semibold tracking-wider text-primaire uppercase">{h.surtitre}</p>}
+					<h1 class="text-4xl md:text-5xl">{h.titre}</h1>
+					{toParagraphs(h.sous_titre).map((p) => <p class="mt-6 text-lg text-attenue">{p}</p>)}
+					{(h.bouton_label || h.bouton2_label) && (
+						<div class="mt-10 flex flex-wrap gap-4">
+							<Button href={h.bouton_url} label={h.bouton_label} />
+							<Button href={h.bouton2_url} label={h.bouton2_label} variante="secondaire" />
+						</div>
+					)}
+				</div>
+			</section>
+		))
+}

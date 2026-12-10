@@ -1,0 +1,30 @@
+---
+/**
+ * Primitive de section : fond, ancre, largeur. Utilisée par tous les blocs par défaut.
+ * fond : "defaut" | "alterne" | "accent"
+ */
+interface Props {
+	fond?: string | null;
+	anchor?: string | null;
+	largeur?: "etroit" | "normal" | "large";
+	class?: string;
+	espacement?: "normal" | "reduit";
+}
+const { fond, anchor, largeur = "normal", class: className, espacement = "normal" } = Astro.props;
+const fondClass = {
+	alterne: "bg-surface",
+	accent: "bg-accent text-accent-texte",
+	defaut: "",
+}[fond || "defaut"] ?? "";
+const maxW = { etroit: "max-w-3xl", normal: "", large: "max-w-none" }[largeur];
+---
+
+<section
+	id={anchor || undefined}
+	class:list={[fondClass, espacement === "reduit" ? "py-10 md:py-14" : "py-16 md:py-24", className]}
+	data-fond={fond || "defaut"}
+>
+	<div class:list={["conteneur", maxW]}>
+		<slot />
+	</div>
+</section>

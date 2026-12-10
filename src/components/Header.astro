@@ -1,0 +1,77 @@
+---
+import type { Site } from "../lib/site";
+import Icon from "./ui/Icon.astro";
+interface Props {
+	site: Site;
+	telephone?: string;
+	telHref?: string;
+}
+const { site, telephone, telHref } = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (url: string) => (url.replace(/\/$/, "") || "/") === current;
+---
+
+<header class="sticky top-0 z-40 border-b border-bordure bg-fond/90 backdrop-blur">
+	<div class="conteneur flex h-16 items-center justify-between gap-6 md:h-20">
+		<a href="/" class="flex items-center gap-3 font-titre text-xl font-semibold">
+			{site.logo ? <img src={site.logo.url} alt={site.title} class="h-10 w-auto" /> : site.title}
+		</a>
+
+		<nav aria-label="Navigation principale" class="hidden md:block">
+			<ul class="flex items-center gap-7">
+				{
+					site.menu.map((item) => (
+						<li>
+							<a
+								href={item.url}
+								target={item.target}
+								aria-current={isCurrent(item.url) ? "page" : undefined}
+								class="font-medium text-attenue transition-colors hover:text-texte aria-[current=page]:text-primaire"
+							>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div class="flex items-center gap-3">
+			{
+				telephone && telHref && (
+					<a href={telHref} class="hidden items-center gap-2 rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte hover:bg-primaire-fonce lg:inline-flex">
+						<Icon name="phone" class="size-4" />
+						{telephone}
+					</a>
+				)
+			}
+			<button type="button" class="p-2 md:hidden" aria-controls="menu-mobile" aria-expanded="false" data-menu-toggle>
+				<Icon name="menu" class="size-6" label="Ouvrir le menu" />
+			</button>
+		</div>
+	</div>
+
+	<nav id="menu-mobile" aria-label="Navigation principale" class="hidden border-t border-bordure md:hidden" data-menu>
+		<ul class="conteneur flex flex-col py-4">
+			{
+				site.menu.map((item) => (
+					<li>
+						<a href={item.url} target={item.target} aria-current={isCurrent(item.url) ? "page" : undefined} class="block py-3 text-lg font-medium aria-[current=page]:text-primaire">
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</header>
+
+<script>
+	const btn = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+	const menu = document.querySelector<HTMLElement>("[data-menu]");
+	btn?.addEventListener("click", () => {
+		const open = btn.getAttribute("aria-expanded") === "true";
+		btn.setAttribute("aria-expanded", String(!open));
+		menu?.classList.toggle("hidden", open);
+	});
+</script>

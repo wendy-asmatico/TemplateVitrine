@@ -1,0 +1,69 @@
+---
+/**
+ * Layout commun à toutes les pages : <head> SEO, en-tête, pied de page,
+ * bouton d'appel mobile et bandeau cookies.
+ */
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import { getSite } from "../lib/site";
+import { getInfos } from "../modules/infos/data";
+import BoutonAppel from "../components/BoutonAppel.astro";
+import BandeauCookies from "../components/BandeauCookies.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+	/** Titre de la page (sans le nom du site) ; absent = page d'accueil */
+	title?: string;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	robots?: string | null;
+	content?: { collection: string; id: string; slug?: string | null };
+}
+
+const { title, description, image, canonical, robots, content } = Astro.props;
+const [site, infos] = await Promise.all([getSite(), getInfos()]);
+const fullTitle = title ? `${title} ${site.separator} ${site.title}` : site.tagline ? `${site.title} ${site.separator} ${site.tagline}` : site.title;
+const metaDescription = description || site.tagline || undefined;
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType: "website",
+	title: fullTitle,
+	pageTitle: title ?? site.title,
+	description: metaDescription,
+	canonical: canonical ?? undefined,
+	image: image ?? undefined,
+	content,
+	siteName: site.title,
+});
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		{robots && <meta name="robots" content={robots} />}
+		<meta property="og:locale" content="fr_FR" />
+		<!-- description, canonical, Open Graph, Twitter et JSON-LD : générés par <EmDashHead> -->
+		{site.favicon ? <link rel="icon" href={site.favicon} /> : <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
+		<EmDashHead page={pageCtx} />
+	</head>
+	<body class="flex min-h-dvh flex-col">
+		<EmDashBodyStart page={pageCtx} />
+		<a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-fond focus:px-4 focus:py-2">Aller au contenu</a>
+		<Header site={site} telephone={infos.telephone} telHref={infos.telHref} />
+		<main id="contenu" class="flex-1">
+			<slot />
+		</main>
+		<Footer site={site} infos={infos} />
+		<BoutonAppel infos={infos} />
+		<BandeauCookies />
+		<EmDashBodyEnd page={pageCtx} />
+	</body>
+</html>

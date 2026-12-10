@@ -1,0 +1,212 @@
+{
+	"collections": [
+		{
+			"slug": "infos",
+			"label": "Informations de l'entreprise",
+			"labelSingular": "Informations",
+			"supports": [
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom interne (ne pas modifier)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "nom_commercial",
+					"label": "Nom commercial",
+					"type": "string"
+				},
+				{
+					"slug": "telephone",
+					"label": "Téléphone (ex. 04 78 00 00 00)",
+					"type": "string"
+				},
+				{
+					"slug": "email",
+					"label": "E-mail de contact",
+					"type": "string"
+				},
+				{
+					"slug": "whatsapp",
+					"label": "Numéro WhatsApp au format international (ex. 33612345678, facultatif)",
+					"type": "string"
+				},
+				{
+					"slug": "adresse",
+					"label": "Adresse (rue)",
+					"type": "string"
+				},
+				{
+					"slug": "code_postal",
+					"label": "Code postal",
+					"type": "string"
+				},
+				{
+					"slug": "ville",
+					"label": "Ville",
+					"type": "string"
+				},
+				{
+					"slug": "zone_intervention",
+					"label": "Zone d'intervention (facultatif)",
+					"type": "string"
+				},
+				{
+					"slug": "horaires",
+					"label": "Horaires",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 14,
+						"subFields": [
+							{
+								"slug": "jours",
+								"label": "Jour(s)",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "heures",
+								"label": "Horaires (ex. 9h–12h / 14h–18h, ou Fermé)",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "horaires_note",
+					"label": "Note sur les horaires (ex. fermeture en août)",
+					"type": "text"
+				},
+				{
+					"slug": "reseaux",
+					"label": "Réseaux sociaux",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 10,
+						"subFields": [
+							{
+								"slug": "reseau",
+								"label": "Réseau",
+								"type": "select",
+								"required": true,
+								"options": [
+									"facebook",
+									"instagram",
+									"linkedin",
+									"tiktok",
+									"youtube",
+									"x",
+									"pinterest",
+									"google"
+								]
+							},
+							{
+								"slug": "url",
+								"label": "Lien",
+								"type": "url",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "raison_sociale",
+					"label": "Raison sociale",
+					"type": "string"
+				},
+				{
+					"slug": "forme_juridique",
+					"label": "Forme juridique (SARL, SAS, EI…)",
+					"type": "string"
+				},
+				{
+					"slug": "capital",
+					"label": "Capital social (facultatif)",
+					"type": "string"
+				},
+				{
+					"slug": "siret",
+					"label": "SIRET",
+					"type": "string"
+				},
+				{
+					"slug": "rcs",
+					"label": "RCS / RM (facultatif)",
+					"type": "string"
+				},
+				{
+					"slug": "tva",
+					"label": "N° TVA intracommunautaire (facultatif)",
+					"type": "string"
+				},
+				{
+					"slug": "directeur_publication",
+					"label": "Directeur·rice de la publication",
+					"type": "string"
+				},
+				{
+					"slug": "hebergeur",
+					"label": "Hébergeur (nom, adresse, contact)",
+					"type": "text"
+				}
+			]
+		}
+	],
+	"content": {
+		"infos": [
+			{
+				"id": "infos-coordonnees",
+				"slug": "coordonnees",
+				"status": "published",
+				"data": {
+					"title": "Coordonnées",
+					"nom_commercial": "Atelier Démo",
+					"telephone": "04 78 00 00 00",
+					"email": "contact@atelier-demo.fr",
+					"whatsapp": "",
+					"adresse": "12 rue des Artisans",
+					"code_postal": "69100",
+					"ville": "Villeurbanne",
+					"zone_intervention": "Lyon et tout le Rhône",
+					"horaires": [
+						{
+							"jours": "Lundi – Vendredi",
+							"heures": "8h–12h / 13h30–18h"
+						},
+						{
+							"jours": "Samedi",
+							"heures": "Sur rendez-vous"
+						},
+						{
+							"jours": "Dimanche",
+							"heures": "Fermé"
+						}
+					],
+					"horaires_note": "Atelier fermé la première quinzaine d'août.",
+					"reseaux": [
+						{
+							"reseau": "facebook",
+							"url": "https://www.facebook.com/"
+						},
+						{
+							"reseau": "instagram",
+							"url": "https://www.instagram.com/"
+						}
+					],
+					"raison_sociale": "Atelier Démo SARL",
+					"forme_juridique": "SARL",
+					"capital": "10 000 €",
+					"siret": "000 000 000 00000",
+					"rcs": "RCS Lyon 000 000 000",
+					"tva": "",
+					"directeur_publication": "Paul Martin",
+					"hebergeur": "Site hébergé par La Forge pour le compte du client, sur l'infrastructure de Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis."
+				}
+			}
+		]
+	}
+}

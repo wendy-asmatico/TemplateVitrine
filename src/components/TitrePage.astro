@@ -1,0 +1,10 @@
+---
+/** Titre simple pour les pages sans en-tête (hero). Texte fixé dans le code. */
+interface Props { titre: string; intro?: string }
+const { titre, intro } = Astro.props;
+---
+
+<header class="conteneur pt-14 pb-2 md:pt-20">
+	<h1 class="text-4xl md:text-5xl">{titre}</h1>
+	{intro && <p class="mt-4 max-w-2xl text-lg text-attenue">{intro}</p>}
+</header>

@@ -1,0 +1,22 @@
+---
+/**
+ * Bloc de texte riche.
+ * Contenu : admin › Textes de page › fiche `texte` (titre + texte).
+ *   <Texte texte="a-propos-histoire" />
+ */
+import { PortableText } from "emdash/ui";
+import { getTexte } from "../modules/core/data";
+import Section from "./ui/Section.astro";
+interface Props { texte: string; fond?: string; id?: string; large?: boolean }
+const { texte, fond, id, large } = Astro.props;
+const t = await getTexte(texte);
+---
+
+{
+	t && (
+		<Section fond={fond} anchor={id} largeur={large ? "normal" : "etroit"}>
+			{t.titre && <h2 class="mb-8 text-3xl md:text-4xl">{t.titre}</h2>}
+			<div class="prose-forge"><PortableText value={t.contenu} /></div>
+		</Section>
+	)
+}

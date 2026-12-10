@@ -1,0 +1,24 @@
+{
+	"name": "Contact",
+	"slug": "contact",
+	"pages": [
+		{
+			"fields": [
+				{ "id": "nom", "type": "text", "label": "Nom et prénom", "name": "nom", "required": true, "width": "half" },
+				{ "id": "telephone", "type": "tel", "label": "Téléphone", "name": "telephone", "required": false, "width": "half" },
+				{ "id": "email", "type": "email", "label": "E-mail", "name": "email", "required": true, "width": "full" },
+				{ "id": "message", "type": "textarea", "label": "Votre message", "name": "message", "required": true, "width": "full", "validation": { "maxLength": 5000 } },
+				{ "id": "rgpd", "type": "checkbox", "label": "J'accepte que mes données soient utilisées pour répondre à ma demande (voir la politique de confidentialité).", "name": "rgpd", "required": true, "width": "full" }
+			]
+		}
+	],
+	"settings": {
+		"confirmationMessage": "Merci, votre message a bien été envoyé. Nous vous répondons rapidement.",
+		"notifyEmails": [],
+		"digestEnabled": false,
+		"digestHour": 9,
+		"retentionDays": 1095,
+		"spamProtection": "honeypot",
+		"submitLabel": "Envoyer"
+	}
+}

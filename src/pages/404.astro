@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+Astro.response.status = 404;
+---
+
+<Layout title="Page introuvable" robots="noindex">
+	<section class="conteneur py-28 text-center">
+		<p class="font-titre text-7xl text-primaire">404</p>
+		<h1 class="mt-4 text-3xl">Cette page n'existe pas (ou plus)</h1>
+		<p class="mt-4 text-attenue">Elle a peut-être été déplacée. Revenez à l'accueil pour continuer votre visite.</p>
+		<a href="/" class="mt-8 inline-flex rounded-bouton bg-primaire px-6 py-3 font-semibold text-primaire-texte hover:bg-primaire-fonce">Retour à l'accueil</a>
+	</section>
+</Layout>

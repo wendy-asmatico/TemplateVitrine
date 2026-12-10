@@ -1,0 +1,1378 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Démo La Forge",
+		"description": "Site vitrine Démo La Forge — template La Forge",
+		"author": "La Forge"
+	},
+	"settings": {
+		"title": "Atelier Démo",
+		"tagline": "Menuiserie sur mesure à Lyon et alentours",
+		"seo": {
+			"titleSeparator": "—"
+		}
+	},
+	"blockTypes": [],
+	"collections": [
+		{
+			"slug": "textes",
+			"label": "Textes de page",
+			"labelSingular": "Texte",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Emplacement (repère interne, non affiché)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "surtitre",
+					"label": "Surtitre (petit texte au-dessus du titre)",
+					"type": "string"
+				},
+				{
+					"slug": "titre",
+					"label": "Titre",
+					"type": "string"
+				},
+				{
+					"slug": "contenu",
+					"label": "Texte",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "image",
+					"label": "Image",
+					"type": "image"
+				},
+				{
+					"slug": "bouton_label",
+					"label": "Bouton — texte",
+					"type": "string"
+				},
+				{
+					"slug": "bouton_url",
+					"label": "Bouton — lien (/page, https://…, tel:…)",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+					}
+				},
+				{
+					"slug": "bouton2_label",
+					"label": "Bouton secondaire — texte",
+					"type": "string"
+				},
+				{
+					"slug": "bouton2_url",
+					"label": "Bouton secondaire — lien",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+					}
+				}
+			]
+		},
+		{
+			"slug": "infos",
+			"label": "Informations de l'entreprise",
+			"labelSingular": "Informations",
+			"supports": [
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom interne (ne pas modifier)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "nom_commercial",
+					"label": "Nom commercial",
+					"type": "string"
+				},
+				{
+					"slug": "telephone",
+					"label": "Téléphone (ex. 04 78 00 00 00)",
+					"type": "string"
+				},
+				{
+					"slug": "email",
+					"label": "E-mail de contact",
+					"type": "string"
+				},
+				{
+					"slug": "whatsapp",
+					"label": "Numéro WhatsApp au format international (ex. 33612345678, facultatif)",
+					"type": "string"
+				},
+				{
+					"slug": "adresse",
+					"label": "Adresse (rue)",
+					"type": "string"
+				},
+				{
+					"slug": "code_postal",
+					"label": "Code postal",
+					"type": "string"
+				},
+				{
+					"slug": "ville",
+					"label": "Ville",
+					"type": "string"
+				},
+				{
+					"slug": "zone_intervention",
+					"label": "Zone d'intervention (facultatif)",
+					"type": "string"
+				},
+				{
+					"slug": "horaires",
+					"label": "Horaires",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 14,
+						"subFields": [
+							{
+								"slug": "jours",
+								"label": "Jour(s)",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "heures",
+								"label": "Horaires (ex. 9h–12h / 14h–18h, ou Fermé)",
+								"type": "string",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "horaires_note",
+					"label": "Note sur les horaires (ex. fermeture en août)",
+					"type": "text"
+				},
+				{
+					"slug": "reseaux",
+					"label": "Réseaux sociaux",
+					"type": "repeater",
+					"validation": {
+						"maxItems": 10,
+						"subFields": [
+							{
+								"slug": "reseau",
+								"label": "Réseau",
+								"type": "select",
+								"required": true,
+								"options": [
+									"facebook",
+									"instagram",
+									"linkedin",
+									"tiktok",
+									"youtube",
+									"x",
+									"pinterest",
+									"google"
+								]
+							},
+							{
+								"slug": "url",
+								"label": "Lien",
+								"type": "url",
+								"required": true
+							}
+						]
+					}
+				},
+				{
+					"slug": "raison_sociale",
+					"label": "Raison sociale",
+					"type": "string"
+				},
+				{
+					"slug": "forme_juridique",
+					"label": "Forme juridique (SARL, SAS, EI…)",
+					"type": "string"
+				},
+				{
+					"slug": "capital",
+					"label": "Capital social (facultatif)",
+					"type": "string"
+				},
+				{
+					"slug": "siret",
+					"label": "SIRET",
+					"type": "string"
+				},
+				{
+					"slug": "rcs",
+					"label": "RCS / RM (facultatif)",
+					"type": "string"
+				},
+				{
+					"slug": "tva",
+					"label": "N° TVA intracommunautaire (facultatif)",
+					"type": "string"
+				},
+				{
+					"slug": "directeur_publication",
+					"label": "Directeur·rice de la publication",
+					"type": "string"
+				},
+				{
+					"slug": "hebergeur",
+					"label": "Hébergeur (nom, adresse, contact)",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"slug": "heros",
+			"label": "En-têtes de page",
+			"labelSingular": "En-tête",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Page (repère interne, non affiché)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "surtitre",
+					"label": "Surtitre",
+					"type": "string"
+				},
+				{
+					"slug": "titre",
+					"label": "Titre principal",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "sous_titre",
+					"label": "Sous-titre",
+					"type": "text"
+				},
+				{
+					"slug": "image",
+					"label": "Image de fond",
+					"type": "image"
+				},
+				{
+					"slug": "bouton_label",
+					"label": "Bouton principal — texte",
+					"type": "string"
+				},
+				{
+					"slug": "bouton_url",
+					"label": "Bouton principal — lien",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+					}
+				},
+				{
+					"slug": "bouton2_label",
+					"label": "Bouton secondaire — texte",
+					"type": "string"
+				},
+				{
+					"slug": "bouton2_url",
+					"label": "Bouton secondaire — lien",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+					}
+				}
+			]
+		},
+		{
+			"slug": "services",
+			"label": "Services",
+			"labelSingular": "Service",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom du service",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "description",
+					"label": "Description courte",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "image",
+					"label": "Image (facultatif)",
+					"type": "image"
+				},
+				{
+					"slug": "accueil",
+					"label": "Afficher sur la page d'accueil",
+					"type": "boolean"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit nombre = en premier)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "chiffres",
+			"label": "Chiffres clés",
+			"labelSingular": "Chiffre",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Libellé (ex. projets réalisés)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "valeur",
+					"label": "Valeur (ex. 400)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "suffixe",
+					"label": "Suffixe (ex. +, %, ans)",
+					"type": "string"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit nombre = en premier)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "temoignages",
+			"label": "Témoignages",
+			"labelSingular": "Témoignage",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Auteur",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "citation",
+					"label": "Témoignage",
+					"type": "text",
+					"required": true
+				},
+				{
+					"slug": "detail",
+					"label": "Précision (prestation, ville…)",
+					"type": "string"
+				},
+				{
+					"slug": "note",
+					"label": "Note sur 5",
+					"type": "select",
+					"validation": {
+						"options": [
+							"1",
+							"2",
+							"3",
+							"4",
+							"5"
+						]
+					}
+				},
+				{
+					"slug": "photo",
+					"label": "Photo (facultatif)",
+					"type": "image"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit nombre = en premier)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "faq",
+			"label": "Questions fréquentes",
+			"labelSingular": "Question",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Question",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "reponse",
+					"label": "Réponse",
+					"type": "text",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "rubrique",
+					"label": "Rubrique (ex. general, services — laisser « general » par défaut)",
+					"type": "string"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit nombre = en premier)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "equipe",
+			"label": "Équipe",
+			"labelSingular": "Membre",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "role",
+					"label": "Fonction",
+					"type": "string"
+				},
+				{
+					"slug": "photo",
+					"label": "Photo",
+					"type": "image"
+				},
+				{
+					"slug": "bio",
+					"label": "Présentation courte",
+					"type": "text"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit nombre = en premier)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "photos",
+			"label": "Galerie photos",
+			"labelSingular": "Photo",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Légende",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "image",
+					"label": "Photo",
+					"type": "image",
+					"required": true
+				},
+				{
+					"slug": "album",
+					"label": "Album (ex. realisations — laisser vide pour l'album principal)",
+					"type": "string"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit nombre = en premier)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "partenaires",
+			"label": "Partenaires",
+			"labelSingular": "Partenaire",
+			"supports": [
+				"drafts"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "logo",
+					"label": "Logo",
+					"type": "image"
+				},
+				{
+					"slug": "description",
+					"label": "Présentation",
+					"type": "text"
+				},
+				{
+					"slug": "url",
+					"label": "Site web",
+					"type": "url"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit = en premier)",
+					"type": "integer"
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Navigation principale",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Accueil",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "À propos",
+					"url": "/a-propos"
+				},
+				{
+					"type": "custom",
+					"label": "Services",
+					"url": "/services"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact"
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Pied de page — liens légaux",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Mentions légales",
+					"url": "/mentions-legales"
+				},
+				{
+					"type": "custom",
+					"label": "Politique de confidentialité",
+					"url": "/politique-de-confidentialite"
+				}
+			]
+		}
+	],
+	"content": {
+		"textes": [
+			{
+				"id": "accueil-atelier",
+				"slug": "accueil-atelier",
+				"status": "published",
+				"data": {
+					"title": "Accueil — Notre atelier",
+					"surtitre": "Notre atelier",
+					"titre": "Un savoir-faire artisanal, des outils modernes",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Chaque projet est dessiné avec vous puis fabriqué dans notre atelier de 400 m², à Villeurbanne."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Nous travaillons des bois issus de forêts gérées durablement et privilégions les finitions naturelles."
+								}
+							]
+						}
+					],
+					"image": {
+						"$media": {
+							"file": "media/core/atelier.jpg",
+							"alt": "L'atelier",
+							"filename": "atelier.jpg"
+						}
+					},
+					"bouton_label": "Découvrir l'atelier",
+					"bouton_url": "/a-propos"
+				}
+			},
+			{
+				"id": "a-propos-histoire",
+				"slug": "a-propos-histoire",
+				"status": "published",
+				"data": {
+					"title": "À propos — Notre histoire",
+					"titre": "Notre histoire",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Fondé en 2008 par Paul Martin, l'atelier a commencé par la restauration de meubles anciens avant de se tourner vers l'agencement sur mesure."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Aujourd'hui, nous accompagnons particuliers et professionnels dans tous leurs projets de menuiserie intérieure."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "appel-devis",
+				"slug": "appel-devis",
+				"status": "published",
+				"data": {
+					"title": "Appel à l'action — Devis",
+					"titre": "Un projet en tête ?",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parlons-en : nous vous rappelons sous 48 h."
+								}
+							]
+						}
+					],
+					"bouton_label": "Demander un devis",
+					"bouton_url": "/contact"
+				}
+			},
+			{
+				"id": "contact-intro",
+				"slug": "contact-intro",
+				"status": "published",
+				"data": {
+					"title": "Contact — Introduction",
+					"titre": "Contactez-nous",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Une question, un projet ? Écrivez-nous, nous répondons sous 48 h."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "politique-confidentialite",
+				"slug": "politique-confidentialite",
+				"status": "published",
+				"data": {
+					"title": "Politique de confidentialité",
+					"titre": "",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "[MODÈLE LA FORGE — à compléter et valider par le client, qui en reste responsable.]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Responsable du traitement"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Le responsable du traitement des données collectées sur ce site est [raison sociale], [adresse], joignable à [e-mail]."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Données collectées"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Via le formulaire de contact : nom, adresse e-mail, téléphone (facultatif) et message. Ces données servent uniquement à répondre à votre demande."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Durée de conservation"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Les messages sont conservés [durée, ex. 3 ans] à compter du dernier contact, puis supprimés."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cookies et contenus externes"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Ce site n'utilise pas de cookie publicitaire. La carte Google Maps n'est chargée qu'après votre accord ; Google peut alors déposer ses propres cookies. Vous pouvez modifier votre choix à tout moment via le lien « Gérer les cookies » en bas de page."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Vos droits"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition. Pour l'exercer, écrivez à [e-mail]. Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr)."
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"infos": [
+			{
+				"id": "infos-coordonnees",
+				"slug": "coordonnees",
+				"status": "published",
+				"data": {
+					"title": "Coordonnées",
+					"nom_commercial": "Atelier Démo",
+					"telephone": "04 78 00 00 00",
+					"email": "contact@atelier-demo.fr",
+					"whatsapp": "",
+					"adresse": "12 rue des Artisans",
+					"code_postal": "69100",
+					"ville": "Villeurbanne",
+					"zone_intervention": "Lyon et tout le Rhône",
+					"horaires": [
+						{
+							"jours": "Lundi – Vendredi",
+							"heures": "8h–12h / 13h30–18h"
+						},
+						{
+							"jours": "Samedi",
+							"heures": "Sur rendez-vous"
+						},
+						{
+							"jours": "Dimanche",
+							"heures": "Fermé"
+						}
+					],
+					"horaires_note": "Atelier fermé la première quinzaine d'août.",
+					"reseaux": [
+						{
+							"reseau": "facebook",
+							"url": "https://www.facebook.com/"
+						},
+						{
+							"reseau": "instagram",
+							"url": "https://www.instagram.com/"
+						}
+					],
+					"raison_sociale": "Atelier Démo SARL",
+					"forme_juridique": "SARL",
+					"capital": "10 000 €",
+					"siret": "000 000 000 00000",
+					"rcs": "RCS Lyon 000 000 000",
+					"tva": "",
+					"directeur_publication": "Paul Martin",
+					"hebergeur": "Site hébergé par La Forge pour le compte du client, sur l'infrastructure de Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis."
+				}
+			}
+		],
+		"heros": [
+			{
+				"id": "accueil",
+				"slug": "accueil",
+				"status": "published",
+				"data": {
+					"title": "Accueil",
+					"surtitre": "Menuisier à Lyon depuis 2008",
+					"titre": "Des meubles et agencements pensés pour durer",
+					"sous_titre": "Cuisines, dressings, bibliothèques et escaliers fabriqués dans notre atelier, posés chez vous.",
+					"image": {
+						"$media": {
+							"file": "media/sections/hero.jpg",
+							"alt": "Atelier de menuiserie",
+							"filename": "hero.jpg"
+						}
+					},
+					"bouton_label": "Demander un devis",
+					"bouton_url": "/contact",
+					"bouton2_label": "Nos réalisations",
+					"bouton2_url": "/#realisations"
+				}
+			},
+			{
+				"id": "a-propos",
+				"slug": "a-propos",
+				"status": "published",
+				"data": {
+					"title": "À propos",
+					"surtitre": "À propos",
+					"titre": "Une équipe de passionnés du bois",
+					"sous_titre": "Trois artisans, un atelier, une même exigence."
+				}
+			},
+			{
+				"id": "services",
+				"slug": "services",
+				"status": "published",
+				"data": {
+					"title": "Services",
+					"surtitre": "Services",
+					"titre": "Nos prestations",
+					"sous_titre": "Conception, fabrication et pose, pour les particuliers et les professionnels."
+				}
+			}
+		],
+		"services": [
+			{
+				"id": "service-1",
+				"slug": "service-1",
+				"status": "published",
+				"data": {
+					"title": "Agencement intérieur",
+					"description": "Dressings, placards, bibliothèques et rangements sur mesure.",
+					"accueil": true,
+					"ordre": 1
+				}
+			},
+			{
+				"id": "service-2",
+				"slug": "service-2",
+				"status": "published",
+				"data": {
+					"title": "Cuisines",
+					"description": "Conception et fabrication de cuisines en bois massif ou plaqué.",
+					"accueil": true,
+					"ordre": 2
+				}
+			},
+			{
+				"id": "service-3",
+				"slug": "service-3",
+				"status": "published",
+				"data": {
+					"title": "Escaliers",
+					"description": "Escaliers droits, quart tournant ou suspendus, adaptés à votre espace.",
+					"accueil": true,
+					"ordre": 3
+				}
+			},
+			{
+				"id": "service-4",
+				"slug": "service-4",
+				"status": "published",
+				"data": {
+					"title": "Portes et fenêtres",
+					"description": "Menuiseries intérieures et extérieures en bois.",
+					"accueil": false,
+					"ordre": 4
+				}
+			},
+			{
+				"id": "service-5",
+				"slug": "service-5",
+				"status": "published",
+				"data": {
+					"title": "Aménagement de commerces",
+					"description": "Comptoirs, présentoirs, mobilier de boutique.",
+					"accueil": false,
+					"ordre": 5
+				}
+			},
+			{
+				"id": "service-6",
+				"slug": "service-6",
+				"status": "published",
+				"data": {
+					"title": "Restauration",
+					"description": "Remise en état de meubles anciens.",
+					"accueil": false,
+					"ordre": 6
+				}
+			}
+		],
+		"chiffres": [
+			{
+				"id": "chiffre-1",
+				"slug": "chiffre-1",
+				"status": "published",
+				"data": {
+					"title": "d'expérience",
+					"valeur": "15",
+					"suffixe": " ans",
+					"ordre": 1
+				}
+			},
+			{
+				"id": "chiffre-2",
+				"slug": "chiffre-2",
+				"status": "published",
+				"data": {
+					"title": "projets réalisés",
+					"valeur": "400",
+					"suffixe": "+",
+					"ordre": 2
+				}
+			},
+			{
+				"id": "chiffre-3",
+				"slug": "chiffre-3",
+				"status": "published",
+				"data": {
+					"title": "note moyenne Google",
+					"valeur": "4,9",
+					"suffixe": "/5",
+					"ordre": 3
+				}
+			},
+			{
+				"id": "chiffre-4",
+				"slug": "chiffre-4",
+				"status": "published",
+				"data": {
+					"title": "fabriqué en atelier",
+					"valeur": "100",
+					"suffixe": " %",
+					"ordre": 4
+				}
+			}
+		],
+		"temoignages": [
+			{
+				"id": "temoignage-1",
+				"slug": "temoignage-1",
+				"status": "published",
+				"data": {
+					"title": "Claire D.",
+					"citation": "Un travail soigné, des délais tenus et une équipe à l'écoute du début à la fin.",
+					"detail": "Dressing sur mesure",
+					"note": "5",
+					"ordre": 1
+				}
+			},
+			{
+				"id": "temoignage-2",
+				"slug": "temoignage-2",
+				"status": "published",
+				"data": {
+					"title": "Thomas et Julie",
+					"citation": "Notre cuisine est exactement comme nous l'avions imaginée. Merci !",
+					"detail": "Cuisine en chêne",
+					"note": "5",
+					"ordre": 2
+				}
+			},
+			{
+				"id": "temoignage-3",
+				"slug": "temoignage-3",
+				"status": "published",
+				"data": {
+					"title": "Marc L.",
+					"citation": "Très bon conseil sur le choix des essences et des finitions.",
+					"detail": "Bibliothèque",
+					"note": "5",
+					"ordre": 3
+				}
+			}
+		],
+		"faq": [
+			{
+				"id": "faq-1",
+				"slug": "faq-1",
+				"status": "published",
+				"data": {
+					"title": "Le devis est-il gratuit ?",
+					"reponse": "Oui, le déplacement et le devis sont gratuits dans un rayon de 40 km autour de Lyon.",
+					"rubrique": "general",
+					"ordre": 1
+				}
+			},
+			{
+				"id": "faq-2",
+				"slug": "faq-2",
+				"status": "published",
+				"data": {
+					"title": "Quels sont les délais ?",
+					"reponse": "Comptez en moyenne 6 à 8 semaines entre la validation du devis et la pose.",
+					"rubrique": "general",
+					"ordre": 2
+				}
+			},
+			{
+				"id": "faq-3",
+				"slug": "faq-3",
+				"status": "published",
+				"data": {
+					"title": "Intervenez-vous en dehors de Lyon ?",
+					"reponse": "Oui, dans tout le Rhône et les départements limitrophes.",
+					"rubrique": "general",
+					"ordre": 3
+				}
+			},
+			{
+				"id": "faq-4",
+				"slug": "faq-4",
+				"status": "published",
+				"data": {
+					"title": "Proposez-vous la pose ?",
+					"reponse": "Oui, toutes nos réalisations sont posées par notre équipe.",
+					"rubrique": "services",
+					"ordre": 4
+				}
+			}
+		],
+		"equipe": [
+			{
+				"id": "membre-1",
+				"slug": "membre-1",
+				"status": "published",
+				"data": {
+					"title": "Paul Martin",
+					"role": "Fondateur, menuisier",
+					"photo": {
+						"$media": {
+							"file": "media/sections/equipe-1.jpg",
+							"alt": "Paul Martin",
+							"filename": "equipe-1.jpg"
+						}
+					},
+					"ordre": 1
+				}
+			},
+			{
+				"id": "membre-2",
+				"slug": "membre-2",
+				"status": "published",
+				"data": {
+					"title": "Sophie Bernard",
+					"role": "Conception et devis",
+					"photo": {
+						"$media": {
+							"file": "media/sections/equipe-2.jpg",
+							"alt": "Sophie Bernard",
+							"filename": "equipe-2.jpg"
+						}
+					},
+					"ordre": 2
+				}
+			},
+			{
+				"id": "membre-3",
+				"slug": "membre-3",
+				"status": "published",
+				"data": {
+					"title": "Lucas Petit",
+					"role": "Menuisier poseur",
+					"photo": {
+						"$media": {
+							"file": "media/sections/equipe-3.jpg",
+							"alt": "Lucas Petit",
+							"filename": "equipe-3.jpg"
+						}
+					},
+					"ordre": 3
+				}
+			}
+		],
+		"photos": [
+			{
+				"id": "photo-1",
+				"slug": "photo-1",
+				"status": "published",
+				"data": {
+					"title": "Réalisation 1",
+					"image": {
+						"$media": {
+							"file": "media/galerie/galerie-1.jpg",
+							"alt": "Réalisation 1",
+							"filename": "galerie-1.jpg"
+						}
+					},
+					"album": "",
+					"ordre": 1
+				}
+			},
+			{
+				"id": "photo-2",
+				"slug": "photo-2",
+				"status": "published",
+				"data": {
+					"title": "Réalisation 2",
+					"image": {
+						"$media": {
+							"file": "media/galerie/galerie-2.jpg",
+							"alt": "Réalisation 2",
+							"filename": "galerie-2.jpg"
+						}
+					},
+					"album": "",
+					"ordre": 2
+				}
+			},
+			{
+				"id": "photo-3",
+				"slug": "photo-3",
+				"status": "published",
+				"data": {
+					"title": "Réalisation 3",
+					"image": {
+						"$media": {
+							"file": "media/galerie/galerie-3.jpg",
+							"alt": "Réalisation 3",
+							"filename": "galerie-3.jpg"
+						}
+					},
+					"album": "",
+					"ordre": 3
+				}
+			},
+			{
+				"id": "photo-4",
+				"slug": "photo-4",
+				"status": "published",
+				"data": {
+					"title": "Réalisation 4",
+					"image": {
+						"$media": {
+							"file": "media/galerie/galerie-4.jpg",
+							"alt": "Réalisation 4",
+							"filename": "galerie-4.jpg"
+						}
+					},
+					"album": "",
+					"ordre": 4
+				}
+			},
+			{
+				"id": "photo-5",
+				"slug": "photo-5",
+				"status": "published",
+				"data": {
+					"title": "Réalisation 5",
+					"image": {
+						"$media": {
+							"file": "media/galerie/galerie-5.jpg",
+							"alt": "Réalisation 5",
+							"filename": "galerie-5.jpg"
+						}
+					},
+					"album": "",
+					"ordre": 5
+				}
+			},
+			{
+				"id": "photo-6",
+				"slug": "photo-6",
+				"status": "published",
+				"data": {
+					"title": "Réalisation 6",
+					"image": {
+						"$media": {
+							"file": "media/galerie/galerie-6.jpg",
+							"alt": "Réalisation 6",
+							"filename": "galerie-6.jpg"
+						}
+					},
+					"album": "",
+					"ordre": 6
+				}
+			}
+		],
+		"partenaires": [
+			{
+				"id": "partenaire-1",
+				"slug": "partenaire-1",
+				"status": "published",
+				"data": {
+					"title": "Partenaire 1",
+					"logo": {
+						"$media": {
+							"file": "media/partenaires/partenaire-1.png",
+							"alt": "Logo partenaire 1",
+							"filename": "partenaire-1.png"
+						}
+					},
+					"description": "Courte présentation du partenaire.",
+					"url": "https://example.com",
+					"ordre": 1
+				}
+			},
+			{
+				"id": "partenaire-2",
+				"slug": "partenaire-2",
+				"status": "published",
+				"data": {
+					"title": "Partenaire 2",
+					"logo": {
+						"$media": {
+							"file": "media/partenaires/partenaire-2.png",
+							"alt": "Logo partenaire 2",
+							"filename": "partenaire-2.png"
+						}
+					},
+					"description": "Courte présentation du partenaire.",
+					"url": "https://example.com",
+					"ordre": 2
+				}
+			},
+			{
+				"id": "partenaire-3",
+				"slug": "partenaire-3",
+				"status": "published",
+				"data": {
+					"title": "Partenaire 3",
+					"logo": {
+						"$media": {
+							"file": "media/partenaires/partenaire-3.png",
+							"alt": "Logo partenaire 3",
+							"filename": "partenaire-3.png"
+						}
+					},
+					"description": "Courte présentation du partenaire.",
+					"url": "https://example.com",
+					"ordre": 3
+				}
+			},
+			{
+				"id": "partenaire-4",
+				"slug": "partenaire-4",
+				"status": "published",
+				"data": {
+					"title": "Partenaire 4",
+					"logo": {
+						"$media": {
+							"file": "media/partenaires/partenaire-4.png",
+							"alt": "Logo partenaire 4",
+							"filename": "partenaire-4.png"
+						}
+					},
+					"description": "Courte présentation du partenaire.",
+					"url": "https://example.com",
+					"ordre": 4
+				}
+			}
+		]
+	}
+}

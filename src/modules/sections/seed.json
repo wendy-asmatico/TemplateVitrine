@@ -1,0 +1,563 @@
+{
+	"collections": [
+		{
+			"slug": "heros",
+			"label": "En-têtes de page",
+			"labelSingular": "En-tête",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Page (repère interne, non affiché)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "surtitre",
+					"label": "Surtitre",
+					"type": "string"
+				},
+				{
+					"slug": "titre",
+					"label": "Titre principal",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "sous_titre",
+					"label": "Sous-titre",
+					"type": "text"
+				},
+				{
+					"slug": "image",
+					"label": "Image de fond",
+					"type": "image"
+				},
+				{
+					"slug": "bouton_label",
+					"label": "Bouton principal — texte",
+					"type": "string"
+				},
+				{
+					"slug": "bouton_url",
+					"label": "Bouton principal — lien",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+					}
+				},
+				{
+					"slug": "bouton2_label",
+					"label": "Bouton secondaire — texte",
+					"type": "string"
+				},
+				{
+					"slug": "bouton2_url",
+					"label": "Bouton secondaire — lien",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+					}
+				}
+			]
+		},
+		{
+			"slug": "services",
+			"label": "Services",
+			"labelSingular": "Service",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom du service",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "description",
+					"label": "Description courte",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "image",
+					"label": "Image (facultatif)",
+					"type": "image"
+				},
+				{
+					"slug": "accueil",
+					"label": "Afficher sur la page d'accueil",
+					"type": "boolean"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit nombre = en premier)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "chiffres",
+			"label": "Chiffres clés",
+			"labelSingular": "Chiffre",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Libellé (ex. projets réalisés)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "valeur",
+					"label": "Valeur (ex. 400)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "suffixe",
+					"label": "Suffixe (ex. +, %, ans)",
+					"type": "string"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit nombre = en premier)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "temoignages",
+			"label": "Témoignages",
+			"labelSingular": "Témoignage",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Auteur",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "citation",
+					"label": "Témoignage",
+					"type": "text",
+					"required": true
+				},
+				{
+					"slug": "detail",
+					"label": "Précision (prestation, ville…)",
+					"type": "string"
+				},
+				{
+					"slug": "note",
+					"label": "Note sur 5",
+					"type": "select",
+					"validation": {
+						"options": [
+							"1",
+							"2",
+							"3",
+							"4",
+							"5"
+						]
+					}
+				},
+				{
+					"slug": "photo",
+					"label": "Photo (facultatif)",
+					"type": "image"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit nombre = en premier)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "faq",
+			"label": "Questions fréquentes",
+			"labelSingular": "Question",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Question",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "reponse",
+					"label": "Réponse",
+					"type": "text",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "rubrique",
+					"label": "Rubrique (ex. general, services — laisser « general » par défaut)",
+					"type": "string"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit nombre = en premier)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "equipe",
+			"label": "Équipe",
+			"labelSingular": "Membre",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "role",
+					"label": "Fonction",
+					"type": "string"
+				},
+				{
+					"slug": "photo",
+					"label": "Photo",
+					"type": "image"
+				},
+				{
+					"slug": "bio",
+					"label": "Présentation courte",
+					"type": "text"
+				},
+				{
+					"slug": "ordre",
+					"label": "Ordre d'affichage (petit nombre = en premier)",
+					"type": "integer"
+				}
+			]
+		}
+	],
+	"content": {
+		"heros": [
+			{
+				"id": "accueil",
+				"slug": "accueil",
+				"status": "published",
+				"data": {
+					"title": "Accueil",
+					"surtitre": "Menuisier à Lyon depuis 2008",
+					"titre": "Des meubles et agencements pensés pour durer",
+					"sous_titre": "Cuisines, dressings, bibliothèques et escaliers fabriqués dans notre atelier, posés chez vous.",
+					"image": {
+						"$media": {
+							"file": "media/sections/hero.jpg",
+							"alt": "Atelier de menuiserie",
+							"filename": "hero.jpg"
+						}
+					},
+					"bouton_label": "Demander un devis",
+					"bouton_url": "/contact",
+					"bouton2_label": "Nos réalisations",
+					"bouton2_url": "/#realisations"
+				}
+			},
+			{
+				"id": "a-propos",
+				"slug": "a-propos",
+				"status": "published",
+				"data": {
+					"title": "À propos",
+					"surtitre": "À propos",
+					"titre": "Une équipe de passionnés du bois",
+					"sous_titre": "Trois artisans, un atelier, une même exigence."
+				}
+			},
+			{
+				"id": "services",
+				"slug": "services",
+				"status": "published",
+				"data": {
+					"title": "Services",
+					"surtitre": "Services",
+					"titre": "Nos prestations",
+					"sous_titre": "Conception, fabrication et pose, pour les particuliers et les professionnels."
+				}
+			}
+		],
+		"services": [
+			{
+				"id": "service-1",
+				"slug": "service-1",
+				"status": "published",
+				"data": {
+					"title": "Agencement intérieur",
+					"description": "Dressings, placards, bibliothèques et rangements sur mesure.",
+					"accueil": true,
+					"ordre": 1
+				}
+			},
+			{
+				"id": "service-2",
+				"slug": "service-2",
+				"status": "published",
+				"data": {
+					"title": "Cuisines",
+					"description": "Conception et fabrication de cuisines en bois massif ou plaqué.",
+					"accueil": true,
+					"ordre": 2
+				}
+			},
+			{
+				"id": "service-3",
+				"slug": "service-3",
+				"status": "published",
+				"data": {
+					"title": "Escaliers",
+					"description": "Escaliers droits, quart tournant ou suspendus, adaptés à votre espace.",
+					"accueil": true,
+					"ordre": 3
+				}
+			},
+			{
+				"id": "service-4",
+				"slug": "service-4",
+				"status": "published",
+				"data": {
+					"title": "Portes et fenêtres",
+					"description": "Menuiseries intérieures et extérieures en bois.",
+					"accueil": false,
+					"ordre": 4
+				}
+			},
+			{
+				"id": "service-5",
+				"slug": "service-5",
+				"status": "published",
+				"data": {
+					"title": "Aménagement de commerces",
+					"description": "Comptoirs, présentoirs, mobilier de boutique.",
+					"accueil": false,
+					"ordre": 5
+				}
+			},
+			{
+				"id": "service-6",
+				"slug": "service-6",
+				"status": "published",
+				"data": {
+					"title": "Restauration",
+					"description": "Remise en état de meubles anciens.",
+					"accueil": false,
+					"ordre": 6
+				}
+			}
+		],
+		"chiffres": [
+			{
+				"id": "chiffre-1",
+				"slug": "chiffre-1",
+				"status": "published",
+				"data": {
+					"title": "d'expérience",
+					"valeur": "15",
+					"suffixe": " ans",
+					"ordre": 1
+				}
+			},
+			{
+				"id": "chiffre-2",
+				"slug": "chiffre-2",
+				"status": "published",
+				"data": {
+					"title": "projets réalisés",
+					"valeur": "400",
+					"suffixe": "+",
+					"ordre": 2
+				}
+			},
+			{
+				"id": "chiffre-3",
+				"slug": "chiffre-3",
+				"status": "published",
+				"data": {
+					"title": "note moyenne Google",
+					"valeur": "4,9",
+					"suffixe": "/5",
+					"ordre": 3
+				}
+			},
+			{
+				"id": "chiffre-4",
+				"slug": "chiffre-4",
+				"status": "published",
+				"data": {
+					"title": "fabriqué en atelier",
+					"valeur": "100",
+					"suffixe": " %",
+					"ordre": 4
+				}
+			}
+		],
+		"temoignages": [
+			{
+				"id": "temoignage-1",
+				"slug": "temoignage-1",
+				"status": "published",
+				"data": {
+					"title": "Claire D.",
+					"citation": "Un travail soigné, des délais tenus et une équipe à l'écoute du début à la fin.",
+					"detail": "Dressing sur mesure",
+					"note": "5",
+					"ordre": 1
+				}
+			},
+			{
+				"id": "temoignage-2",
+				"slug": "temoignage-2",
+				"status": "published",
+				"data": {
+					"title": "Thomas et Julie",
+					"citation": "Notre cuisine est exactement comme nous l'avions imaginée. Merci !",
+					"detail": "Cuisine en chêne",
+					"note": "5",
+					"ordre": 2
+				}
+			},
+			{
+				"id": "temoignage-3",
+				"slug": "temoignage-3",
+				"status": "published",
+				"data": {
+					"title": "Marc L.",
+					"citation": "Très bon conseil sur le choix des essences et des finitions.",
+					"detail": "Bibliothèque",
+					"note": "5",
+					"ordre": 3
+				}
+			}
+		],
+		"faq": [
+			{
+				"id": "faq-1",
+				"slug": "faq-1",
+				"status": "published",
+				"data": {
+					"title": "Le devis est-il gratuit ?",
+					"reponse": "Oui, le déplacement et le devis sont gratuits dans un rayon de 40 km autour de Lyon.",
+					"rubrique": "general",
+					"ordre": 1
+				}
+			},
+			{
+				"id": "faq-2",
+				"slug": "faq-2",
+				"status": "published",
+				"data": {
+					"title": "Quels sont les délais ?",
+					"reponse": "Comptez en moyenne 6 à 8 semaines entre la validation du devis et la pose.",
+					"rubrique": "general",
+					"ordre": 2
+				}
+			},
+			{
+				"id": "faq-3",
+				"slug": "faq-3",
+				"status": "published",
+				"data": {
+					"title": "Intervenez-vous en dehors de Lyon ?",
+					"reponse": "Oui, dans tout le Rhône et les départements limitrophes.",
+					"rubrique": "general",
+					"ordre": 3
+				}
+			},
+			{
+				"id": "faq-4",
+				"slug": "faq-4",
+				"status": "published",
+				"data": {
+					"title": "Proposez-vous la pose ?",
+					"reponse": "Oui, toutes nos réalisations sont posées par notre équipe.",
+					"rubrique": "services",
+					"ordre": 4
+				}
+			}
+		],
+		"equipe": [
+			{
+				"id": "membre-1",
+				"slug": "membre-1",
+				"status": "published",
+				"data": {
+					"title": "Paul Martin",
+					"role": "Fondateur, menuisier",
+					"photo": {
+						"$media": {
+							"file": "media/sections/equipe-1.jpg",
+							"alt": "Paul Martin",
+							"filename": "equipe-1.jpg"
+						}
+					},
+					"ordre": 1
+				}
+			},
+			{
+				"id": "membre-2",
+				"slug": "membre-2",
+				"status": "published",
+				"data": {
+					"title": "Sophie Bernard",
+					"role": "Conception et devis",
+					"photo": {
+						"$media": {
+							"file": "media/sections/equipe-2.jpg",
+							"alt": "Sophie Bernard",
+							"filename": "equipe-2.jpg"
+						}
+					},
+					"ordre": 2
+				}
+			},
+			{
+				"id": "membre-3",
+				"slug": "membre-3",
+				"status": "published",
+				"data": {
+					"title": "Lucas Petit",
+					"role": "Menuisier poseur",
+					"photo": {
+						"$media": {
+							"file": "media/sections/equipe-3.jpg",
+							"alt": "Lucas Petit",
+							"filename": "equipe-3.jpg"
+						}
+					},
+					"ordre": 3
+				}
+			}
+		]
+	}
+}

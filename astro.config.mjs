@@ -1,0 +1,68 @@
+// @ts-check
+/**
+ * Configuration Astro — La Forge, template site vitrine.
+ *
+ * Deux cibles, même code :
+ *   - node (défaut)        : dev local et serveur Node, base SQLite + images sur disque
+ *   - cloudflare           : FORGE_TARGET=cloudflare → Workers + D1 + R2 (voir wrangler.jsonc)
+ *
+ * Les plugins EmDash sont activés selon les modules présents dans forge.config.json.
+ */
+import { readFileSync } from "node:fs";
+import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
+import emdash, { local } from "emdash/astro";
+
+const forge = JSON.parse(readFileSync(new URL("./forge.config.json", import.meta.url), "utf8"));
+const hasModule = (/** @type {string} */ id) => forge.modules.includes(id);
+const target = process.env.FORGE_TARGET ?? "node";
+
+/** Plugins EmDash requis par les modules actifs */
+const plugins = [];
+if (hasModule("contact")) {
+	const { formsPlugin } = await import("@emdash-cms/plugin-forms");
+	plugins.push(formsPlugin({ defaultSpamProtection: "honeypot" }));
+}
+
+let adapter;
+let database;
+let storage;
+
+if (target === "cloudflare") {
+	const { default: cloudflare } = await import("@astrojs/cloudflare");
+	const { d1, r2 } = await import("@emdash-cms/cloudflare");
+	adapter = cloudflare();
+	database = d1({ binding: "DB", session: "auto", coalesce: true });
+	storage = r2({ binding: "MEDIA" });
+	// E-mails via Cloudflare Email Sending (binding "EMAIL" dans wrangler.jsonc)
+	if (process.env.FORGE_CF_EMAIL === "1") {
+		const { cloudflareEmail } = await import("@emdash-cms/cloudflare/plugins");
+		plugins.push(cloudflareEmail());
+	}
+} else {
+	const { default: node } = await import("@astrojs/node");
+	const { sqlite } = await import("emdash/db");
+	adapter = node({ mode: "standalone" });
+	database = sqlite({ url: "file:./data/data.db" });
+	storage = local({ directory: "./data/uploads", baseUrl: "/_emdash/api/media/file" });
+}
+
+export default defineConfig({
+	output: "server",
+	adapter,
+	site: process.env.SITE_URL,
+	image: { layout: "constrained", responsiveStyles: true },
+	vite: { plugins: [tailwindcss()] },
+	integrations: [
+		react(),
+		emdash({
+			database,
+			storage,
+			plugins,
+			// Administration aux couleurs de La Forge, en français
+			admin: { siteName: forge.client, footerLabel: "La Forge", locales: ["fr"] },
+		}),
+	],
+	devToolbar: { enabled: false },
+});

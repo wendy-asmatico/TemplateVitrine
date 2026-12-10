@@ -1,0 +1,207 @@
+# La Forge — template site vitrine (Astro + EmDash)
+
+Le template contient **tous les composants** de l'offre site vitrine. Pour chaque client, La Forge :
+1. garde les modules vendus,
+2. compose les pages en appelant les composants,
+3. redessine les composants au design du client.
+
+Le **client** modifie seulement le **contenu** (photos, textes, services, FAQ, coordonnées…), en remplissant des champs dans l'administration (`/_emdash/admin`). Il ne peut pas créer de page ni toucher à la mise en page.
+
+---
+
+## Démarrage
+
+Il faut Node.js 22.23 ou plus récent et pnpm (`npm install -g pnpm`). Les données locales (base + images) sont dans `data/`.
+
+```bash
+pnpm install
+pnpm forge init          # base neuve + contenu de démo
+pnpm dev                 # http://localhost:4321
+pnpm forge setup-forms   # dans un 2e terminal, serveur lancé : crée le formulaire « contact »
+```
+
+Administration en local, sans compte : http://localhost:4321/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin
+
+---
+
+## Comment c'est construit
+
+```
+src/
+  pages/              Les pages du site, composées par La Forge
+    index.astro           <Hero page="accueil" /> <Services accueil /> <Galerie /> …
+    a-propos.astro, services.astro, contact.astro, mentions-legales.astro, …
+  components/         UN FICHIER PAR COMPOSANT, à redessiner pour chaque client
+    Hero.astro, Services.astro, Galerie.astro, Faq.astro, Contact.astro, …
+    ui/                   Briques communes : Section, SectionHeader, Button, Icon
+  layouts/Layout.astro    <head>, en-tête, pied de page, bouton d'appel, bandeau cookies
+  styles/global.css       Couleurs, polices, arrondis (Tailwind)
+  modules/<module>/       Le « moteur » de chaque module (ne change pas d'un client à l'autre)
+    module.json           Nom, description, dépendances, liste de ses composants
+    seed.json             Les rubriques de l'admin (champs) + contenu de démo
+    data.ts               Lecture du contenu saisi par le client
+```
+
+**Principe :** un composant va chercher **tout seul** son contenu dans l'admin. Une page n'est qu'une liste de composants :
+
+```astro
+<Layout title="Services">
+  <Hero page="services" />
+  <Services />
+  <Faq titre="Questions fréquentes" rubrique="services" />
+  <AppelAction texte="appel-devis" />
+</Layout>
+```
+
+Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…) sont passés en props dans le code : c'est La Forge qui les fixe.
+**Une section sans contenu disparaît d'elle-même** : si le client supprime tous ses témoignages, la section n'est plus affichée.
+
+---
+
+## Les composants
+
+| Composant | Usage | Contenu (admin) |
+|---|---|---|
+| `<Hero page="accueil" />` | En-tête de page avec `<h1>`. Avec image : image en fond ; sans image : en-tête simple | En-têtes de page › fiche `accueil` |
+| `<TitrePage titre="Contact" />` | Titre simple, fixé dans le code | — |
+| `<Texte texte="a-propos-histoire" />` | Texte mis en forme | Textes de page |
+| `<TexteImage texte="accueil-atelier" imageAGauche />` | Texte + image | Textes de page |
+| `<AppelAction texte="appel-devis" />` | Bandeau avec boutons | Textes de page |
+| `<Services titre="…" accueil lienTout="/services" />` | Cartes de services (`accueil` = seulement ceux cochés pour l'accueil) | Services |
+| `<Chiffres />` | Chiffres clés | Chiffres clés |
+| `<Temoignages titre="…" />` | Avis clients avec étoiles | Témoignages |
+| `<Faq titre="…" rubrique="services" />` | Questions dépliables + données pour Google | Questions fréquentes |
+| `<Equipe titre="…" />` | Membres de l'équipe | Équipe |
+| `<Galerie titre="…" album="chantiers" limite={6} />` | Photos avec agrandissement | Galerie photos |
+| `<Partenaires titre="…" cartes />` | Logos (ou cartes avec présentation) | Partenaires |
+| `<Contact />` | Formulaire + coordonnées + itinéraire + carte | Textes de page (`contact-intro`), Informations, Formulaires |
+| `<Carte … />` | Google Maps chargée après consentement | Informations (adresse) |
+| `<Horaires titre="…" />` | Tableau des horaires | Informations |
+| `<MentionsLegales />` | Mentions légales générées automatiquement | Informations |
+| `<BoutonAppel />` | Bouton d'appel et WhatsApp flottants sur mobile (dans le Layout) | Informations |
+| `<BandeauCookies />` | Bandeau RGPD (dans le Layout) | — |
+| `<Header />`, `<Footer />` | En-tête (menu, logo, téléphone), pied de page (coordonnées, horaires, réseaux) | Réglages, Menus, Informations |
+
+Props communes à la plupart : `fond="defaut" | "alterne" | "accent"` et `id="ancre"` (pour un lien `#ancre`).
+
+---
+
+## Ce que le client peut modifier
+
+| Rubrique de l'admin | Le client peut… |
+|---|---|
+| **Informations de l'entreprise** | Changer nom, adresse (la carte et l'itinéraire suivent), téléphone (le bouton d'appel suit), e-mail, WhatsApp, horaires, réseaux sociaux (ajouter, retirer, changer un lien), informations légales (reprises dans les mentions légales) |
+| **En-têtes de page** | Changer photo, titre, sous-titre, texte des boutons |
+| **Textes de page** | Changer titres, textes, photos des blocs de présentation |
+| **Services, Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
+| **Formulaires** | Consulter les messages reçus |
+| **Réglages** | Changer nom du site, slogan, logo, favicon |
+
+Réservé à La Forge : pages, ordre et choix des sections, design, menu, liens des boutons, champs des formulaires, SEO.
+Conseil : créez le compte du client avec le rôle **Éditeur**, pas Administrateur.
+
+---
+
+## Nouveau client : la marche à suivre
+
+1. Copier le template dans un nouveau dépôt, puis mettre le nom du client dans `forge.config.json`.
+2. **Retirer les modules non vendus :**
+   ```bash
+   pnpm forge list
+   pnpm forge remove galerie partenaires
+   pnpm forge init
+   ```
+   La commande supprime les composants du module, ses rubriques dans l'admin et son contenu de démo, **et retire automatiquement les composants des pages** (imports et balises).
+3. **Composer les pages** dans `src/pages/` : ajouter, retirer ou réordonner les composants.
+4. **Redessiner** : d'abord `src/styles/global.css` (couleurs, polices, arrondis), puis chaque composant de `src/components/`, librement.
+   Règle à garder : les images EmDash s'affichent avec `<Image image={…} />` de `emdash/ui` (ce sont des objets, pas des URL).
+5. Saisir le contenu réel du client dans l'admin, ou dans les `seed.json` avant `forge init`.
+6. Déployer (voir plus bas).
+
+### Ajouter une nouvelle page
+
+Créer `src/pages/nom-de-la-page.astro`, puis l'ajouter au menu dans l'admin (Menus). Pour un en-tête modifiable par le client, créer une fiche dans « En-têtes de page » avec l'identifiant `nom-de-la-page`, puis utiliser `<Hero page="nom-de-la-page" />`.
+
+### Ajouter un texte modifiable
+
+Créer une fiche dans « Textes de page » (ex. identifiant `services-intro`), puis utiliser `<Texte texte="services-intro" />` ou `<TexteImage texte="services-intro" />`.
+
+---
+
+## Créer un nouveau module
+
+Pour un module agenda, réservation, devis…
+
+1. Créer `src/modules/<id>/module.json` avec `{ "id", "label", "description", "dependsOn": ["core"], "components": ["Agenda.astro"] }`.
+2. Déclarer ses rubriques dans `seed.json` (`collections`, `content`). Format : https://docs.emdashcms.com
+3. Écrire la lecture des données dans `data.ts`, en s'appuyant sur `getListe()` et `getFiche()` de `src/lib/contenus.ts`.
+4. Créer le composant `src/components/Agenda.astro`.
+5. Si le module a besoin de formulaires, les déclarer dans `forms/<slug>.json`.
+6. Ajouter le module dans `forge.config.json`, puis lancer `pnpm forge init`.
+
+---
+
+## Docker (mise en ligne sur VPS)
+
+Chaque site client tourne dans un conteneur Docker. Les données du client (base SQLite + images envoyées) sont dans le dossier `data/`, monté en volume : elles survivent aux redémarrages et aux mises à jour.
+
+### Tester en local
+
+```bash
+cp .env.example .env              # puis compléter .env (au minimum EMDASH_ENCRYPTION_KEY)
+npx emdash secrets generate       # génère la valeur de EMDASH_ENCRYPTION_KEY
+docker compose up --build
+```
+
+1. Ouvrir http://localhost:4321/_emdash/admin.
+2. L'assistant de première connexion demande le nom du site, le slogan et s'il faut **installer le contenu de démo**, puis crée le compte administrateur.
+3. Dans l'admin, ouvrir **Forms** et créer le formulaire `contact` (modèle : `src/modules/contact/forms/contact.json`).
+
+### Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `Dockerfile` | Construit l'image du site (Node 24, build Astro, dépendances de production) |
+| `docker-compose.yml` | Lance le conteneur : port 4321, volume `./data`, variables du fichier `.env` |
+| `.env.example` | Modèle des variables : adresse du site, clé de chiffrement, SMTP. Copier en `.env`, **jamais sur Git** |
+| `.dockerignore` | Fichiers exclus de l'image |
+
+### Variables d'environnement
+
+| Variable | Obligatoire | Rôle |
+|---|---|---|
+| `SITE_URL` | Oui | Adresse publique du site, ex. `https://client.fr` |
+| `EMDASH_ENCRYPTION_KEY` | Oui | Chiffre les mots de passe enregistrés dans l'admin (SMTP). À sauvegarder à part : sans elle, ces réglages sont illisibles |
+| `EMAIL_SMTP_*` | Non | Envoi des e-mails ; peut aussi se régler dans l'admin › Paramètres › E-mail |
+
+### En production (à préciser avec la personne qui gère le serveur)
+
+- Un reverse proxy (Traefik, Nginx, Caddy…) doit envoyer le domaine du client vers le port 4321 du conteneur et gérer le HTTPS. La connexion à l'admin par clé d'accès (passkey) exige le HTTPS.
+- **Sauvegarder** régulièrement le dossier `data/` de chaque client, ainsi que sa clé `EMDASH_ENCRYPTION_KEY`.
+- Mise à jour d'un site : `git pull`, puis `docker compose up -d --build`. Les données de `data/` sont conservées.
+
+## Déploiement Cloudflare (alternative)
+
+Le même code peut aussi tourner sur Cloudflare (Workers + D1 + R2) :
+
+```bash
+npx wrangler login
+# dans wrangler.jsonc, remplacer « forge-client » par le nom du client, puis :
+npx wrangler d1 create <client>
+npx wrangler r2 bucket create <client>-media
+pnpm deploy:cf
+```
+
+## Commandes
+
+| Commande | Rôle |
+|---|---|
+| `pnpm dev` | Serveur de développement |
+| `pnpm forge list` | Liste des modules et de leurs composants |
+| `pnpm forge remove <id…>` | Supprimer des modules (et les retirer des pages) |
+| `pnpm forge init` | Base neuve + contenu de démo |
+| `pnpm forge reset-db` | Effacer la base et les médias locaux |
+| `pnpm forge setup-forms` | Créer les formulaires des modules (dev, serveur lancé) |
+| `pnpm build` / `pnpm deploy:cf` | Build Node / build + déploiement Cloudflare |
+
+> Les rubriques de l'admin ne sont créées qu'à la **création** de la base : après avoir ajouté ou retiré un module en local, relancer `pnpm forge init`.

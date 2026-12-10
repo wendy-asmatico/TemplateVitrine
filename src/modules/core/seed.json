@@ -1,0 +1,360 @@
+{
+	"settings": {
+		"title": "Atelier Démo",
+		"tagline": "Menuiserie sur mesure à Lyon et alentours",
+		"seo": {
+			"titleSeparator": "—"
+		}
+	},
+	"collections": [
+		{
+			"slug": "textes",
+			"label": "Textes de page",
+			"labelSingular": "Texte",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Emplacement (repère interne, non affiché)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "surtitre",
+					"label": "Surtitre (petit texte au-dessus du titre)",
+					"type": "string"
+				},
+				{
+					"slug": "titre",
+					"label": "Titre",
+					"type": "string"
+				},
+				{
+					"slug": "contenu",
+					"label": "Texte",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "image",
+					"label": "Image",
+					"type": "image"
+				},
+				{
+					"slug": "bouton_label",
+					"label": "Bouton — texte",
+					"type": "string"
+				},
+				{
+					"slug": "bouton_url",
+					"label": "Bouton — lien (/page, https://…, tel:…)",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+					}
+				},
+				{
+					"slug": "bouton2_label",
+					"label": "Bouton secondaire — texte",
+					"type": "string"
+				},
+				{
+					"slug": "bouton2_url",
+					"label": "Bouton secondaire — lien",
+					"type": "string",
+					"validation": {
+						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
+					}
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Navigation principale",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Accueil",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "À propos",
+					"url": "/a-propos"
+				},
+				{
+					"type": "custom",
+					"label": "Services",
+					"url": "/services"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact"
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Pied de page — liens légaux",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Mentions légales",
+					"url": "/mentions-legales"
+				},
+				{
+					"type": "custom",
+					"label": "Politique de confidentialité",
+					"url": "/politique-de-confidentialite"
+				}
+			]
+		}
+	],
+	"content": {
+		"textes": [
+			{
+				"id": "accueil-atelier",
+				"slug": "accueil-atelier",
+				"status": "published",
+				"data": {
+					"title": "Accueil — Notre atelier",
+					"surtitre": "Notre atelier",
+					"titre": "Un savoir-faire artisanal, des outils modernes",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Chaque projet est dessiné avec vous puis fabriqué dans notre atelier de 400 m², à Villeurbanne."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Nous travaillons des bois issus de forêts gérées durablement et privilégions les finitions naturelles."
+								}
+							]
+						}
+					],
+					"image": {
+						"$media": {
+							"file": "media/core/atelier.jpg",
+							"alt": "L'atelier",
+							"filename": "atelier.jpg"
+						}
+					},
+					"bouton_label": "Découvrir l'atelier",
+					"bouton_url": "/a-propos"
+				}
+			},
+			{
+				"id": "a-propos-histoire",
+				"slug": "a-propos-histoire",
+				"status": "published",
+				"data": {
+					"title": "À propos — Notre histoire",
+					"titre": "Notre histoire",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Fondé en 2008 par Paul Martin, l'atelier a commencé par la restauration de meubles anciens avant de se tourner vers l'agencement sur mesure."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Aujourd'hui, nous accompagnons particuliers et professionnels dans tous leurs projets de menuiserie intérieure."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "appel-devis",
+				"slug": "appel-devis",
+				"status": "published",
+				"data": {
+					"title": "Appel à l'action — Devis",
+					"titre": "Un projet en tête ?",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Parlons-en : nous vous rappelons sous 48 h."
+								}
+							]
+						}
+					],
+					"bouton_label": "Demander un devis",
+					"bouton_url": "/contact"
+				}
+			},
+			{
+				"id": "contact-intro",
+				"slug": "contact-intro",
+				"status": "published",
+				"data": {
+					"title": "Contact — Introduction",
+					"titre": "Contactez-nous",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Une question, un projet ? Écrivez-nous, nous répondons sous 48 h."
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "politique-confidentialite",
+				"slug": "politique-confidentialite",
+				"status": "published",
+				"data": {
+					"title": "Politique de confidentialité",
+					"titre": "",
+					"contenu": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "[MODÈLE LA FORGE — à compléter et valider par le client, qui en reste responsable.]"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Responsable du traitement"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Le responsable du traitement des données collectées sur ce site est [raison sociale], [adresse], joignable à [e-mail]."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Données collectées"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Via le formulaire de contact : nom, adresse e-mail, téléphone (facultatif) et message. Ces données servent uniquement à répondre à votre demande."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Durée de conservation"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Les messages sont conservés [durée, ex. 3 ans] à compter du dernier contact, puis supprimés."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cookies et contenus externes"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Ce site n'utilise pas de cookie publicitaire. La carte Google Maps n'est chargée qu'après votre accord ; Google peut alors déposer ses propres cookies. Vous pouvez modifier votre choix à tout moment via le lien « Gérer les cookies » en bas de page."
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Vos droits"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition. Pour l'exercer, écrivez à [e-mail]. Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr)."
+								}
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}
