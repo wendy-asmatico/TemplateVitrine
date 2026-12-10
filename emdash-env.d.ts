@@ -73,6 +73,32 @@ export interface Equipe {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Evenement {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  debut: string;
+  fin?: string;
+  journee?: boolean;
+  resume?: string;
+  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  lieu?: string;
+  adresse?: string;
+  en_ligne?: boolean;
+  prix?: string;
+  lien_inscription?: string;
+  complet?: boolean;
+  annule?: boolean;
+  description?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Faq {
   id: string;
   slug: string | null;
@@ -276,6 +302,7 @@ declare module "emdash" {
     articles: Article;
     chiffres: Chiffre;
     equipe: Equipe;
+    evenements: Evenement;
     faq: Faq;
     heros: Hero;
     infos: Info;

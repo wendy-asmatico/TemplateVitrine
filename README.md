@@ -81,6 +81,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<BoutonAppel />` | Bouton d'appel et WhatsApp flottants sur mobile (dans le Layout) | Informations |
 | `<BandeauCookies />` | Bandeau RGPD (dans le Layout) | — |
 | `<DerniersArticles nombre={3} categorie="…" />` | Les derniers articles du blog (ex. sur l'accueil) | Articles du blog |
+| `<Agenda titre="…" nombre={3} />` | Les prochains événements (ex. sur l'accueil) ; disparaît s'il n'y en a aucun | Agenda |
 | `<Reseaux titre="…" limite={8} filtres />` | Carrousel des publications (vidéos, photos) avec filtres par réseau | Réseaux sociaux |
 | `<Header />`, `<Footer />` | En-tête (menu, logo, téléphone), pied de page (coordonnées, horaires, réseaux) | Informations (logo), Menus, Réglages (nom du site) |
 
@@ -125,6 +126,22 @@ Dans le contenu d'un article, le client tape `/` pour insérer :
 - des **boutons** (bloc *Boutons*, ex. « Demander un devis ») : style du site (composant `BoutonsArticle.astro`).
 
 Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
+
+## Le module agenda (événements)
+
+Rubrique **Agenda** de l'admin : une fiche par événement — nom, début et fin (date + heure), « toute la journée », résumé, image, lieu et adresse (vides = à l'adresse de l'entreprise), en ligne, prix, lien d'inscription, complet, annulé, description.
+
+| Adresse | Contenu |
+|---|---|
+| `/agenda` | Les événements à venir (du plus proche au plus lointain), puis les 6 derniers passés (réglable dans `src/pages/agenda/index.astro`, `PASSES_AFFICHES`) |
+| `/agenda/<événement>` | La fiche : date, lieu + itinéraire, prix, bouton « S'inscrire », « Ajouter à mon calendrier », description, partage |
+| `/agenda/<événement>.ics` | Le fichier d'ajout au calendrier (Google Agenda, Apple, Outlook) |
+
+- **Les événements passés se rangent tout seuls** : la cliente n'a rien à supprimer.
+- **Complet / Annulé** : un badge s'affiche, le bouton d'inscription disparaît (l'événement annulé est barré).
+- Les heures sont saisies et affichées à l'**heure de Paris** (réglage `timezone` du seed, et `FUSEAU` dans `src/modules/agenda/data.ts`).
+- Chaque événement envoie à Google ses **données structurées « Event »** (affichage enrichi dans les résultats) et figure dans le `sitemap.xml`.
+- Le menu reçoit l'entrée « Agenda » ; sur l'accueil : `<Agenda section="accueil-agenda" titre="Prochains rendez-vous" />`.
 
 ## Le module réseaux sociaux
 
