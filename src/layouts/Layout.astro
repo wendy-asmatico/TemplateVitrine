@@ -7,6 +7,7 @@ import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { getSite } from "../lib/site";
 import { getInfos } from "../modules/infos/data";
+import { mediaUrl } from "../lib/media";
 import BoutonAppel from "../components/BoutonAppel.astro";
 import BandeauCookies from "../components/BandeauCookies.astro";
 import Header from "../components/Header.astro";
@@ -26,6 +27,9 @@ interface Props {
 const { title, description, image, canonical, robots, content } = Astro.props;
 const [site, infos] = await Promise.all([getSite(), getInfos()]);
 const fullTitle = title ? `${title} ${site.separator} ${site.title}` : site.tagline ? `${site.title} ${site.separator} ${site.tagline}` : site.title;
+// Logo et favicon : ceux saisis par le client dans « Informations de l'entreprise », sinon ceux des Paramètres
+const logo = infos.logo ?? site.logo?.url ?? null;
+const favicon = mediaUrl(infos.favicon) ?? site.favicon;
 const metaDescription = description || site.tagline || undefined;
 
 const pageCtx = createPublicPageContext({
@@ -51,13 +55,13 @@ const pageCtx = createPublicPageContext({
 		{robots && <meta name="robots" content={robots} />}
 		<meta property="og:locale" content="fr_FR" />
 		<!-- description, canonical, Open Graph, Twitter et JSON-LD : générés par <EmDashHead> -->
-		{site.favicon ? <link rel="icon" href={site.favicon} /> : <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
+		{favicon ? <link rel="icon" href={favicon} /> : <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
 		<EmDashHead page={pageCtx} />
 	</head>
 	<body class="flex min-h-dvh flex-col">
 		<EmDashBodyStart page={pageCtx} />
 		<a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-fond focus:px-4 focus:py-2">Aller au contenu</a>
-		<Header site={site} telephone={infos.telephone} telHref={infos.telHref} />
+		<Header site={site} telephone={infos.telephone} telHref={infos.telHref} logo={logo} />
 		<main id="contenu" class="flex-1">
 			<slot />
 		</main>

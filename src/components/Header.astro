@@ -1,12 +1,15 @@
 ---
 import type { Site } from "../lib/site";
+import { Image } from "emdash/ui";
 import Icon from "./ui/Icon.astro";
 interface Props {
 	site: Site;
 	telephone?: string;
+	/** Logo : objet image (Informations de l'entreprise) ou URL (Paramètres) */
+	logo?: Record<string, any> | string | null;
 	telHref?: string;
 }
-const { site, telephone, telHref } = Astro.props;
+const { site, telephone, telHref, logo } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (url: string) => (url.replace(/\/$/, "") || "/") === current;
 ---
@@ -14,7 +17,7 @@ const isCurrent = (url: string) => (url.replace(/\/$/, "") || "/") === current;
 <header class="sticky top-0 z-40 border-b border-bordure bg-fond/90 backdrop-blur">
 	<div class="conteneur flex h-16 items-center justify-between gap-6 md:h-20">
 		<a href="/" class="flex items-center gap-3 font-titre text-xl font-semibold">
-			{site.logo ? <img src={site.logo.url} alt={site.title} class="h-10 w-auto" /> : site.title}
+			{logo ? <Image image={logo as any} alt={site.title} class="h-10 w-auto object-contain" loading="eager" /> : site.title}
 		</a>
 
 		<nav aria-label="Navigation principale" class="hidden md:block">

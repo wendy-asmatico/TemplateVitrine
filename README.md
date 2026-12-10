@@ -80,7 +80,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<MentionsLegales />` | Mentions légales générées automatiquement | Informations |
 | `<BoutonAppel />` | Bouton d'appel et WhatsApp flottants sur mobile (dans le Layout) | Informations |
 | `<BandeauCookies />` | Bandeau RGPD (dans le Layout) | — |
-| `<Header />`, `<Footer />` | En-tête (menu, logo, téléphone), pied de page (coordonnées, horaires, réseaux) | Réglages, Menus, Informations |
+| `<Header />`, `<Footer />` | En-tête (menu, logo, téléphone), pied de page (coordonnées, horaires, réseaux) | Informations (logo), Menus, Réglages (nom du site) |
 
 Props communes à la plupart : `fond="defaut" | "alterne" | "accent"` et `id="ancre"` (pour un lien `#ancre`).
 
@@ -90,12 +90,12 @@ Props communes à la plupart : `fond="defaut" | "alterne" | "accent"` et `id="an
 
 | Rubrique de l'admin | Le client peut… |
 |---|---|
-| **Informations de l'entreprise** | Changer nom, adresse (la carte et l'itinéraire suivent), téléphone (le bouton d'appel suit), e-mail, WhatsApp, horaires, réseaux sociaux (ajouter, retirer, changer un lien), informations légales (reprises dans les mentions légales) |
+| **Informations de l'entreprise** | Changer nom, **logo, favicon**, adresse (la carte et l'itinéraire suivent), téléphone (le bouton d'appel suit), e-mail, WhatsApp, horaires, réseaux sociaux (ajouter, retirer, changer un lien), informations légales (reprises dans les mentions légales) |
 | **En-têtes de page** | Changer photo, titre, sous-titre, texte des boutons |
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
 | **Services, Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
 | **Formulaires** | Consulter les messages reçus |
-| **Réglages** | Changer nom du site, slogan, logo, favicon |
+| **Réglages** (Paramètres) | Réservé à l'Administrateur : nom du site, slogan. Le logo et le favicon se gèrent dans « Informations de l'entreprise » |
 
 Réservé à La Forge : pages, ordre et choix des sections, design, menu, liens des boutons, champs des formulaires, SEO.
 Conseil : créez le compte du client avec le rôle **Éditeur**, pas Administrateur.

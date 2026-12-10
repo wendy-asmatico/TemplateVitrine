@@ -99,6 +99,16 @@
 					"type": "string"
 				},
 				{
+					"slug": "logo",
+					"label": "Logo (affiché dans l'en-tête — PNG transparent ou SVG)",
+					"type": "image"
+				},
+				{
+					"slug": "favicon",
+					"label": "Favicon (petite icône de l'onglet du navigateur — image carrée, 512 × 512 px)",
+					"type": "image"
+				},
+				{
 					"slug": "telephone",
 					"label": "Téléphone (ex. 04 78 00 00 00)",
 					"type": "string"
@@ -856,6 +866,20 @@
 				"data": {
 					"title": "Coordonnées",
 					"nom_commercial": "Atelier Démo",
+					"logo": {
+						"$media": {
+							"file": "media/infos/logo.png",
+							"alt": "Atelier Démo",
+							"filename": "logo.png"
+						}
+					},
+					"favicon": {
+						"$media": {
+							"file": "media/infos/favicon.png",
+							"alt": "Atelier Démo",
+							"filename": "favicon.png"
+						}
+					},
 					"telephone": "04 78 00 00 00",
 					"email": "contact@atelier-demo.fr",
 					"whatsapp": "",

@@ -39,6 +39,9 @@ export async function getInfos() {
 		edit: (entry?.edit ?? {}) as Record<string, Record<string, string>>,
 		id: (entry?.data as Raw)?.id as string | undefined,
 		nomCommercial: str(d.nom_commercial),
+		/** Logo et favicon : objets image EmDash (afficher avec <Image image={…} /> ou mediaUrl()) */
+		logo: (d.logo ?? null) as Record<string, any> | null,
+		favicon: (d.favicon ?? null) as Record<string, any> | null,
 		telephone,
 		telHref: telephone ? `tel:${telephone.replace(/[^\d+]/g, "").replace(/^0/, "+33")}` : "",
 		email: str(d.email),
