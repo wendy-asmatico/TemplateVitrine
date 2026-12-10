@@ -11,7 +11,11 @@ interface Props {
 }
 const { site, telephone, telHref, logo } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isCurrent = (url: string) => (url.replace(/\/$/, "") || "/") === current;
+const isCurrent = (url: string) => {
+	const cible = url.replace(/\/$/, "") || "/";
+	// La rubrique reste active sur ses sous-pages (ex. « Blog » sur /blog/mon-article)
+	return cible === current || (cible !== "/" && !cible.includes("#") && current.startsWith(cible + "/"));
+};
 ---
 
 <header class="sticky top-0 z-40 border-b border-bordure bg-fond/90 backdrop-blur">

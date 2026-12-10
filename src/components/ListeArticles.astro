@@ -1,0 +1,38 @@
+---
+/**
+ * Grille d'articles avec pagination (pages /blog, catégorie, étiquette).
+ * Le lien « Articles plus anciens » transmet le curseur EmDash dans ?suite=…
+ */
+import type { ArticleResume } from "../modules/blog/data";
+import ArticleCarte from "./ArticleCarte.astro";
+interface Props { articles: ArticleResume[]; suite: string | null; vide?: string }
+const { articles, suite, vide = "Aucun article pour le moment." } = Astro.props;
+const enPagination = Astro.url.searchParams.has("suite");
+const lien = (cursor: string) => {
+	const url = new URL(Astro.url);
+	url.searchParams.set("suite", cursor);
+	return url.pathname + url.search;
+};
+---
+
+{
+	articles.length > 0 ? (
+		<ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
+			{articles.map((a) => (
+				<li>
+					<ArticleCarte article={a} titreNiveau="h2" />
+				</li>
+			))}
+		</ul>
+	) : (
+		<p class="text-attenue">{vide}</p>
+	)
+}
+{
+	(suite || enPagination) && (
+		<nav class="mt-12 flex flex-wrap justify-between gap-4" aria-label="Pagination des articles">
+			{enPagination ? <a href={Astro.url.pathname} class="font-semibold text-primaire">← Articles les plus récents</a> : <span />}
+			{suite && <a href={lien(suite)} class="font-semibold text-primaire">Articles plus anciens →</a>}
+		</nav>
+	)
+}
