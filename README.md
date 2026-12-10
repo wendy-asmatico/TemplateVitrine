@@ -126,6 +126,16 @@ Dans le contenu d'un article, le client tape `/` pour insérer :
 
 Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
 
+## Le module réseaux sociaux
+
+Rubrique **Réseaux sociaux** de l'admin : une fiche par publication (légende, Vidéo ou Photo, réseau, lien, image, ordre). Composant `<Reseaux />` : carrousel avec flèches et filtres « Tous / Instagram / TikTok… » (seulement les réseaux présents).
+
+- **Vidéos TikTok, YouTube, Instagram et Facebook** : la vidéo se lit **sur le site**, dans une fenêtre, après accord pour les contenus externes (cookies). Il suffit de coller le lien tel que le réseau le donne (« Copier le lien » / « Partager ») : `tiktok.com/@compte/video/…` ou lien court `vm.tiktok.com/…`, `instagram.com/reel/…` ou `/p/…`, `youtube.com/watch?v=…`, `/shorts/…`, `youtu.be/…`, `facebook.com/…/videos/…`.
+- **Snapchat** (et les fiches de type Photo) : la carte ouvre la publication sur le réseau, dans un nouvel onglet.
+- **Image de la carte** : récupérée automatiquement pour TikTok et YouTube si la cliente n'en met pas ; à fournir pour Instagram, Facebook et Snapchat (capture ou photo d'origine).
+- Pas de récupération automatique de toutes les publications : l'API Instagram demande un compte professionnel et une application Meta, celle de TikTok une validation développeur, et Snapchat n'en a pas pour ça.
+- Le design se refait dans `src/components/Reseaux.astro` (taille des cartes, grille au lieu du carrousel, etc.).
+
 ## Le module apparence (couleurs modifiables par le client)
 
 Dans l'admin, rubrique **Apparence du site** : 5 couleurs à choisir avec un sélecteur, et une case **« Utiliser mes couleurs »** (décochée = design d'origine de `global.css`, les couleurs choisies restent enregistrées).

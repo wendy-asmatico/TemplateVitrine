@@ -1,10 +1,11 @@
 /**
  * Module réseaux — publications (vidéos, photos) ajoutées par la cliente avec leur lien.
  *
- *  - TikTok et YouTube : la vidéo peut se lire sur le site (après consentement) ;
- *    si aucune image n'est fournie, la miniature est récupérée automatiquement.
- *  - Instagram, Snapchat, Facebook : la publication s'ouvre sur le réseau ;
- *    la cliente fournit l'image (ces réseaux ne donnent pas la miniature à partir d'un simple lien).
+ *  - Vidéos TikTok, YouTube, Instagram (reels et publications) et Facebook : lues sur le site,
+ *    dans une fenêtre, après consentement (lecteurs officiels intégrables, sans API ni compte).
+ *  - Snapchat : la publication s'ouvre sur le réseau (pas de lecteur intégrable).
+ *  - Miniature automatique pour TikTok et YouTube si aucune image n'est fournie ;
+ *    pour Instagram, Facebook et Snapchat, la cliente fournit l'image.
  */
 import { getListe } from "../../lib/contenus";
 
@@ -25,6 +26,41 @@ export type Publication = {
 };
 
 const idTikTok = (url: string) => url.match(/tiktok\.com\/.*\/video\/(\d+)/)?.[1] ?? null;
+const codeInstagram = (url: string) => url.match(/instagram\.com\/(?:[\w.]+\/)?(reels?|p|tv)\/([\w-]+)/);
+const estVideoFacebook = (url: string) => /facebook\.com\/.*(videos?|watch|reel)|fb\.watch\//.test(url);
+
+// Liens courts TikTok (vm.tiktok.com/…, tiktok.com/t/…) : on suit la redirection pour trouver la vraie adresse
+const redirections = new Map<string, string>();
+async function lienComplet(lien: string): Promise<string> {
+	if (!/vm\.tiktok\.com|vt\.tiktok\.com|tiktok\.com\/t\//.test(lien)) return lien;
+	if (redirections.has(lien)) return redirections.get(lien)!;
+	try {
+		const r = await fetch(lien, { redirect: "follow", signal: AbortSignal.timeout(3000) });
+		redirections.set(lien, r.url || lien);
+	} catch {
+		return lien;
+	}
+	return redirections.get(lien)!;
+}
+
+function lecteurPour(reseau: string, lien: string): string | null {
+	if (reseau === "TikTok") {
+		const id = idTikTok(lien);
+		return id ? `https://www.tiktok.com/player/v1/${id}` : null;
+	}
+	if (reseau === "YouTube") {
+		const id = idYouTube(lien);
+		return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+	}
+	if (reseau === "Instagram") {
+		const m = codeInstagram(lien);
+		return m ? `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed/` : null;
+	}
+	if (reseau === "Facebook" && estVideoFacebook(lien)) {
+		return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(lien)}&show_text=false`;
+	}
+	return null;
+}
 const idYouTube = (url: string) =>
 	url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/)?.[1] ?? null;
 
@@ -51,10 +87,10 @@ export async function getPublications(opts: { reseau?: Reseau; limite?: number }
 
 	return Promise.all(
 		liste.map(async (p) => {
-			const lien = String(p.lien ?? "");
+			const lien = (await lienComplet(String(p.lien ?? "").trim())).trim();
 			const tiktok = p.reseau === "TikTok" ? idTikTok(lien) : null;
 			const youtube = p.reseau === "YouTube" ? idYouTube(lien) : null;
-			const lecteur = p.type !== "Photo" && tiktok ? `https://www.tiktok.com/player/v1/${tiktok}` : youtube ? `https://www.youtube-nocookie.com/embed/${youtube}` : null;
+			const lecteur = p.type === "Photo" ? null : lecteurPour(p.reseau, lien);
 			let miniature: string | null = null;
 			if (!p.image && tiktok) miniature = await miniatureTikTok(lien);
 			if (!p.image && youtube) miniature = `https://i.ytimg.com/vi/${youtube}/hqdefault.jpg`;

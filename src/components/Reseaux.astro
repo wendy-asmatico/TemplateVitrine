@@ -4,8 +4,8 @@
  * Contenu : admin › Réseaux sociaux (la cliente colle le lien de chaque publication).
  *   <Reseaux section="accueil-reseaux" titre="En coulisses, en vidéo" />
  *
- * Au clic : TikTok et YouTube se lisent sur le site (après accord pour les contenus externes),
- * Instagram, Snapchat et Facebook s'ouvrent sur le réseau dans un nouvel onglet.
+ * Au clic : les vidéos TikTok, YouTube, Instagram et Facebook se lisent sur le site
+ * (après accord pour les contenus externes) ; Snapchat et les photos s'ouvrent sur le réseau.
  */
 import { Image } from "emdash/ui";
 import { getSection } from "../lib/sections";
@@ -46,6 +46,7 @@ const uid = `reseaux-${Math.random().toString(36).slice(2, 7)}`;
 								rel="noopener noreferrer"
 								class="group block"
 								data-lecteur={p.lecteur ?? undefined}
+								data-reseau-lien={p.reseau}
 								aria-label={`${p.type === "Vidéo" ? "Voir la vidéo" : "Voir la photo"} sur ${p.reseau} : ${p.legende}`}
 							>
 								<div class="relative aspect-[3/4] overflow-hidden rounded-carte bg-surface">
@@ -76,7 +77,7 @@ const uid = `reseaux-${Math.random().toString(36).slice(2, 7)}`;
 
 			<dialog class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/85" aria-label="Lecture de la vidéo" data-dialogue={uid}>
 				<div class="relative flex h-dvh w-screen items-center justify-center p-4" data-fond-dialogue>
-					<div class="relative aspect-[9/16] h-[85vh] max-w-full overflow-hidden rounded-carte bg-black text-white" data-cadre>
+					<div class="relative aspect-[9/16] h-[85vh] max-w-full overflow-hidden rounded-carte bg-black text-white data-[instagram]:bg-white" data-cadre>
 						<div class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center" data-consentement>
 							<p class="font-semibold">Lire cette vidéo charge un contenu du réseau social, qui peut déposer des cookies.</p>
 							<button type="button" class="rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte" data-accepter>Lire la vidéo</button>
@@ -130,6 +131,8 @@ const uid = `reseaux-${Math.random().toString(36).slice(2, 7)}`;
 			if (!lien) return; // Instagram, Snapchat… : le lien s'ouvre sur le réseau
 			e.preventDefault();
 			lecteur = lien.dataset.lecteur!;
+			// Le lecteur Instagram affiche aussi l'en-tête du compte : fond blanc et cadre un peu plus haut
+			cadre.toggleAttribute("data-instagram", lien.dataset.reseauLien === "Instagram");
 			dialogue.querySelector<HTMLAnchorElement>("[data-ouvrir]")!.href = lien.href;
 			cadre.querySelector("iframe")?.remove();
 			consentement.classList.remove("hidden");
