@@ -4,22 +4,25 @@
  * Contenu : admin › Textes de page › fiche `texte` (surtitre, titre, texte, image, bouton).
  *   <TexteImage texte="accueil-atelier" imageAGauche />
  */
+import { getSection } from "../lib/sections";
 import { Image, PortableText } from "emdash/ui";
 import { getTexte } from "../modules/core/data";
 import Section from "./ui/Section.astro";
 import Button from "./ui/Button.astro";
-interface Props { texte: string; imageAGauche?: boolean; fond?: string; id?: string }
-const { texte, imageAGauche, fond, id } = Astro.props;
+interface Props { texte: string; imageAGauche?: boolean; fond?: string; id?: string; section?: string }
+const { texte, imageAGauche, fond, id, section } = Astro.props;
 const t = await getTexte(texte);
+const r = await getSection(section);
+
 ---
 
 {
 	t && (
-		<Section fond={fond} anchor={id}>
+		<Section fond={fond} anchor={id} reglage={r}>
 			<div class:list={["grid items-center gap-12", t.image && "md:grid-cols-2"]}>
 				<div class:list={[imageAGauche && "md:order-2"]}>
 					{t.surtitre && <p class="mb-3 text-sm font-semibold tracking-wider text-primaire uppercase">{t.surtitre}</p>}
-					{t.titre && <h2 class="text-3xl md:text-4xl">{t.titre}</h2>}
+					{(r.titre ?? t.titre) && <h2 class="text-3xl md:text-4xl">{r.titre ?? t.titre}</h2>}
 					{t.contenu && <div class="prose-forge mt-6"><PortableText value={t.contenu} /></div>}
 					{t.bouton_label && <div class="mt-8"><Button href={t.bouton_url} label={t.bouton_label} /></div>}
 				</div>

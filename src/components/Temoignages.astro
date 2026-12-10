@@ -4,24 +4,27 @@
  * Contenu : admin › Témoignages.
  *   <Temoignages titre="Ils nous ont fait confiance" />
  */
+import { getSection } from "../lib/sections";
 import { Image } from "emdash/ui";
 import { getTemoignages } from "../modules/sections/data";
 import Section from "./ui/Section.astro";
 import SectionHeader from "./ui/SectionHeader.astro";
 import Icon from "./ui/Icon.astro";
-interface Props { titre?: string; intro?: string; fond?: string; id?: string }
-const { titre, intro, fond = "alterne", id } = Astro.props;
+interface Props { titre?: string; intro?: string; fond?: string; id?: string; section?: string }
+const { titre, intro, fond = "alterne", id, section } = Astro.props;
 const items = await getTemoignages();
+const r = await getSection(section);
+
 ---
 
 {
 	items.length > 0 && (
-		<Section fond={fond} anchor={id}>
-			<SectionHeader titre={titre} intro={intro} align="centre" />
+		<Section fond={fond} anchor={id} reglage={r}>
+			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} align="centre" />
 			<ul class="grid gap-6 md:grid-cols-3" role="list">
 				{items.map((t) => (
 					<li>
-						<figure class="flex h-full flex-col rounded-carte border border-bordure bg-fond p-7 text-texte">
+						<figure class="flex h-full flex-col rounded-carte border border-bordure carte p-7">
 							{Number(t.note) > 0 && (
 								<p class="mb-4 flex gap-1 text-primaire" aria-label={`Note : ${t.note} sur 5`}>
 									{Array.from({ length: 5 }, (_, i) => (

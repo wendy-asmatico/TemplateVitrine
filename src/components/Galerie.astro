@@ -5,21 +5,24 @@
  *   <Galerie titre="Nos réalisations" id="realisations" />
  *   <Galerie titre="…" album="chantiers" />     ← seulement les photos de l'album « chantiers »
  */
+import { getSection } from "../lib/sections";
 import { Image } from "emdash/ui";
 import { getPhotos } from "../modules/galerie/data";
 import Section from "./ui/Section.astro";
 import SectionHeader from "./ui/SectionHeader.astro";
 import Icon from "./ui/Icon.astro";
-interface Props { titre?: string; intro?: string; album?: string; limite?: number; fond?: string; id?: string }
-const { titre, intro, album, limite, fond, id } = Astro.props;
+interface Props { titre?: string; intro?: string; album?: string; limite?: number; fond?: string; id?: string; section?: string }
+const { titre, intro, album, limite, fond, id, section } = Astro.props;
 const photos = (await getPhotos(album)).slice(0, limite ?? 200);
+const r = await getSection(section);
+
 const dialogId = `galerie-${album || "principale"}-${Math.random().toString(36).slice(2, 7)}`;
 ---
 
 {
 	photos.length > 0 && (
-		<Section fond={fond} anchor={id}>
-			<SectionHeader titre={titre} intro={intro} />
+		<Section fond={fond} anchor={id} reglage={r}>
+			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} />
 			<ul class="grid grid-cols-2 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3" role="list" data-galerie={dialogId}>
 				{photos.map((p, i) => (
 					<li>

@@ -25,7 +25,8 @@ if (hasModule("contact")) {
 	plugins.push(formsPlugin({ defaultSpamProtection: "honeypot" }));
 }
 
-if (hasModule("apparence")) {
+// Sélecteur de couleur dans l'admin (sections des pages, module apparence)
+{
 	const { colorPlugin } = await import("@emdash-cms/plugin-color");
 	plugins.push(colorPlugin());
 }

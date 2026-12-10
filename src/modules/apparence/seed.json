@@ -59,6 +59,16 @@
 						"pattern": "^#[0-9a-fA-F]{6}$"
 					},
 					"defaultValue": "#fffdfa"
+				},
+				{
+					"slug": "couleur_carte",
+					"label": "Couleur des cartes et encadrés (services, avis, formulaires…)",
+					"type": "string",
+					"widget": "color:picker",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					},
+					"defaultValue": "#ffffff"
 				}
 			]
 		}
@@ -75,7 +85,8 @@
 					"couleur_principale": "#b4471f",
 					"couleur_secondaire": "#d8c3a5",
 					"couleur_accent": "#1f2a2e",
-					"couleur_fond": "#fffdfa"
+					"couleur_fond": "#fffdfa",
+					"couleur_carte": "#ffffff"
 				}
 			}
 		]

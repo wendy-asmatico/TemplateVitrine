@@ -15,6 +15,7 @@ export interface Apparence {
   couleur_secondaire?: string;
   couleur_accent?: string;
   couleur_fond?: string;
+  couleur_carte?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -126,7 +127,7 @@ export interface Info {
   zone_intervention?: string;
   horaires?: { "jours": string; "heures": string }[];
   horaires_note?: string;
-  reseaux?: { "reseau": "facebook" | "instagram" | "linkedin" | "tiktok" | "youtube" | "x" | "pinterest" | "google"; "url": string }[];
+  reseaux?: { "reseau": "facebook" | "instagram" | "linkedin" | "tiktok" | "snapchat" | "youtube" | "x" | "pinterest" | "google"; "url": string }[];
   raison_sociale?: string;
   forme_juridique?: string;
   capital?: string;
@@ -168,6 +169,43 @@ export interface Photo {
   image: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   album?: string;
   ordre?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Publication {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  type?: "Vidéo" | "Photo";
+  reseau: "Instagram" | "TikTok" | "Snapchat" | "Facebook" | "YouTube";
+  lien: string;
+  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  ordre?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface ReglagesSection {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  afficher?: boolean;
+  surtitre?: string;
+  titre?: string;
+  intro?: string;
+  fond?: "Couleur prévue par le design" | "Couleur libre (ci-dessous)";
+  couleur_fond?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -243,6 +281,8 @@ declare module "emdash" {
     infos: Info;
     partenaires: Partenaire;
     photos: Photo;
+    publications: Publication;
+    reglages_sections: ReglagesSection;
     services: Service;
     temoignages: Temoignage;
     textes: Texte;

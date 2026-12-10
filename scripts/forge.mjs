@@ -95,9 +95,58 @@ function buildSeed() {
 		if (existsSync(media)) cpSync(media, join(SEED_DIR, "media", m.id), { recursive: true });
 	}
 
-	writeJson(join(SEED_DIR, "seed.json"), seed);
+	// Fiches « Sections des pages » : une par composant placé avec section="…" dans src/pages
+	if (seed.collections.some((c) => c.slug === "reglages_sections")) {
+		const fiches = sectionsDesPages();
+		const existantes = new Set((seed.content.reglages_sections ?? []).map((e) => e.slug));
+		seed.content.reglages_sections = [...(seed.content.reglages_sections ?? []), ...fiches.filter((f) => !existantes.has(f.slug))];
+	}
+
 	for (const key of ["blockTypes"]) if (!seed[key].length) delete seed[key];
+	writeJson(join(SEED_DIR, "seed.json"), seed);
 	log(`seed/seed.json régénéré : ${modules.length} modules, ${seed.collections.length} collections`);
+}
+
+/**
+ * Parcourt src/pages et repère les composants placés avec un attribut section="…".
+ * Pour chacun, prépare une fiche « Sections des pages » pré-remplie avec le titre et
+ * l'introduction écrits dans le code (la cliente pourra les modifier dans l'admin).
+ */
+function sectionsDesPages() {
+	const pagesDir = join(ROOT, "src/pages");
+	const walk = (dir) =>
+		readdirSync(dir).flatMap((f) => {
+			const p = join(dir, f);
+			return statSync(p).isDirectory() ? walk(p) : p.endsWith(".astro") ? [p] : [];
+		});
+	const attr = (tag, name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? "";
+	const fiches = [];
+	for (const file of walk(pagesDir)) {
+		const src = readFileSync(file, "utf8");
+		const rel = file.slice(pagesDir.length + 1).replace(/\.astro$/, "");
+		const pageTitre = src.match(/<Layout[^>]*\btitle="([^"]+)"/)?.[1] ?? (rel === "index" ? "Accueil" : rel);
+		for (const m of src.matchAll(/<([A-Z][A-Za-z]+)\b([^>]*?\bsection="([^"]+)"[^>]*)>/gs)) {
+			const [, composant, tag, id] = m;
+			const titre = attr(tag, "titre");
+			const noms = { Texte: "Texte", TexteImage: "Texte + image", AppelAction: "Appel à l'action", Contact: "Formulaire de contact", Chiffres: "Chiffres clés", Services: "Services", DerniersArticles: "Derniers articles", Reseaux: "Réseaux sociaux" };
+			const libelle = titre || `${noms[composant] ?? composant}${attr(tag, "texte") ? ` (${attr(tag, "texte")})` : ""}`;
+			fiches.push({
+				id: `section-${id}`,
+				slug: id,
+				status: "published",
+				data: {
+					title: `${pageTitre} — ${libelle}`,
+					afficher: true,
+					surtitre: "",
+					titre,
+					intro: attr(tag, "intro"),
+					fond: "Couleur prévue par le design",
+					couleur_fond: "#ffffff",
+				},
+			});
+		}
+	}
+	return fiches;
 }
 
 // ─── list ──────────────────────────────────────────────────────────

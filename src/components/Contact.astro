@@ -8,6 +8,7 @@
  *   <Contact />
  *   <Contact texte="contact-intro" formulaire="contact" carte={false} />
  */
+import { getSection } from "../lib/sections";
 import { PortableText } from "emdash/ui";
 import { Form } from "@emdash-cms/plugin-forms/ui";
 import { getTexte } from "../modules/core/data";
@@ -17,16 +18,18 @@ import Icon from "./ui/Icon.astro";
 import Carte from "./Carte.astro";
 import "@emdash-cms/plugin-forms/styles";
 
-interface Props { texte?: string; formulaire?: string; coordonnees?: boolean; carte?: boolean; fond?: string; id?: string }
-const { texte = "contact-intro", formulaire = "contact", coordonnees = true, carte = true, fond, id } = Astro.props;
+interface Props { texte?: string; formulaire?: string; coordonnees?: boolean; carte?: boolean; fond?: string; id?: string; section?: string }
+const { texte = "contact-intro", formulaire = "contact", coordonnees = true, carte = true, fond, id, section } = Astro.props;
 const [t, infos] = await Promise.all([getTexte(texte), getInfos()]);
 const afficherCarte = carte && infos.carteEmbedUrl;
+const r = await getSection(section);
+
 ---
 
-<Section fond={fond} anchor={id}>
+<Section fond={fond} anchor={id} reglage={r}>
 	<div class="grid gap-12 lg:grid-cols-5">
 		<div class="lg:col-span-3">
-			{t?.titre && <h2 class="text-3xl md:text-4xl">{t.titre}</h2>}
+			{(r.titre ?? t?.titre) && <h2 class="text-3xl md:text-4xl">{r.titre ?? t?.titre}</h2>}
 			{t?.contenu && <div class="mt-4 text-lg opacity-80"><PortableText value={t.contenu} /></div>}
 			<div class="forge-form mt-8"><Form id={formulaire} /></div>
 		</div>
@@ -35,7 +38,7 @@ const afficherCarte = carte && infos.carteEmbedUrl;
 			(coordonnees || afficherCarte) && (
 				<aside class="space-y-6 lg:col-span-2">
 					{coordonnees && (
-						<ul class="space-y-4 rounded-carte border border-bordure bg-fond p-7 text-texte" role="list">
+						<ul class="space-y-4 rounded-carte border border-bordure carte p-7" role="list">
 							{infos.telephone && (
 								<li class="flex gap-3">
 									<Icon name="phone" class="mt-0.5 size-5 shrink-0 text-primaire" />
