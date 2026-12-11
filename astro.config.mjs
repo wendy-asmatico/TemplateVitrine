@@ -20,7 +20,17 @@ const target = process.env.FORGE_TARGET ?? "node";
 
 /** Plugins EmDash requis par les modules actifs */
 const plugins = [];
-if (hasModule("contact")) {
+/** Plugins déclarés dans les module.json des modules actifs (ex. contact, devis → plugin-forms) */
+const pluginsDemandes = new Set(
+	forge.modules.flatMap((/** @type {string} */ id) => {
+		try {
+			return JSON.parse(readFileSync(new URL(`./src/modules/${id}/module.json`, import.meta.url), "utf8")).plugins ?? [];
+		} catch {
+			return [];
+		}
+	}),
+);
+if (pluginsDemandes.has("@emdash-cms/plugin-forms")) {
 	const { formsPlugin } = await import("@emdash-cms/plugin-forms");
 	plugins.push(formsPlugin({ defaultSpamProtection: "honeypot" }));
 }

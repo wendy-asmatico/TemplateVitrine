@@ -86,6 +86,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<BoutonAppel />` | Bouton d'appel et WhatsApp flottants sur mobile (dans le Layout) | Informations |
 | `<BandeauCookies />` | Bandeau RGPD (dans le Layout) | — |
 | `<DerniersArticles nombre={3} categorie="…" />` | Les derniers articles du blog (ex. sur l'accueil) | Articles du blog |
+| `<Devis section="…" formulaire="devis" />` | Formulaire de demande de devis en 3 étapes (projet + photos/plans, budget et délai, coordonnées) | Formulaires › Demande de devis |
 | `<Newsletter section="…" fond="accent" />` | Bloc d'inscription à la newsletter : icône ou image, titre, description, formulaire (e-mail, case d'accord) | Newsletter, Abonnés newsletter |
 | `<Etapes titre="…" parcours="principal" numeros />` | Suite d'étapes numérotées reliées par une ligne (« Comment se passe votre séance »), avec icône ou numéro | Étapes |
 | `<Agenda titre="…" nombre={3} />` | Les prochains événements (ex. sur l'accueil) ; disparaît s'il n'y en a aucun | Agenda |
@@ -133,6 +134,18 @@ Dans le contenu d'un article, le client tape `/` pour insérer :
 - des **boutons** (bloc *Boutons*, ex. « Demander un devis ») : style du site (composant `BoutonsArticle.astro`).
 
 Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
+
+## Le module devis
+
+Page **`/devis`** (entrée « Devis » dans le menu) : un formulaire en **3 étapes** — 1. le projet (type, description, jusqu'à 2 photos, plans ou croquis en image ou PDF, 10 Mo chacun) ; 2. budget, délai, ville du chantier, particulier ou professionnel ; 3. coordonnées et accord RGPD. Puis la suite d'étapes « Et ensuite ? » (module étapes).
+
+- Fait avec le **plugin Forms**, comme le contact : le formulaire est créé par `pnpm forge setup-forms` à partir de `src/modules/devis/forms/devis.json`.
+- Dans **admin › Formulaires › Demande de devis**, le client voit les demandes et les fichiers joints, les exporte, et modifie les questions et les choix proposés (types de projet, tranches de budget…).
+- **À régler pour chaque client** dans ce même écran : les **destinataires** des demandes (e-mail de l'entreprise) — comme pour le formulaire de contact.
+- Le visiteur reçoit un **e-mail de confirmation** (« Nous avons bien reçu votre demande »), modifiable au même endroit.
+- Les types de projet de la démo sont ceux d'un menuisier : **à adapter** au métier du client dans `devis.json` avant le `setup-forms`, ou ensuite dans l'admin.
+- Le bouton « Demander un devis » de l'accueil pointe vers `/contact` dans la démo : le faire pointer vers `/devis` dans admin › Textes si le module est gardé.
+- Les styles des formulaires (contact, devis) sont dans `src/styles/global.css` (`.forge-form`).
 
 ## Le module newsletter
 
