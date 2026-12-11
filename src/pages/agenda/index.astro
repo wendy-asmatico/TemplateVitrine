@@ -3,6 +3,7 @@
  * Page /agenda — événements à venir, puis les derniers événements passés (module agenda).
  * Le titre et l'introduction se règlent ici.
  */
+import { t } from "../../lib/langue";
 import Layout from "../../layouts/Layout.astro";
 import TitrePage from "../../components/TitrePage.astro";
 import EvenementCarte from "../../components/EvenementCarte.astro";
@@ -18,8 +19,8 @@ const [{ evenements: aVenir, cacheHint }, { evenements: passes }] = await Promis
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<Layout title="Agenda" description="Nos prochains rendez-vous : ateliers, salons, portes ouvertes.">
-	<TitrePage titre="Agenda" intro="Nos prochains rendez-vous." />
+<Layout title={t("Agenda")} description={t("Nos prochains rendez-vous : ateliers, salons, portes ouvertes.")}>
+	<TitrePage titre={t("Agenda")} intro={t("Nos prochains rendez-vous.")} />
 	<section class="conteneur py-10 md:py-14">
 		{
 			aVenir.length > 0 ? (
@@ -31,14 +32,14 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 					))}
 				</ul>
 			) : (
-				<p class="rounded-carte bg-surface p-8 text-center text-attenue">Aucun événement prévu pour le moment. Revenez bientôt !</p>
+				<p class="rounded-carte bg-surface p-8 text-center text-attenue">{t("Aucun événement prévu pour le moment. Revenez bientôt !")}</p>
 			)
 		}
 	</section>
 	{
 		passes.length > 0 && (
 			<section class="conteneur pb-16 md:pb-24" aria-labelledby="passes">
-				<h2 id="passes" class="mb-8 text-2xl">Événements passés</h2>
+				<h2 id="passes" class="mb-8 text-2xl">{t("Événements passés")}</h2>
 				<ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
 					{passes.map((e) => (
 						<li>

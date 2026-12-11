@@ -7,6 +7,7 @@
  * Au clic : les vidéos TikTok, YouTube, Instagram et Facebook se lisent sur le site
  * (après accord pour les contenus externes) ; Snapchat et les photos s'ouvrent sur le réseau.
  */
+import { t } from "../lib/langue";
 import { Image } from "emdash/ui";
 import { getSection } from "../lib/sections";
 import { getPublications } from "../modules/reseaux/data";
@@ -27,8 +28,8 @@ const uid = `reseaux-${Math.random().toString(36).slice(2, 7)}`;
 			<div class="flex flex-wrap items-end justify-between gap-6">
 				<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} />
 				{filtres && reseaux.length > 1 && (
-					<div class="mb-10 flex flex-wrap gap-2 md:mb-14" role="group" aria-label="Filtrer par réseau" data-filtres={uid}>
-						<button type="button" class="rounded-bouton border border-bordure px-4 py-2 text-sm font-semibold aria-pressed:bg-primaire aria-pressed:text-primaire-texte" aria-pressed="true" data-filtre="">Tous</button>
+					<div class="mb-10 flex flex-wrap gap-2 md:mb-14" role="group" aria-label={t("Filtrer par réseau")} data-filtres={uid}>
+						<button type="button" class="rounded-bouton border border-bordure px-4 py-2 text-sm font-semibold aria-pressed:bg-primaire aria-pressed:text-primaire-texte" aria-pressed="true" data-filtre="">{t("Tous")}</button>
 						{reseaux.map((nom) => (
 							<button type="button" class="rounded-bouton border border-bordure px-4 py-2 text-sm font-semibold aria-pressed:bg-primaire aria-pressed:text-primaire-texte" aria-pressed="false" data-filtre={nom}>{nom}</button>
 						))}
@@ -47,7 +48,7 @@ const uid = `reseaux-${Math.random().toString(36).slice(2, 7)}`;
 								class="group block"
 								data-lecteur={p.lecteur ?? undefined}
 								data-reseau-lien={p.reseau}
-								aria-label={`${p.type === "Vidéo" ? "Voir la vidéo" : "Voir la photo"} sur ${p.reseau} : ${p.legende}`}
+								aria-label={t(p.type === "Vidéo" ? "Voir la vidéo sur {reseau} : {legende}" : "Voir la photo sur {reseau} : {legende}", { reseau: p.reseau, legende: p.legende })}
 							>
 								<div class="relative aspect-[3/4] overflow-hidden rounded-carte bg-surface">
 									{p.image ? (
@@ -70,21 +71,21 @@ const uid = `reseaux-${Math.random().toString(36).slice(2, 7)}`;
 					))}
 				</ul>
 				<div class="mt-4 hidden justify-end gap-2 md:flex">
-					<button type="button" class="rounded-full border border-bordure p-3 hover:bg-surface" aria-label="Publications précédentes" data-precedent={uid}><Icon name="arrow" class="size-5 rotate-180" /></button>
-					<button type="button" class="rounded-full border border-bordure p-3 hover:bg-surface" aria-label="Publications suivantes" data-suivant={uid}><Icon name="arrow" class="size-5" /></button>
+					<button type="button" class="rounded-full border border-bordure p-3 hover:bg-surface" aria-label={t("Publications précédentes")} data-precedent={uid}><Icon name="arrow" class="size-5 rotate-180" /></button>
+					<button type="button" class="rounded-full border border-bordure p-3 hover:bg-surface" aria-label={t("Publications suivantes")} data-suivant={uid}><Icon name="arrow" class="size-5" /></button>
 				</div>
 			</div>
 
-			<dialog class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/85" aria-label="Lecture de la vidéo" data-dialogue={uid}>
+			<dialog class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/85" aria-label={t("Lecture de la vidéo")} data-dialogue={uid}>
 				<div class="relative flex h-dvh w-screen items-center justify-center p-4" data-fond-dialogue>
 					<div class="relative aspect-[9/16] h-[85vh] max-w-full overflow-hidden rounded-carte bg-black text-white data-[instagram]:bg-white" data-cadre>
 						<div class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center" data-consentement>
-							<p class="font-semibold">Lire cette vidéo charge un contenu du réseau social, qui peut déposer des cookies.</p>
-							<button type="button" class="rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte" data-accepter>Lire la vidéo</button>
-							<a class="text-sm underline" target="_blank" rel="noopener noreferrer" data-ouvrir>Ou l'ouvrir sur le réseau</a>
+							<p class="font-semibold">{t("Lire cette vidéo charge un contenu du réseau social, qui peut déposer des cookies.")}</p>
+							<button type="button" class="rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte" data-accepter>{t("Lire la vidéo")}</button>
+							<a class="text-sm underline" target="_blank" rel="noopener noreferrer" data-ouvrir>{t("Ou l'ouvrir sur le réseau")}</a>
 						</div>
 					</div>
-					<button type="button" class="absolute top-4 right-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label="Fermer" data-fermer><Icon name="close" class="size-6" /></button>
+					<button type="button" class="absolute top-4 right-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label={t("Fermer")} data-fermer><Icon name="close" class="size-6" /></button>
 				</div>
 			</dialog>
 		</Section>

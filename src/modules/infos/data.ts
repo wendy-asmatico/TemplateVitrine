@@ -5,7 +5,7 @@
  *   const infos = await getInfos();
  *   infos.telephone, infos.telHref, infos.adresseComplete, infos.itineraireUrl, infos.reseaux…
  */
-import { getEmDashEntry } from "emdash";
+import { getEntreeTraduite } from "../../lib/contenus";
 
 export type Reseau = "facebook" | "instagram" | "linkedin" | "tiktok" | "snapchat" | "youtube" | "x" | "pinterest" | "google";
 
@@ -40,7 +40,7 @@ type Raw = Record<string, any>;
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
 export async function getInfos() {
-	const { entry } = await getEmDashEntry("infos" as any, "coordonnees");
+	const { entry } = await getEntreeTraduite("infos", "coordonnees");
 	const d: Raw = (entry?.data as Raw) ?? {};
 
 	const telephone = str(d.telephone);

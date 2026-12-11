@@ -12,12 +12,14 @@
 					"slug": "title",
 					"label": "Nom",
 					"type": "string",
-					"required": true
+					"required": true,
+					"translatable": false
 				},
 				{
 					"slug": "logo",
 					"label": "Logo",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "description",
@@ -27,12 +29,14 @@
 				{
 					"slug": "url",
 					"label": "Site web",
-					"type": "url"
+					"type": "url",
+					"translatable": false
 				},
 				{
 					"slug": "ordre",
 					"label": "Ordre d'affichage (petit = en premier)",
-					"type": "integer"
+					"type": "integer",
+					"translatable": false
 				}
 			]
 		}

@@ -7,6 +7,7 @@
  * Inscription immédiate ; envoi vers Brevo / Resend réglé dans .env (voir outils.ts).
  * Fonctionne sans JavaScript (on revient sur la page avec un message).
  */
+import { contexte, langue, lien, t } from "../lib/langue";
 import { Image } from "emdash/ui";
 import { getSection } from "../lib/sections";
 import { getBlocNewsletter } from "../modules/newsletter/data";
@@ -19,10 +20,10 @@ const titre = r.titre ?? bloc.titre;
 const description = r.intro ?? bloc.description;
 const retour = Astro.url.searchParams.get("newsletter");
 const MESSAGES: Record<string, { texte: string; ok: boolean }> = {
-	ok: { texte: "Merci, vous êtes inscrit·e à la newsletter !", ok: true },
-	deja: { texte: "Cette adresse est déjà inscrite. Merci de votre fidélité !", ok: true },
-	"erreur-champs": { texte: "Merci de vérifier votre adresse e-mail et de cocher la case d'accord.", ok: false },
-	erreur: { texte: "L'inscription n'a pas pu être enregistrée. Réessayez dans un instant.", ok: false },
+	ok: { texte: t("Merci, vous êtes inscrit·e à la newsletter !"), ok: true },
+	deja: { texte: t("Cette adresse est déjà inscrite. Merci de votre fidélité !"), ok: true },
+	"erreur-champs": { texte: t("Merci de vérifier votre adresse e-mail et de cocher la case d'accord."), ok: false },
+	erreur: { texte: t("L'inscription n'a pas pu être enregistrée. Réessayez dans un instant."), ok: false },
 };
 const message = retour ? MESSAGES[retour] : null;
 const avecVisuel = bloc.image || (bloc.icone && bloc.icone !== "Aucune");
@@ -52,15 +53,15 @@ const avecVisuel = bloc.image || (bloc.icone && bloc.icone !== "Aucune");
 					{message.texte}
 				</p>
 			)}
-			<form method="post" action="/newsletter/inscription" class="grid gap-4">
-				<input type="hidden" name="retour" value={`${Astro.url.pathname}#${id}`} />
+			<form method="post" action={`/newsletter/inscription?langue=${langue()}`} class="grid gap-4">
+				<input type="hidden" name="retour" value={`${contexte()?.chemin ?? Astro.url.pathname}#${id}`} />
 				<label class="grid gap-1.5">
-					<span class="font-semibold">E-mail</span>
+					<span class="font-semibold">{t("E-mail")}</span>
 					<input name="email" type="email" required maxlength="200" autocomplete="email" class="rounded-carte border border-bordure bg-transparent px-4 py-3" />
 				</label>
 				<label class="flex items-start gap-3 text-sm">
 					<input type="checkbox" name="accord" value="oui" required class="mt-0.5 size-4 accent-[var(--color-primaire)]" />
-					<span>{bloc.texteAccord} <a href="/politique-de-confidentialite" class="underline">Données personnelles</a></span>
+					<span>{bloc.texteAccord} <a href={lien("/politique-de-confidentialite")} class="underline">{t("Données personnelles")}</a></span>
 				</label>
 				{/* Champ piège pour les robots, invisible pour les visiteurs */}
 				<label class="absolute -left-[9999px]" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off" /></label>

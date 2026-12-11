@@ -11,7 +11,9 @@
  * Événement récurrent (« tous les mois ») : debut / fin sont ceux de la PROCHAINE date,
  * `occurrences` contient toutes les dates et `prochaines` celles à venir (voir recurrence.ts).
  */
-import { getEmDashCollection, getEmDashEntry } from "emdash";
+import { getCollectionTraduite, getEntreeTraduite } from "../../lib/contenus";
+import { estDefaut, lien, locale, t } from "../../lib/langue";
+import { prixNombre, prixTexte } from "../../lib/format";
 import { getInfos } from "../infos/data";
 import { FUSEAU, calculerOccurrences, cleDuJour, lireDatesExclues, recurrenceTexte, type Occurrence } from "./recurrence";
 
@@ -22,6 +24,7 @@ type Data = Record<string, any>;
 
 export type Evenement = {
 	slug: string;
+	slugPage: string;
 	url: string;
 	titre: string;
 	resume: string;
@@ -32,7 +35,10 @@ export type Evenement = {
 	lieu: string;
 	adresse: string;
 	enLigne: boolean;
+	/** Prix affiché, dans la langue de la page (« Gratuit », « 25 € »…), vide si aucun */
 	prix: string;
+	/** Prix pour Google : 0 = gratuit, null = non renseigné */
+	prixNombre: number | null;
 	inscription: string;
 	complet: boolean;
 	annule: boolean;
@@ -74,8 +80,11 @@ function versEvenement(entry: { id: string; data: Data }, maintenant = Date.now(
 	const affichee = prochaines[0] ?? occurrences[occurrences.length - 1] ?? { cle: "", debut: premier, fin: finPremier };
 	const places = Number.parseInt(String(d.places ?? ""), 10);
 	return {
-		slug: entry.id,
-		url: `${AGENDA_URL}/${entry.id}`,
+		/** Identifiant commun à toutes les langues (slug français) : sert aux inscriptions */
+		slug: String((entry as any).slugDefaut ?? entry.id),
+		/** Slug de la fiche dans la langue de la page (adresse) */
+		slugPage: entry.id,
+		url: lien(`${AGENDA_URL}/${entry.id}`),
 		titre: d.title,
 		resume: str(d.resume),
 		image: d.image ?? null,
@@ -85,7 +94,8 @@ function versEvenement(entry: { id: string; data: Data }, maintenant = Date.now(
 		lieu: str(d.lieu),
 		adresse: str(d.adresse),
 		enLigne: !!d.en_ligne,
-		prix: str(d.prix),
+		prix: prixTexte(d.prix_type, d.prix_montant),
+		prixNombre: prixNombre(d.prix_type, d.prix_montant),
 		inscription: str(d.lien_inscription),
 		complet: !!d.complet,
 		annule: !!d.annule,
@@ -105,7 +115,7 @@ function finDeJournee(d: Date) {
 
 export async function getEvenements(opts: { quand?: "a-venir" | "passes" | "tous"; limite?: number } = {}) {
 	const quand = opts.quand ?? "a-venir";
-	const { entries, cacheHint } = await getEmDashCollection("evenements" as any, { status: "published", limit: 500 } as any);
+	const { entries, cacheHint } = await getCollectionTraduite("evenements", { status: "published", limit: 500 });
 	let liste = (entries as any[]).map((e) => versEvenement(e)).filter((e): e is Evenement => !!e);
 	if (quand === "a-venir") liste = liste.filter((e) => !e.passe).sort((a, b) => +a.debut - +b.debut);
 	else if (quand === "passes") liste = liste.filter((e) => e.passe).sort((a, b) => +b.debut - +a.debut);
@@ -114,7 +124,7 @@ export async function getEvenements(opts: { quand?: "a-venir" | "passes" | "tous
 }
 
 export async function getEvenement(slug: string) {
-	const { entry, error, cacheHint } = await getEmDashEntry("evenements" as any, slug);
+	const { entry, error, cacheHint } = await getEntreeTraduite("evenements", slug);
 	if (error) throw error;
 	const e = entry ? versEvenement(entry as any) : null;
 	if (!entry || !e) return { evenement: null, entry: null, cacheHint };
@@ -123,7 +133,7 @@ export async function getEvenement(slug: string) {
 
 /** Lieu et adresse à afficher : ceux de l'événement, sinon ceux de l'entreprise */
 export async function lieuComplet(e: Evenement) {
-	if (e.enLigne) return { lieu: e.lieu || "En ligne", adresse: "", itineraire: "" };
+	if (e.enLigne) return { lieu: e.lieu || t("En ligne"), adresse: "", itineraire: "" };
 	const infos = await getInfos();
 	const adresse = e.adresse || (e.lieu ? "" : infos.adresseComplete);
 	const lieu = e.lieu || infos.nomCommercial || "";
@@ -135,9 +145,15 @@ export async function lieuComplet(e: Evenement) {
 }
 
 // ── Affichage des dates en français, à l'heure de Paris ──────────────────────────
-const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("fr-FR", { timeZone: FUSEAU, ...o });
-const jourCle = (d: Date) => fmt({ year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-const heure = (d: Date) => fmt({ hour: "2-digit", minute: "2-digit" }).format(d).replace(":", "h").replace(/h00$/, "h");
+/** Dates dans la langue de la page */
+const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale(), { timeZone: FUSEAU, ...o });
+/** Format fixe (comparaisons, fichiers .ics) : ne dépend pas de la langue */
+const fmtFixe = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("fr-FR", { timeZone: FUSEAU, ...o });
+const jourCle = (d: Date) => fmtFixe({ year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+const heure = (d: Date) => {
+	const h = fmt({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
+	return estDefaut() ? h.replace(":", "h").replace(/h00$/, "h") : h;
+};
 
 /** Morceaux de date pour une vignette : { jour: "13", mois: "mars", annee: "2027" } */
 export function vignette(d: Date) {
@@ -154,12 +170,12 @@ export function quandTexte(e: Pick<Evenement, "debut" | "fin" | "journee">) {
 	const premiereMaj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 	const { debut, fin, journee } = e;
 	if (fin && jourCle(fin) !== jourCle(debut)) {
-		const memeMois = fmt({ month: "numeric", year: "numeric" }).format(debut) === fmt({ month: "numeric", year: "numeric" }).format(fin);
-		const memeAnnee = fmt({ year: "numeric" }).format(debut) === fmt({ year: "numeric" }).format(fin);
+		const memeMois = fmtFixe({ month: "numeric", year: "numeric" }).format(debut) === fmtFixe({ month: "numeric", year: "numeric" }).format(fin);
+		const memeAnnee = fmtFixe({ year: "numeric" }).format(debut) === fmtFixe({ year: "numeric" }).format(fin);
 		const d1 = memeMois
 			? fmt({ day: "numeric" }).format(debut)
 			: fmt(memeAnnee ? { day: "numeric", month: "long" } : { day: "numeric", month: "long", year: "numeric" }).format(debut);
-		const texte = `Du ${d1} au ${fmt({ day: "numeric", month: "long", year: "numeric" }).format(fin)}`;
+		const texte = t("Du {debut} au {fin}", { debut: d1, fin: fmt({ day: "numeric", month: "long", year: "numeric" }).format(fin) });
 		return journee ? texte : `${texte}, ${heure(debut)} – ${heure(fin)}`;
 	}
 	const jour = premiereMaj(long.format(debut));

@@ -7,9 +7,10 @@
  *    aux premiers de la liste d'attente, qui sont prévenus par e-mail.
  *  - Le slug d'une inscription est un code secret : c'est lui qui sert de lien d'annulation.
  */
-import { getEmDashCollection, getEmDashEntry } from "emdash";
+import { getCollectionSysteme, getEntreeSysteme } from "../../lib/contenus";
 import { getInfos } from "../infos/data";
 import { quandTexte, type Evenement } from "./data";
+import { lien, t } from "../../lib/langue";
 import type { Occurrence } from "./recurrence";
 import { emdashServeur } from "../../lib/emdash-serveur";
 
@@ -50,12 +51,12 @@ function versInscription(e: any): Inscription {
 
 /** Toutes les inscriptions d'un événement, des plus anciennes aux plus récentes */
 export async function getInscriptions(slug: string): Promise<Inscription[]> {
-	const { entries } = await getEmDashCollection("inscriptions" as any, {
+	const { entries } = await getCollectionSysteme("inscriptions", {
 		status: "published",
 		limit: 2000,
 		where: { evenement: slug },
 		orderBy: { created_at: "asc" },
-	} as any);
+	});
 	return (entries as any[]).map(versInscription);
 }
 
@@ -88,41 +89,42 @@ async function envoyer(locals: Locals, message: { to: string; subject: string; t
 	}
 }
 
+const personnes = (n: number) => (n > 1 ? t("{n} personnes", { n }) : t("1 personne"));
 const dateTexte = (e: Evenement, o: Occurrence) => quandTexte({ debut: o.debut, fin: o.fin, journee: e.journee });
 
 function texteInscrit(e: Evenement, o: Occurrence, i: Pick<Inscription, "nom" | "personnes">, liens: { page: string; annulation: string; calendrier: string }, nomSite: string, place?: boolean) {
 	return [
-		`Bonjour ${i.nom},`,
+		t("Bonjour {nom},", { nom: i.nom }),
 		"",
-		place ? `Bonne nouvelle : une place s'est libérée, votre inscription est confirmée.` : `Votre inscription est confirmée.`,
+		place ? t("Bonne nouvelle : une place s'est libérée, votre inscription est confirmée.") : t("Votre inscription est confirmée."),
 		"",
 		`${e.titre}`,
 		`${dateTexte(e, o)}`,
-		`${i.personnes} personne${i.personnes > 1 ? "s" : ""}`,
+		personnes(i.personnes),
 		"",
-		`Détails : ${liens.page}`,
-		`Ajouter à votre calendrier : ${liens.calendrier}`,
+		t("Détails : {lien}", { lien: liens.page }),
+		t("Ajouter à votre calendrier : {lien}", { lien: liens.calendrier }),
 		"",
-		`Vous ne pouvez plus venir ? Merci de libérer votre place : ${liens.annulation}`,
+		t("Vous ne pouvez plus venir ? Merci de libérer votre place : {lien}", { lien: liens.annulation }),
 		"",
-		`À bientôt,`,
+		t("À bientôt,"),
 		nomSite,
 	].join("\n");
 }
 
 function texteAttente(e: Evenement, o: Occurrence, i: Pick<Inscription, "nom" | "personnes">, liens: { page: string; annulation: string }, nomSite: string) {
 	return [
-		`Bonjour ${i.nom},`,
+		t("Bonjour {nom},", { nom: i.nom }),
 		"",
-		`L'événement est complet pour cette date : vous êtes sur la liste d'attente.`,
-		`Si une place se libère, votre inscription sera confirmée automatiquement et vous recevrez un e-mail.`,
+		t("L'événement est complet pour cette date : vous êtes sur la liste d'attente."),
+		t("Si une place se libère, votre inscription sera confirmée automatiquement et vous recevrez un e-mail."),
 		"",
 		`${e.titre}`,
 		`${dateTexte(e, o)}`,
-		`${i.personnes} personne${i.personnes > 1 ? "s" : ""}`,
+		personnes(i.personnes),
 		"",
-		`Détails : ${liens.page}`,
-		`Vous ne souhaitez plus venir ? Retirez-vous de la liste : ${liens.annulation}`,
+		t("Détails : {lien}", { lien: liens.page }),
+		t("Vous ne souhaitez plus venir ? Retirez-vous de la liste : {lien}", { lien: liens.annulation }),
 		"",
 		nomSite,
 	].join("\n");
@@ -131,7 +133,7 @@ function texteAttente(e: Evenement, o: Occurrence, i: Pick<Inscription, "nom" | 
 function liensPour(e: Evenement, o: Occurrence, jeton: string, origine: string) {
 	return {
 		page: new URL(e.url, origine).href,
-		annulation: new URL(`/agenda/annulation?code=${encodeURIComponent(jeton)}`, origine).href,
+		annulation: new URL(`${lien("/agenda/annulation")}?code=${encodeURIComponent(jeton)}`, origine).href,
 		calendrier: new URL(`${e.url}.ics?date=${o.cle}`, origine).href,
 	};
 }
@@ -173,7 +175,7 @@ export async function inscrire(locals: Locals, e: Evenement, demande: Demande, o
 	await envoyer(locals, {
 		to: demande.email,
 		replyTo: infos.email || undefined,
-		subject: statut === STATUTS.inscrit ? `Inscription confirmée : ${e.titre}` : `Liste d'attente : ${e.titre}`,
+		subject: statut === STATUTS.inscrit ? t("Inscription confirmée : {titre}", { titre: e.titre }) : t("Liste d'attente : {titre}", { titre: e.titre }),
 		text: statut === STATUTS.inscrit ? texteInscrit(e, o, demande, liens, nomSite) : texteAttente(e, o, demande, liens, nomSite),
 	});
 	if (infos.email) {
@@ -196,7 +198,7 @@ export async function inscrire(locals: Locals, e: Evenement, demande: Demande, o
 // ── Annulation ───────────────────────────────────────────────────────────────
 export async function trouverInscription(jeton: string) {
 	if (!jeton || !/^[\w-]{10,}$/.test(jeton)) return null;
-	const { entry } = await getEmDashEntry("inscriptions" as any, jeton);
+	const { entry } = await getEntreeSysteme("inscriptions", jeton);
 	return entry ? versInscription(entry) : null;
 }
 
@@ -219,7 +221,7 @@ export async function annuler(locals: Locals, i: Inscription, e: Evenement | nul
 			await envoyer(locals, {
 				to: attente.email,
 				replyTo: infos.email || undefined,
-				subject: `Une place s'est libérée : ${e.titre}`,
+				subject: t("Une place s'est libérée : {titre}", { titre: e.titre }),
 				text: texteInscrit(e, o, attente, liensPour(e, o, attente.jeton, origine), nomSite, true),
 			});
 		}

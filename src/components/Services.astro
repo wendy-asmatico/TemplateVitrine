@@ -11,6 +11,7 @@
  * Onglets : dès que le client remplit au moins 2 « Catégories » différentes (ex. Pour elle / Pour lui),
  * un onglet par catégorie apparaît (composant ui/Onglets, dans l'ordre d'affichage des services).
  */
+import { t } from "../lib/langue";
 import { getSection } from "../lib/sections";
 import { Image } from "emdash/ui";
 import { toParagraphs } from "../lib/text";
@@ -21,6 +22,7 @@ import Button from "./ui/Button.astro";
 import Icon from "./ui/Icon.astro";
 import IconeChoisie from "./ui/IconeChoisie.astro";
 import Onglets from "./ui/Onglets.astro";
+import { dureeTexte, prixTexte } from "../lib/format";
 interface Props { titre?: string; intro?: string; accueil?: boolean; prix?: boolean; duree?: boolean; onglets?: boolean; tous?: string | false; lienTout?: string; fond?: string; id?: string; section?: string }
 const { titre, intro, accueil, prix: avecPrix = true, duree: avecDuree = true, onglets: avecOnglets = true, tous = false, lienTout, fond, id, section } = Astro.props;
 const services = await getServices({ accueil });
@@ -34,7 +36,7 @@ const categories = avecOnglets ? [...new Set(services.map(categorie).filter(Bool
 	services.length > 0 && (
 		<Section fond={fond} anchor={id} reglage={r}>
 			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} />
-			<Onglets onglets={categories} libelle={`Catégories : ${r.titre || titre || "services"}`} tous={tous}>
+			<Onglets onglets={categories} libelle={t("Catégories : {nom}", { nom: r.titre || titre || t("services") })} tous={tous}>
 			<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
 				{services.map((s) => (
 					<li class="flex flex-col overflow-hidden rounded-carte border border-bordure carte" data-onglet={categorie(s) || undefined}>
@@ -47,12 +49,12 @@ const categories = avecOnglets ? [...new Set(services.map(categorie).filter(Bool
 							)}
 							<h3 class="text-xl">{s.title}</h3>
 							{toParagraphs(s.description).map((p) => <p class="mt-3 text-attenue">{p}</p>)}
-							{((avecPrix && s.prix?.trim()) || (avecDuree && s.duree?.trim())) && (
+							{((avecPrix && prixTexte(s.prix_type, s.prix_montant)) || (avecDuree && dureeTexte(s.duree_valeur, s.duree_max, s.duree_unite))) && (
 								<div class="mt-auto pt-6"><p class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-bordure pt-4">
-									{avecDuree && s.duree?.trim() ? (
-										<span class="flex items-center gap-1.5 text-sm text-attenue"><Icon name="clock" class="size-4" /><span class="sr-only">Durée :</span>{s.duree}</span>
+									{avecDuree && dureeTexte(s.duree_valeur, s.duree_max, s.duree_unite) ? (
+										<span class="flex items-center gap-1.5 text-sm text-attenue"><Icon name="clock" class="size-4" /><span class="sr-only">{t("Durée :")}</span>{dureeTexte(s.duree_valeur, s.duree_max, s.duree_unite)}</span>
 									) : <span />}
-									{avecPrix && s.prix?.trim() && <span class="font-semibold text-primaire"><span class="sr-only">Prix :</span>{s.prix}</span>}
+									{avecPrix && prixTexte(s.prix_type, s.prix_montant) && <span class="font-semibold text-primaire"><span class="sr-only">{t("Prix :")}</span>{prixTexte(s.prix_type, s.prix_montant)}</span>}
 								</p></div>
 							)}
 						</div>
@@ -60,7 +62,7 @@ const categories = avecOnglets ? [...new Set(services.map(categorie).filter(Bool
 				))}
 			</ul>
 			</Onglets>
-			{lienTout && <div class="mt-10"><Button href={lienTout} label="Voir tous nos services" variante="secondaire" /></div>}
+			{lienTout && <div class="mt-10"><Button href={lienTout} label={t("Voir tous nos services")} variante="secondaire" /></div>}
 		</Section>
 	)
 }

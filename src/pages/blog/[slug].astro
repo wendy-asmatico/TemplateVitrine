@@ -2,12 +2,14 @@
 /**
  * Page d'un article : /blog/<slug> (module blog).
  */
+import { t, lien } from "../../lib/langue";
 import { Image } from "emdash/ui";
 import { decodeSlug, getSeoMeta } from "emdash";
 import Layout from "../../layouts/Layout.astro";
 import ArticleContenu from "../../components/ArticleContenu.astro";
 import Partage from "../../components/Partage.astro";
 import { getArticle, formatDate, BLOG_URL } from "../../modules/blog/data";
+import { signalerTraductions } from "../../lib/contenus";
 import { mediaUrl } from "../../lib/media";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -15,6 +17,7 @@ if (!slug) return Astro.rewrite("/404");
 const { article: a, entry, cacheHint } = await getArticle(slug);
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 if (!a || !entry) return Astro.rewrite("/404");
+await signalerTraductions("articles", entry as any, BLOG_URL);
 
 const seo = getSeoMeta(entry as any, { siteUrl: Astro.url.origin, path: a.url });
 const imageUrl = mediaUrl(a.image);
@@ -31,17 +34,17 @@ const imageUrl = mediaUrl(a.image);
 >
 	<article class="pb-16 md:pb-24">
 		<header class="conteneur max-w-3xl pt-12 md:pt-16">
-			<nav class="mb-6 text-sm text-attenue" aria-label="Fil d'Ariane">
-				<a href={BLOG_URL} class="hover:text-primaire">Blog</a>
+			<nav class="mb-6 text-sm text-attenue" aria-label={t("Fil d'Ariane")}>
+				<a href={lien(BLOG_URL)} class="hover:text-primaire">{t("Blog")}</a>
 				{a.categories[0] && (
 					<>
 						{" / "}
-						<a href={`${BLOG_URL}/categorie/${a.categories[0].slug}`} class="hover:text-primaire">{a.categories[0].label}</a>
+						<a href={lien(`${BLOG_URL}/categorie/${a.categories[0].slug}`)} class="hover:text-primaire">{a.categories[0].label}</a>
 					</>
 				)}
 			</nav>
 			<h1 class="text-4xl md:text-5xl">{a.titre}</h1>
-			{a.date && <p class="mt-4 text-attenue">Publié le <time datetime={new Date(a.date).toISOString()}>{formatDate(a.date)}</time></p>}
+			{a.date && <p class="mt-4 text-attenue">{t("Publié le")} <time datetime={new Date(a.date).toISOString()}>{formatDate(a.date)}</time></p>}
 			{a.extrait && <p class="mt-6 text-xl leading-relaxed text-attenue">{a.extrait}</p>}
 		</header>
 
@@ -55,10 +58,10 @@ const imageUrl = mediaUrl(a.image);
 			<ArticleContenu contenu={a.contenu} />
 
 			{a.etiquettes.length > 0 && (
-				<ul class="mt-12 flex flex-wrap gap-2" role="list" aria-label="Étiquettes">
+				<ul class="mt-12 flex flex-wrap gap-2" role="list" aria-label={t("Étiquettes")}>
 					{a.etiquettes.map((t) => (
 						<li>
-							<a href={`${BLOG_URL}/etiquette/${t.slug}`} class="rounded-bouton bg-surface px-3 py-1.5 text-sm hover:text-primaire">#{t.label}</a>
+							<a href={lien(`${BLOG_URL}/etiquette/${t.slug}`)} class="rounded-bouton bg-surface px-3 py-1.5 text-sm hover:text-primaire">#{t.label}</a>
 						</li>
 					))}
 				</ul>
@@ -67,7 +70,7 @@ const imageUrl = mediaUrl(a.image);
 			<div class="mt-10 border-t border-bordure pt-8">
 				<Partage titre={a.titre} />
 			</div>
-			<p class="mt-10"><a href={BLOG_URL} class="font-semibold text-primaire">← Retour au blog</a></p>
+			<p class="mt-10"><a href={lien(BLOG_URL)} class="font-semibold text-primaire">← {t("Retour au blog")}</a></p>
 		</div>
 	</article>
 </Layout>

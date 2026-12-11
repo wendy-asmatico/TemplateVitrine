@@ -24,7 +24,8 @@
 							"Photo"
 						]
 					},
-					"defaultValue": "Vidéo"
+					"defaultValue": "Vidéo",
+					"translatable": false
 				},
 				{
 					"slug": "reseau",
@@ -39,23 +40,27 @@
 							"Facebook",
 							"YouTube"
 						]
-					}
+					},
+					"translatable": false
 				},
 				{
 					"slug": "lien",
 					"label": "Lien de la publication (copier le lien depuis l'application ou le site du réseau)",
 					"type": "url",
-					"required": true
+					"required": true,
+					"translatable": false
 				},
 				{
 					"slug": "image",
 					"label": "Image / miniature (obligatoire pour Instagram, Snapchat et Facebook ; automatique pour TikTok et YouTube si vide)",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "ordre",
 					"label": "Ordre d'affichage (petit nombre = en premier)",
-					"type": "integer"
+					"type": "integer",
+					"translatable": false
 				}
 			]
 		}

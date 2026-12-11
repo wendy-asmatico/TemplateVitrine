@@ -1,10 +1,11 @@
 ---
+import { t } from "../lib/langue";
 import Layout from "../layouts/Layout.astro";
 import TitrePage from "../components/TitrePage.astro";
 import Texte from "../components/Texte.astro";
 ---
 
-<Layout title="Politique de confidentialité">
-	<TitrePage titre="Politique de confidentialité" />
+<Layout title={t("Politique de confidentialité")}>
+	<TitrePage titre={t("Politique de confidentialité")} />
 	<Texte texte="politique-confidentialite" />
 </Layout>

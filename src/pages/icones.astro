@@ -3,14 +3,15 @@
  * /icones — planche des icônes disponibles pour les services (non référencée par Google).
  * Le lien est donné au client dans le champ « Icône » de l'admin.
  */
+import { t } from "../lib/langue";
 import Layout from "../layouts/Layout.astro";
 import TitrePage from "../components/TitrePage.astro";
 import IconeChoisie from "../components/ui/IconeChoisie.astro";
 import { ICONES } from "../lib/icones";
 ---
 
-<Layout title="Icônes disponibles" robots="noindex, nofollow">
-	<TitrePage titre="Icônes disponibles" intro="Choisissez le nom de l'icône dans le champ « Icône » de vos services. Vous pouvez aussi envoyer votre propre icône (champ « Icône personnalisée »)." />
+<Layout title={t("Icônes disponibles")} robots="noindex, nofollow">
+	<TitrePage titre={t("Icônes disponibles")} intro={t("Choisissez le nom de l'icône dans le champ « Icône » de vos services. Vous pouvez aussi envoyer votre propre icône (champ « Icône personnalisée »).")} />
 	<section class="conteneur py-10 md:py-14">
 		<ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6" role="list">
 			{

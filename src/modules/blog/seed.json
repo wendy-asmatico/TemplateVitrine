@@ -32,7 +32,8 @@
 				{
 					"slug": "image",
 					"label": "Image à la une",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "contenu",

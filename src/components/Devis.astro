@@ -11,6 +11,7 @@ import { Form } from "@emdash-cms/plugin-forms/ui";
 import "@emdash-cms/plugin-forms/styles";
 import { getSection } from "../lib/sections";
 import Section from "./ui/Section.astro";
+import { formulaireLangue, t } from "../lib/langue";
 import SectionHeader from "./ui/SectionHeader.astro";
 interface Props { titre?: string; intro?: string; formulaire?: string; fond?: string; id?: string; section?: string }
 const { titre, intro, formulaire = "devis", fond, id = "devis", section } = Astro.props;
@@ -21,17 +22,18 @@ const introFinale = r.intro ?? intro;
 
 <Section fond={fond} anchor={id} reglage={r}>
 	{(titreFinal || introFinale || r.surtitre) && <SectionHeader surtitre={r.surtitre} titre={titreFinal} intro={introFinale} />}
-	<div class:list={["carte forge-form mx-auto max-w-3xl rounded-carte border border-bordure p-6 md:p-10", import.meta.env.DEV && "forge-form-dev"]}>
-		<Form id={formulaire} />
+	<div class:list={["carte forge-form mx-auto max-w-3xl rounded-carte border border-bordure p-6 md:p-10", import.meta.env.DEV && "forge-form-dev"]} data-etape={t("Étape {x} sur {y}")}>
+		<Form id={formulaireLangue(formulaire)} />
 	</div>
 </Section>
 
 <script>
-	// Le plugin Forms écrit « Step 1 of 3 » en anglais : on le traduit
+	// Le plugin Forms écrit « Step 1 of 3 » en anglais : on le traduit dans la langue de la page
 	document.querySelectorAll<HTMLElement>("[data-ec-progress]").forEach((el) => {
+		const modele = el.closest<HTMLElement>("[data-etape]")?.dataset.etape ?? "Step {x} of {y}";
 		const traduire = () => {
 			const m = el.textContent?.match(/^Step (\d+) of (\d+)$/);
-			if (m) el.textContent = `Étape ${m[1]} sur ${m[2]}`;
+			if (m) el.textContent = modele.replace("{x}", m[1]).replace("{y}", m[2]);
 		};
 		traduire();
 		new MutationObserver(traduire).observe(el, { childList: true, characterData: true, subtree: true });

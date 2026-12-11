@@ -1,4 +1,5 @@
 ---
+import { lien } from "../../lib/langue";
 import { sanitizeHref } from "emdash";
 interface Props {
 	href?: string | null;
@@ -13,12 +14,14 @@ const styles = {
 	clair: "bg-fond text-texte hover:bg-surface",
 }[variante];
 const external = href ? /^https?:\/\//.test(href) : false;
+// Liens internes : dans la langue de la page (« /contact » → « /en/contact »)
+const cible = href && !external ? lien(href) : href;
 ---
 
 {
 	href && label && (
 		<a
-			href={sanitizeHref(href)}
+			href={sanitizeHref(cible!)}
 			class:list={["inline-flex items-center justify-center gap-2 rounded-bouton px-6 py-3 font-semibold transition-colors", styles, className]}
 			{...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
 		>

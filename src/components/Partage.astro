@@ -3,21 +3,22 @@
  * Boutons de partage d'une page (sans script de suivi : simples liens).
  *   <Partage titre={article.titre} />
  */
+import { contexte, t as traduire } from "../lib/langue";
 interface Props { titre: string; url?: string }
 const { titre } = Astro.props;
-const url = Astro.props.url ?? Astro.url.href;
+const url = Astro.props.url ?? new URL(contexte()?.chemin ?? Astro.url.pathname, Astro.url).href;
 const u = encodeURIComponent(url);
 const t = encodeURIComponent(titre);
 const liens = [
 	{ nom: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
 	{ nom: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
 	{ nom: "WhatsApp", href: `https://wa.me/?text=${t}%20${u}` },
-	{ nom: "E-mail", href: `mailto:?subject=${t}&body=${u}` },
+	{ nom: traduire("E-mail"), href: `mailto:?subject=${t}&body=${u}` },
 ];
 ---
 
 <div class="flex flex-wrap items-center gap-3" data-partage>
-	<p class="font-semibold">Partager :</p>
+	<p class="font-semibold">{traduire("Partager :")}</p>
 	{
 		liens.map((l) => (
 			<a href={l.href} target="_blank" rel="noopener noreferrer" class="rounded-bouton border border-bordure px-4 py-2 text-sm font-semibold hover:bg-surface">
@@ -25,7 +26,7 @@ const liens = [
 			</a>
 		))
 	}
-	<button type="button" class="rounded-bouton border border-bordure px-4 py-2 text-sm font-semibold hover:bg-surface" data-copier={url}>Copier le lien</button>
+	<button type="button" class="rounded-bouton border border-bordure px-4 py-2 text-sm font-semibold hover:bg-surface" data-copier={url} data-copie={traduire("Lien copié ✓")} data-invite={traduire("Copiez ce lien :")}>{traduire("Copier le lien")}</button>
 </div>
 
 <script>
@@ -34,10 +35,10 @@ const liens = [
 			try {
 				await navigator.clipboard.writeText(btn.dataset.copier!);
 				const texte = btn.textContent;
-				btn.textContent = "Lien copié ✓";
+				btn.textContent = btn.dataset.copie ?? "✓";
 				setTimeout(() => (btn.textContent = texte), 2000);
 			} catch {
-				window.prompt("Copiez ce lien :", btn.dataset.copier);
+				window.prompt(btn.dataset.invite ?? "", btn.dataset.copier);
 			}
 		}),
 	);

@@ -18,7 +18,8 @@
 					"slug": "afficher",
 					"label": "Offre active (affiche le bloc compte à rebours dans la page)",
 					"type": "boolean",
-					"defaultValue": false
+					"defaultValue": false,
+					"translatable": false
 				},
 				{
 					"slug": "surtitre",
@@ -42,7 +43,8 @@
 				{
 					"slug": "fin",
 					"label": "Fin de l'offre (date et heure) — compte à rebours ; le bloc disparaît tout seul après. Vide = pas de compte à rebours",
-					"type": "datetime"
+					"type": "datetime",
+					"translatable": false
 				},
 				{
 					"slug": "texte_lien",
@@ -52,7 +54,8 @@
 				{
 					"slug": "lien",
 					"label": "Lien du bouton (ex. /devis ou /agenda/atelier)",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "fond",
@@ -65,7 +68,8 @@
 							"Couleur libre (ci-dessous)"
 						]
 					},
-					"defaultValue": "Couleur foncée"
+					"defaultValue": "Couleur foncée",
+					"translatable": false
 				},
 				{
 					"slug": "couleur",
@@ -74,19 +78,22 @@
 					"widget": "color:picker",
 					"validation": {
 						"pattern": "^#[0-9a-fA-F]{6}$"
-					}
+					},
+					"translatable": false
 				},
 				{
 					"slug": "bandeau_haut",
 					"label": "Afficher aussi un bandeau en haut de toutes les pages",
 					"type": "boolean",
-					"defaultValue": false
+					"defaultValue": false,
+					"translatable": false
 				},
 				{
 					"slug": "fermable",
 					"label": "Bandeau du haut : le visiteur peut le fermer (croix)",
 					"type": "boolean",
-					"defaultValue": true
+					"defaultValue": true,
+					"translatable": false
 				}
 			]
 		}

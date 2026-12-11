@@ -10,6 +10,8 @@ import Partage from "../../components/Partage.astro";
 import EvenementDate from "../../components/EvenementDate.astro";
 import Icon from "../../components/ui/Icon.astro";
 import { getEvenement, lieuComplet, quandTexte, AGENDA_URL } from "../../modules/agenda/data";
+import { signalerTraductions } from "../../lib/contenus";
+import { lien, t } from "../../lib/langue";
 import { etatDates, getInscriptions, inscriptionsOuvertes } from "../../modules/agenda/inscriptions";
 import InscriptionEvenement from "../../components/InscriptionEvenement.astro";
 import InscritsEvenement from "../../components/InscritsEvenement.astro";
@@ -24,6 +26,7 @@ const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
 const { evenement: e, entry, cacheHint } = await getEvenement(slug);
 if (!e || !entry) return Astro.rewrite("/404");
+await signalerTraductions("evenements", entry as any, AGENDA_URL);
 // Personne connectée à l'admin (Éditeur ou plus) : elle voit la liste des inscrits
 const user = (Astro.locals as any).user;
 const gestion = !!user && (user.role ?? 0) >= 40;
@@ -39,10 +42,9 @@ const seo = getSeoMeta(entry as any, { siteUrl: Astro.url.origin, path: e.url })
 const imageUrl = mediaUrl(e.image);
 const imageAbs = imageUrl ? new URL(imageUrl, Astro.url.origin).href : null;
 const inscriptionOuverte = !e.inscriptionSite && e.inscription && !e.passe && !e.complet && !e.annule;
-const etat = e.annule ? "Cet événement est annulé." : e.passe ? "Cet événement est terminé." : e.complet ? "Cet événement est complet." : null;
+const etat = e.annule ? t("Cet événement est annulé.") : e.passe ? t("Cet événement est terminé.") : e.complet ? t("Cet événement est complet.") : null;
 
 // Données structurées schema.org/Event (affichage enrichi dans Google)
-const prixNombre = /gratuit/i.test(e.prix) ? 0 : Number.parseFloat(e.prix.replace(",", ".").replace(/[^\d.]/g, ""));
 const datesLd = (e.prochaines.length ? e.prochaines : [{ debut: e.debut, fin: e.fin }]).slice(0, 10);
 const jsonLd = datesLd.map((o) => ({
 	"@context": "https://schema.org",
@@ -58,11 +60,11 @@ const jsonLd = datesLd.map((o) => ({
 		? { "@type": "VirtualLocation", url: e.inscription || new URL(e.url, Astro.url.origin).href }
 		: { "@type": "Place", name: lieu || adresse, ...(adresse ? { address: adresse } : {}) },
 	organizer: { "@type": "Organization", name: infos.nomCommercial || "", url: Astro.url.origin },
-	...(e.prix && !Number.isNaN(prixNombre)
+	...(e.prixNombre !== null
 		? {
 				offers: {
 					"@type": "Offer",
-					price: prixNombre,
+					price: e.prixNombre,
 					priceCurrency: "EUR",
 					availability: e.complet ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
 					url: e.inscription || new URL(e.url, Astro.url.origin).href,
@@ -82,8 +84,8 @@ const jsonLd = datesLd.map((o) => ({
 >
 	<article class="pb-16 md:pb-24">
 		<header class="conteneur max-w-4xl pt-12 md:pt-16">
-			<nav class="mb-6 text-sm text-attenue" aria-label="Fil d'Ariane">
-				<a href={AGENDA_URL} class="hover:text-primaire">Agenda</a>
+			<nav class="mb-6 text-sm text-attenue" aria-label={t("Fil d'Ariane")}>
+				<a href={lien(AGENDA_URL)} class="hover:text-primaire">{t("Agenda")}</a>
 			</nav>
 			<div class="flex items-start gap-5">
 				<EvenementDate debut={e.debut} class="hidden sm:flex" />
@@ -98,11 +100,11 @@ const jsonLd = datesLd.map((o) => ({
 				<div class="flex gap-3">
 					<Icon name="calendar" class="mt-0.5 size-5 shrink-0 text-primaire" />
 					<div>
-						<dt class="sr-only">Date</dt>
-						<dd>{e.recurrence && e.prochaines.length > 0 && <span class="text-sm text-attenue">Prochaine date : </span>}<time datetime={e.debut.toISOString()}>{quandTexte(e)}</time></dd>
+						<dt class="sr-only">{t("Date")}</dt>
+						<dd>{e.recurrence && e.prochaines.length > 0 && <span class="text-sm text-attenue">{t("Prochaine date :")} </span>}<time datetime={e.debut.toISOString()}>{quandTexte(e)}</time></dd>
 						{e.recurrence && <dd class="mt-1 text-sm font-semibold">{e.recurrence}</dd>}
 						{!e.passe && !e.annule && (
-							<dd class="mt-1"><a href={`${e.url}.ics?date=${e.prochaines[0]?.cle ?? ""}`} class="text-sm font-semibold text-primaire hover:underline" download>Ajouter à mon calendrier</a></dd>
+							<dd class="mt-1"><a href={`${e.url}.ics?date=${e.prochaines[0]?.cle ?? ""}`} class="text-sm font-semibold text-primaire hover:underline" download>{t("Ajouter à mon calendrier")}</a></dd>
 						)}
 					</div>
 				</div>
@@ -110,11 +112,11 @@ const jsonLd = datesLd.map((o) => ({
 					<div class="flex gap-3">
 						<Icon name="pin" class="mt-0.5 size-5 shrink-0 text-primaire" />
 						<div>
-							<dt class="sr-only">Lieu</dt>
+							<dt class="sr-only">{t("Lieu")}</dt>
 							{lieu && <dd class="font-semibold">{lieu}</dd>}
 							{adresse && <dd class="text-attenue">{adresse}</dd>}
 							{itineraire && !e.passe && (
-								<dd class="mt-1"><a href={itineraire} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-primaire hover:underline">Itinéraire</a></dd>
+								<dd class="mt-1"><a href={itineraire} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-primaire hover:underline">{t("Itinéraire")}</a></dd>
 							)}
 						</div>
 					</div>
@@ -123,20 +125,20 @@ const jsonLd = datesLd.map((o) => ({
 					<div class="flex gap-3">
 						<span class="mt-0.5 w-5 shrink-0 text-center font-bold text-primaire" aria-hidden="true">€</span>
 						<div>
-							<dt class="sr-only">Prix</dt>
+							<dt class="sr-only">{t("Prix")}</dt>
 							<dd>{e.prix}</dd>
 						</div>
 					</div>
 				)}
 				{ouvertes && (
 					<div class="flex items-center sm:justify-end">
-						<a href="#inscription" class="inline-flex items-center gap-2 rounded-bouton bg-primaire px-6 py-3 font-semibold text-primaire-texte hover:bg-primaire-fonce">Je m'inscris</a>
+						<a href="#inscription" class="inline-flex items-center gap-2 rounded-bouton bg-primaire px-6 py-3 font-semibold text-primaire-texte hover:bg-primaire-fonce">{t("Je m'inscris")}</a>
 					</div>
 				)}
 				{inscriptionOuverte && (
 					<div class="flex items-center sm:justify-end">
 						<a href={e.inscription} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-bouton bg-primaire px-6 py-3 font-semibold text-primaire-texte hover:bg-primaire-fonce">
-							S'inscrire <Icon name="external" class="size-4" />
+							{t("S'inscrire")} <Icon name="external" class="size-4" />
 						</a>
 					</div>
 				)}
@@ -169,7 +171,7 @@ const jsonLd = datesLd.map((o) => ({
 			<div class="mt-10 border-t border-bordure pt-8">
 				<Partage titre={e.titre} />
 			</div>
-			<p class="mt-10"><a href={AGENDA_URL} class="font-semibold text-primaire">← Retour à l'agenda</a></p>
+			<p class="mt-10"><a href={lien(AGENDA_URL)} class="font-semibold text-primaire">← {t("Retour à l'agenda")}</a></p>
 		</div>
 	</article>
 	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

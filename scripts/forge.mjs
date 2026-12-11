@@ -8,6 +8,7 @@
  *   pnpm forge reset-db                Efface la base locale et les médias (data.db, uploads/)
  *   pnpm forge setup-forms [url]       Crée les formulaires des modules (dev uniquement, serveur lancé)
  *   pnpm forge init                    reset-db + build-seed + seed (contenu de démo)
+ *   pnpm forge langue <code>           Ajoute une langue au site (ex. es) : réglages, phrases à traduire, formulaires
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
@@ -46,17 +47,112 @@ function loadModules() {
 		const dir = join(MODULES_DIR, id);
 		const meta = readJson(join(dir, "module.json"));
 		const seedPath = join(dir, "seed.json");
-		return { id, dir, meta, seed: existsSync(seedPath) ? readJson(seedPath) : {} };
+		// Traductions du contenu de démo : seed.en.json, seed.es.json…
+		const traductions = Object.fromEntries(
+			readdirSync(dir)
+				.map((f) => f.match(/^seed\.([a-z]{2}(?:-[a-z]{2})?)\.json$/i))
+				.filter(Boolean)
+				.map((m) => [m[1], readJson(join(dir, m[0]))]),
+		);
+		return { id, dir, meta, seed: existsSync(seedPath) ? readJson(seedPath) : {}, traductions };
 	});
 }
 
 // ─── build-seed ────────────────────────────────────────────────────
+/** Langues du site (module multilingue) ; sans le module : français seulement */
+function langues() {
+	const f = join(ROOT, "src/modules/multilingue/langues.json");
+	return existsSync(f) ? readJson(f).ordre : ["fr"];
+}
+
+/**
+ * Contenu de démo traduit : chaque module peut fournir seed.<langue>.json (ex. seed.en.json) :
+ *   {
+ *     "content":    { "<collection>": { "<id de la fiche française>": { "slug": "…", "data": { champs traduits } } } },
+ *     "menus":      { "<menu>": { "label": "…", "items": { "<url>": "Libellé traduit" } } },
+ *     "taxonomies": { "<taxonomie>": { "label": "…", "labelSingular": "…", "terms": { "<slug>": "Libellé traduit" } } }
+ *   }
+ * Les champs non traduits (images, ordre, prix…) reprennent la valeur française.
+ * Seules les langues de src/modules/multilingue/langues.json sont ajoutées.
+ */
+function ajouterTraductions(seed, modules, codes) {
+	const [defaut, ...autres] = codes;
+	if (!autres.length) return;
+	// Identifiants des versions françaises (cibles de « translationOf »)
+	for (const tax of seed.taxonomies) {
+		tax.id ??= `tax:${tax.name}`;
+		for (const term of tax.terms ?? []) term.id ??= `term:${tax.name}:${term.slug}`;
+	}
+	for (const menu of seed.menus.filter((m) => (m.locale ?? defaut) === defaut)) menu.id ??= `menu:${menu.name}`;
+
+	// Dans l'admin, les champs communs le disent (les modifier dans une langue les change partout)
+	for (const c of seed.collections)
+		for (const f of c.fields ?? []) if (f.translatable === false && f.label && !f.label.includes("toutes les langues")) f.label += " · commun à toutes les langues";
+	const communs = (col) => new Set((seed.collections.find((c) => c.slug === col)?.fields ?? []).filter((f) => f.translatable === false).map((f) => f.slug));
+	for (const code of autres) {
+		const libellesMenus = {};
+		const taxos = {};
+		for (const m of modules) {
+			const tr = m.traductions?.[code];
+			if (!tr) continue;
+			for (const [col, fiches] of Object.entries(tr.content ?? {})) {
+				const source = seed.content[col] ?? [];
+				for (const [id, t] of Object.entries(fiches)) {
+					const fr = source.find((e) => e.id === id && (e.locale ?? defaut) === defaut);
+					if (!fr) continue;
+					source.push({
+						...structuredClone(fr),
+						id: `${id}:${code}`,
+						slug: t.slug ?? fr.slug,
+						locale: code,
+						translationOf: id,
+						// Champs communs (translatable: false) : toujours la valeur française
+						data: { ...structuredClone(fr.data), ...Object.fromEntries(Object.entries(t.data ?? {}).filter(([k]) => !communs(col).has(k))) },
+					});
+				}
+			}
+			for (const [nom, menu] of Object.entries(tr.menus ?? {})) {
+				const cible = (libellesMenus[nom] ??= { items: {} });
+				if (menu.label) cible.label = menu.label;
+				Object.assign(cible.items, menu.items ?? {});
+			}
+			for (const [nom, tax] of Object.entries(tr.taxonomies ?? {})) {
+				const cible = (taxos[nom] ??= { terms: {} });
+				Object.assign(cible, { ...tax, terms: { ...cible.terms, ...(tax.terms ?? {}) } });
+			}
+		}
+		// Menus : même structure que le menu français, libellés traduits (adresses localisées à l'affichage)
+		for (const menu of seed.menus.filter((m) => (m.locale ?? defaut) === defaut)) {
+			const t = libellesMenus[menu.name] ?? { items: {} };
+			const traduire = (items) => items.map((it) => ({ ...it, label: t.items[it.url] ?? it.label, ...(it.children ? { children: traduire(it.children) } : {}) }));
+			seed.menus.push({ ...structuredClone(menu), id: `${menu.id}:${code}`, label: t.label ?? menu.label, locale: code, translationOf: menu.id, items: traduire(menu.items ?? []) });
+		}
+		// Taxonomies : mêmes termes (même slug), libellés traduits
+		for (const tax of seed.taxonomies.filter((x) => (x.locale ?? defaut) === defaut)) {
+			const t = taxos[tax.name] ?? { terms: {} };
+			seed.taxonomies.push({
+				id: `${tax.id}:${code}`,
+				name: tax.name,
+				label: t.label ?? tax.label,
+				labelSingular: t.labelSingular ?? tax.labelSingular,
+				locale: code,
+				translationOf: tax.id,
+				terms: (tax.terms ?? []).map((term) => ({ ...term, id: `${term.id}:${code}`, label: t.terms[term.slug] ?? term.label, locale: code, translationOf: term.id })),
+			});
+		}
+	}
+}
+
 function buildSeed() {
 	const modules = loadModules();
 	const config = loadConfig();
+	const codes = langues();
+	const gardee = (o) => !o.locale || codes.includes(o.locale);
 	const seed = {
 		$schema: "https://emdashcms.com/seed.schema.json",
 		version: "1",
+		// Langue des fiches sans « locale » (sinon EmDash les rangerait en anglais)
+		defaultLocale: codes[0],
 		meta: { name: config.client, description: `Site vitrine ${config.client} — template La Forge`, author: "La Forge" },
 		settings: {},
 		blockTypes: [],
@@ -75,15 +171,18 @@ function buildSeed() {
 			if (s[key]) seed[key].push(...s[key]);
 		}
 		// Menus fusionnés par nom : un module peut ajouter des liens à un menu existant
-		for (const menu of s.menus ?? []) {
-			const existing = seed.menus.find((m) => m.name === menu.name);
+		for (const menu of (s.menus ?? []).filter(gardee)) {
+			const existing = seed.menus.find((m) => m.name === menu.name && (m.locale ?? codes[0]) === (menu.locale ?? codes[0]));
 			if (existing) existing.items.push(...(menu.items ?? []));
 			else seed.menus.push(structuredClone(menu));
 		}
 		for (const [col, entries] of Object.entries(s.content ?? {})) {
-			(seed.content[col] ??= []).push(...entries);
+			// Traductions (« locale ») seulement pour les langues du site
+			(seed.content[col] ??= []).push(...entries.filter(gardee));
 		}
 	}
+
+	ajouterTraductions(seed, modules, codes);
 
 	for (const key of ["taxonomies", "widgetAreas", "sections"]) if (!seed[key].length) delete seed[key];
 
@@ -119,12 +218,13 @@ function sectionsDesPages() {
 			const p = join(dir, f);
 			return statSync(p).isDirectory() ? walk(p) : p.endsWith(".astro") ? [p] : [];
 		});
-	const attr = (tag, name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? "";
+	// titre="…" ou titre={t("…")}
+	const attr = (tag, name) => tag.match(new RegExp(`\\b${name}=(?:"([^"]*)"|\\{t\\("([^"]*)")`))?.slice(1).find((v) => v !== undefined) ?? "";
 	const fiches = [];
 	for (const file of walk(pagesDir)) {
 		const src = readFileSync(file, "utf8");
 		const rel = file.slice(pagesDir.length + 1).replace(/\.astro$/, "");
-		const pageTitre = src.match(/<Layout[^>]*\btitle="([^"]+)"/)?.[1] ?? (rel === "index" ? "Accueil" : rel);
+		const pageTitre = src.match(/<Layout[^>]*\btitle=(?:"([^"]+)"|\{t\("([^"]+)")/)?.slice(1).find(Boolean) ?? (rel === "index" ? "Accueil" : rel);
 		for (const m of src.matchAll(/<([A-Z][A-Za-z]+)\b([^>]*?\bsection="([^"]+)"[^>]*)>/gs)) {
 			const [, composant, tag, id] = m;
 			const titre = attr(tag, "titre");
@@ -137,9 +237,11 @@ function sectionsDesPages() {
 				data: {
 					title: `${pageTitre} — ${libelle}`,
 					afficher: true,
+					// Vides = les textes prévus dans le code (traduits dans chaque langue) ;
+					// la cliente les remplace si elle veut, langue par langue
 					surtitre: "",
-					titre,
-					intro: attr(tag, "intro"),
+					titre: "",
+					intro: "",
 					fond: "Couleur prévue par le design",
 					couleur_fond: "#ffffff",
 				},
@@ -279,7 +381,13 @@ function init() {
 async function setupForms(baseUrl = "http://localhost:4321") {
 	const defs = loadModules().flatMap((m) => {
 		const dir = join(m.dir, "forms");
-		return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => readJson(join(dir, f))) : [];
+		// contact.json = langue par défaut ; contact.en.json = version anglaise (seulement si le site est en anglais)
+		const codes = langues();
+		return existsSync(dir)
+			? readdirSync(dir)
+					.filter((f) => f.endsWith(".json") && codes.includes(f.match(/\.([a-z]{2}(?:-[a-z0-9]+)?)\.json$/i)?.[1] ?? codes[0]))
+					.map((f) => readJson(join(dir, f)))
+			: [];
 	});
 	if (!defs.length) return log("aucun formulaire à créer");
 
@@ -309,6 +417,81 @@ async function setupForms(baseUrl = "http://localhost:4321") {
 }
 
 // ─── CLI ───────────────────────────────────────────────────────────
+
+// ─── langue ────────────────────────────────────────────────────────
+/**
+ * Ajoute une langue (module multilingue) :
+ *  - langues.json : ordre, nom affiché, format des dates/prix, adresses (en français, à traduire) ;
+ *  - textes/<code>.ts : toutes les phrases du site, en français, avec l'anglais en commentaire ;
+ *  - forms/<form>.<code>.json : copie des formulaires français (slug « contact-es »), à traduire.
+ * Rien n'est écrasé : un fichier déjà présent est gardé.
+ */
+function ajouterLangue([code]) {
+	const dir = join(MODULES_DIR, "multilingue");
+	if (!existsSync(dir)) return console.error("Module multilingue absent : rien à faire.");
+	if (!/^[a-z]{2}$/.test(code ?? "")) return console.error("Usage : pnpm forge langue <code à 2 lettres>   (ex. pnpm forge langue es)");
+	const fichier = join(dir, "langues.json");
+	const config = readJson(fichier);
+	const nomDe = (c) => {
+		try {
+			const n = new Intl.DisplayNames([c], { type: "language" }).of(c) ?? c;
+			return n.charAt(0).toLocaleUpperCase(c) + n.slice(1);
+		} catch {
+			return c.toUpperCase();
+		}
+	};
+	if (!config.ordre.includes(code)) config.ordre.push(code);
+	config.langues[code] ??= { nom: nomDe(code), court: code.toUpperCase(), intl: `${code}-${code.toUpperCase()}` };
+	// Adresses : on part des adresses françaises (/es/a-propos) — à remplacer par la traduction
+	const francaises = Object.keys(Object.values(config.adresses ?? {})[0] ?? {});
+	config.adresses ??= {};
+	config.adresses[code] ??= Object.fromEntries(francaises.map((fr) => [fr, fr]));
+	writeJson(fichier, config);
+	log(`langues.json : « ${config.langues[code].nom} » ajoutée (${config.ordre.join(", ")})`);
+
+	// Phrases du site : modèle anglais → toutes les clés, valeur française à traduire
+	const cible = join(dir, "textes", `${code}.ts`);
+	const modele = join(dir, "textes", "en.ts");
+	if (existsSync(cible)) log(`textes/${code}.ts existe déjà : gardé`);
+	else if (existsSync(modele)) {
+		const lignes = [...readFileSync(modele, "utf8").matchAll(/^\t("(?:[^"\\]|\\.)*"): ("(?:[^"\\]|\\.)*"),$/gm)];
+		const entete = [
+			"/**",
+			` * Textes fixes du site en ${config.langues[code].nom} : « phrase française » → traduction.`,
+			" * À TRADUIRE : remplacer la partie droite de chaque ligne (l'anglais est en commentaire pour aider).",
+			" * Ne pas toucher à la partie gauche. {nom} = valeur insérée par le code, à garder telle quelle.",
+			" * Une ligne laissée en français s'affiche en français.",
+			" */",
+			"export default {",
+		];
+		const corps = lignes.map(([, fr, en]) => `\t${fr}: ${fr}, // ${JSON.parse(en)}`);
+		writeFileSync(cible, [...entete, ...corps, "} satisfies Record<string, string>;", ""].join("\n"));
+		log(`textes/${code}.ts créé : ${corps.length} phrases à traduire`);
+	}
+
+	// Formulaires : copie de la version française de chaque module
+	for (const m of loadModules()) {
+		const forms = join(m.dir, "forms");
+		if (!existsSync(forms)) continue;
+		for (const f of readdirSync(forms).filter((f) => /^[^.]+\.json$/.test(f))) {
+			const dest = join(forms, f.replace(/\.json$/, `.${code}.json`));
+			if (existsSync(dest)) continue;
+			const form = readJson(join(forms, f));
+			writeJson(dest, { ...form, name: `${form.name} (${config.langues[code].nom})`, slug: `${form.slug}-${code}` });
+			log(`${m.id}/forms/${f.replace(/\.json$/, `.${code}.json`)} créé (textes en français, à traduire)`);
+		}
+	}
+
+	console.log(`
+À faire maintenant :
+  1. src/modules/multilingue/langues.json → « adresses.${code} » : traduire les adresses (« a-propos »: « sobre-nosotros »…)
+  2. src/modules/multilingue/textes/${code}.ts → traduire chaque ligne
+  3. formulaires *.${code}.json des modules → traduire libellés, messages, e-mail de confirmation
+  4. Facultatif : contenu de démo en seed.${code}.json (comme seed.en.json)
+  5. Nouveau site : pnpm forge init, puis pnpm dev et pnpm forge setup-forms
+     Site déjà en ligne : NE PAS lancer init (efface le contenu) → redémarrer le site, puis setup-forms`);
+}
+
 const [cmd, ...args] = process.argv.slice(2);
 switch (cmd) {
 	case "list": list(); break;
@@ -316,7 +499,8 @@ switch (cmd) {
 	case "remove": remove(args); break;
 	case "reset-db": resetDb(); break;
 	case "init": init(); break;
+	case "langue": ajouterLangue(args); break;
 	case "setup-forms": await setupForms(args[0] ?? devEnCours()?.url ?? "http://localhost:4321"); break;
 	default:
-		console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(2, 11).map((l) => l.replace(/^ \* ?/, "")).join("\n"));
+		console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(2, 12).map((l) => l.replace(/^ \* ?/, "")).join("\n"));
 }

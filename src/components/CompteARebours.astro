@@ -6,6 +6,7 @@
  * Ne s'affiche pas si l'offre est désactivée ou terminée ; à la fin du compte à rebours,
  * le bloc disparaît aussi de la page ouverte. Masquable et réglable dans « Sections des pages ».
  */
+import { lien, t } from "../lib/langue";
 import { sanitizeHref } from "emdash";
 import { getSection } from "../lib/sections";
 import { enStyle, variablesPourFond } from "../lib/couleurs";
@@ -17,10 +18,10 @@ const [o, r] = await Promise.all([getOffre(), getSection(section)]);
 const classe = o?.theme === "principale" ? "bg-primaire text-primaire-texte" : o?.theme === "foncee" ? "fond-accent" : "";
 const style = o?.couleur ? enStyle({ "background-color": o.couleur, color: o.couleurTexte!, ...variablesPourFond(o.couleur) }) : undefined;
 const unites = [
-	["j", "Jours"],
-	["h", "Heures"],
-	["m", "Minutes"],
-	["s", "Secondes"],
+	["j", t("Jours")],
+	["h", t("Heures")],
+	["m", t("Minutes")],
+	["s", t("Secondes")],
 ] as const;
 ---
 
@@ -33,7 +34,7 @@ const unites = [
 				{(r.intro || o.texte) && <p class="mx-auto mt-4 max-w-2xl text-lg opacity-85">{r.intro || o.texte}</p>}
 
 				{o.fin && (
-					<div class="mt-10 flex justify-center gap-3 md:gap-5" role="timer" aria-label="Temps restant avant la fin de l'offre">
+					<div class="mt-10 flex justify-center gap-3 md:gap-5" role="timer" aria-label={t("Temps restant avant la fin de l'offre")}>
 						{unites.map(([cle, libelle]) => (
 							<div class="min-w-18 rounded-carte bg-black/15 px-3 py-3 md:min-w-24 md:px-4 md:py-4">
 								<span class="block text-3xl font-bold tabular-nums md:text-5xl" data-unite={cle}>
@@ -47,7 +48,7 @@ const unites = [
 
 				{o.texteLien && o.lien && (
 					<a
-						href={sanitizeHref(o.lien)}
+						href={lien(sanitizeHref(o.lien))}
 						class:list={[
 							"mt-10 inline-flex items-center gap-2 rounded-bouton px-7 py-3.5 font-semibold transition-opacity hover:opacity-90",
 							o.theme === "principale" ? "bg-fond text-texte" : "bg-primaire text-primaire-texte",

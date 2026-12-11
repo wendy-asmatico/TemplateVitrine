@@ -72,7 +72,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<Texte texte="a-propos-histoire" />` | Texte mis en forme | Textes de page |
 | `<TexteImage texte="accueil-atelier" imageAGauche />` | Texte + image | Textes de page |
 | `<AppelAction texte="appel-devis" />` | Bandeau avec boutons | Textes de page |
-| `<Services titre="…" accueil prix={false} duree={false} />` | Cartes de services : icône, titre, petite description, durée et prix (facultatifs). `accueil` = seulement ceux cochés pour l'accueil ; `prix={false}` / `duree={false}` = ne jamais les afficher sur cette page ; onglets automatiques par **catégorie** (`onglets={false}` pour les couper, `tous="Tous"` pour un onglet qui montre tout) | Services |
+| `<Services titre="…" accueil prix={false} duree={false} />` | Cartes de services : icône, titre, petite description, durée et prix (facultatifs, saisis en nombres : « À partir de » + 1500, durée 4 à 6 semaines). `accueil` = seulement ceux cochés pour l'accueil ; `prix={false}` / `duree={false}` = ne jamais les afficher sur cette page ; onglets automatiques par **catégorie** (`onglets={false}` pour les couper, `tous="Tous"` pour un onglet qui montre tout) | Services |
 | `<Chiffres />` | Chiffres clés | Chiffres clés |
 | `<Temoignages titre="…" />` | Avis clients avec étoiles | Témoignages |
 | `<Faq titre="…" rubrique="services" />` | Questions dépliables + données pour Google | Questions fréquentes |
@@ -221,7 +221,7 @@ Sur l'accueil et la page contact, le site envoie à Google, de façon invisible,
 
 ## Le module agenda (événements)
 
-Rubrique **Agenda** de l'admin : une fiche par événement — nom, début et fin (date + heure), « toute la journée », **récurrence**, résumé, image, lieu et adresse (vides = à l'adresse de l'entreprise), en ligne, prix, **inscription sur le site** et nombre de places, lien d'inscription externe, complet, annulé, description.
+Rubrique **Agenda** de l'admin : une fiche par événement — nom, début et fin (date + heure), « toute la journée », **récurrence**, résumé, image, lieu et adresse (vides = à l'adresse de l'entreprise), en ligne, prix (Gratuit, Prix fixe, À partir de + montant), **inscription sur le site** et nombre de places, lien d'inscription externe, complet, annulé, description.
 
 | Adresse | Contenu |
 |---|---|
@@ -267,6 +267,61 @@ Rubrique **Réseaux sociaux** de l'admin : une fiche par publication (légende, 
 - **Image de la carte** : récupérée automatiquement pour TikTok et YouTube si la cliente n'en met pas ; à fournir pour Instagram, Facebook et Snapchat (capture ou photo d'origine).
 - Pas de récupération automatique de toutes les publications : l'API Instagram demande un compte professionnel et une application Meta, celle de TikTok une validation développeur, et Snapchat n'en a pas pour ça.
 - Le design se refait dans `src/components/Reseaux.astro` (taille des cartes, grille au lieu du carrousel, etc.).
+
+## Le module multilingue (site en plusieurs langues)
+
+Le français est la langue principale : ses adresses ne changent pas (`/a-propos`). Les autres langues ont un préfixe et des adresses traduites (`/en/about`). Un sélecteur **FR / EN** s'affiche dans le header (ordinateur et menu mobile). Les balises `hreflang` et le `sitemap.xml` listent chaque page dans chaque langue.
+
+**Langues du site** : `src/modules/multilingue/langues.json`.
+
+| Clé | Rôle |
+|---|---|
+| `ordre` | Langues du site, la première est la langue principale (`["fr", "en"]`) |
+| `langues` | Nom affiché dans le sélecteur, abréviation, format des dates (`en-GB`) |
+| `adresses` | Traduction des adresses : `"a-propos": "about"` → `/en/about` |
+
+**Ajouter une langue (ex. espagnol)** : `pnpm forge langue es`. La commande :
+- ajoute la langue dans `langues.json` (nom « Español », format des dates et des prix) ;
+- crée `textes/es.ts` avec toutes les phrases du site, en français, et l'anglais en commentaire pour aider ;
+- copie les formulaires en `forms/contact.es.json`, `forms/devis.es.json` (slug `contact-es`).
+
+Il reste à traduire : les adresses (`adresses.es` dans `langues.json`), les phrases de `textes/es.ts`, les formulaires `*.es.json`. Tant que ce n'est pas fait, le site espagnol s'affiche en français. Ensuite : `pnpm forge init` (nouveau site), `pnpm dev`, `pnpm forge setup-forms`. Sur un site déjà en ligne, ne pas lancer `init` (il efface le contenu) : redémarrer le site, puis `setup-forms`.
+
+Le client ne peut pas ajouter de langue lui-même : les langues font partie de la configuration du site. Une fois la langue ajoutée, il traduit ses fiches dans l'admin.
+
+**Textes fixes du code** (boutons, messages, e-mails) : écrits en français dans les composants avec `t("Voir tout l'agenda")`. La traduction se trouve dans `textes/en.ts`. Une phrase sans traduction reste en français. Pour un lien interne, utiliser `lien("/contact")`, qui donne `/en/contact` sur une page anglaise.
+
+**Contenu saisi dans l'admin** : chaque fiche (service, article, événement, texte…) se traduit depuis l'admin, avec le sélecteur de langue de la fiche. **Une fiche pas encore traduite s'affiche en français.** Les menus ont aussi une version par langue (les liens restent en français, ils sont convertis automatiquement). Un article ou un événement peut avoir une adresse traduite (`/en/blog/caring-for-solid-wood-furniture`). Le sélecteur de langue mène alors directement à la bonne page.
+
+**Formulaires** : une version par langue dans l'admin (« Contact » et « Contact (English) »), créées par `setup-forms` à partir de `forms/contact.json` et `forms/contact.en.json`.
+
+**Inscriptions aux événements** : elles sont communes à toutes les langues (les places restantes sont les mêmes en français et en anglais). L'e-mail de confirmation part dans la langue de la page où la personne s'est inscrite.
+
+**Champs communs à toutes les langues** : dans les `seed.json`, un champ avec `"translatable": false` (image, icône, ordre, prix, durée, dates, téléphone, liens…) ne se saisit qu'une fois : le modifier dans une langue le change dans toutes les autres. Dans l'admin, son libellé se termine par « commun à toutes les langues ». Seuls les textes sont à traduire.
+
+**Prix, durées, dates et nombres** : saisis une seule fois, ils s'écrivent automatiquement dans la langue de la page (`src/lib/format.ts`).
+
+| Saisie dans l'admin | Français | Anglais |
+|---|---|---|
+| Prix « À partir de » + 1500 | À partir de 1 500 € | From €1,500 |
+| Prix « Gratuit » / « Sur devis » | Gratuit / Sur devis | Free / On quotation |
+| Durée 4, maximum 6, semaines | 4 à 6 semaines | 4 to 6 weeks |
+| Durée 1,5 heures | 1 h 30 | 1 h 30 min |
+| Chiffre clé « 4,9 » | 4,9 | 4.9 |
+
+**Fiche supprimée ou dépubliée en français** : elle disparaît aussi des autres langues. Une fiche créée directement en anglais (sans version française) n'apparaît que sur le site anglais.
+
+**Contenu de démo traduit** : `seed.en.json` dans chaque module. On n'y met que les textes : les champs communs reprennent toujours la valeur française.
+
+```json
+{
+  "content": { "services": { "service-1": { "data": { "title": "Interior fittings" } } } },
+  "menus": { "primary": { "items": { "/a-propos": "About" } } },
+  "taxonomies": { "category": { "label": "Blog categories", "terms": { "conseils": "Tips" } } }
+}
+```
+
+Site en français seulement : `pnpm forge remove multilingue` (le reste du site fonctionne tel quel, les fichiers `seed.en.json` sont ignorés).
 
 ## Le module apparence (couleurs modifiables par le client)
 
@@ -409,6 +464,7 @@ pnpm deploy:cf
 | `pnpm dev` | Serveur de développement |
 | `pnpm forge list` | Liste des modules et de leurs composants |
 | `pnpm forge remove <id…>` | Supprimer des modules (et les retirer des pages) |
+| `pnpm forge langue es` | Ajoute une langue (module multilingue) : réglages, phrases à traduire, formulaires |
 | `pnpm forge init` | Base neuve + contenu de démo |
 | `pnpm forge reset-db` | Effacer la base et les médias locaux |
 | `pnpm forge setup-forms` | Créer les formulaires des modules (dev, serveur lancé) |

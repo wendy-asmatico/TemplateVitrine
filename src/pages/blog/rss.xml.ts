@@ -2,6 +2,7 @@
 import type { APIRoute } from "astro";
 import { getSiteSettings } from "emdash";
 import { getArticles, BLOG_URL } from "../../modules/blog/data";
+import { langue, lien, t } from "../../lib/langue";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -25,9 +26,9 @@ export const GET: APIRoute = async ({ url }) => {
 <rss version="2.0">
   <channel>
     <title>${esc(titre)}</title>
-    <link>${new URL(BLOG_URL, url.origin).href}</link>
-    <description>${esc(settings?.tagline || "Articles du blog")}</description>
-    <language>fr-fr</language>
+    <link>${new URL(lien(BLOG_URL), url.origin).href}</link>
+    <description>${esc(settings?.tagline || t("Articles du blog"))}</description>
+    <language>${langue()}</language>
 ${items}
   </channel>
 </rss>
