@@ -280,11 +280,14 @@ Le français est la langue principale : ses adresses ne changent pas (`/a-propos
 | `langues` | Nom affiché dans le sélecteur, abréviation, format des dates (`en-GB`) |
 | `adresses` | Traduction des adresses : `"a-propos": "about"` → `/en/about` |
 
-**Ajouter une langue (ex. espagnol)** :
-1. Ajouter `"es"` dans `ordre`, sa fiche dans `langues` et ses adresses dans `adresses.es`.
-2. Copier `textes/en.ts` en `textes/es.ts` et traduire chaque ligne (la clé reste la phrase française).
-3. Facultatif : contenu de démo en `seed.es.json` dans chaque module, formulaires en `forms/contact.es.json` (slug `contact-es`).
-4. `pnpm forge init`, puis `pnpm forge setup-forms`.
+**Ajouter une langue (ex. espagnol)** : `pnpm forge langue es`. La commande :
+- ajoute la langue dans `langues.json` (nom « Español », format des dates et des prix) ;
+- crée `textes/es.ts` avec toutes les phrases du site, en français, et l'anglais en commentaire pour aider ;
+- copie les formulaires en `forms/contact.es.json`, `forms/devis.es.json` (slug `contact-es`).
+
+Il reste à traduire : les adresses (`adresses.es` dans `langues.json`), les phrases de `textes/es.ts`, les formulaires `*.es.json`. Tant que ce n'est pas fait, le site espagnol s'affiche en français. Ensuite : `pnpm forge init` (nouveau site), `pnpm dev`, `pnpm forge setup-forms`. Sur un site déjà en ligne, ne pas lancer `init` (il efface le contenu) : redémarrer le site, puis `setup-forms`.
+
+Le client ne peut pas ajouter de langue lui-même : les langues font partie de la configuration du site. Une fois la langue ajoutée, il traduit ses fiches dans l'admin.
 
 **Textes fixes du code** (boutons, messages, e-mails) : écrits en français dans les composants avec `t("Voir tout l'agenda")`. La traduction se trouve dans `textes/en.ts`. Une phrase sans traduction reste en français. Pour un lien interne, utiliser `lien("/contact")`, qui donne `/en/contact` sur une page anglaise.
 
@@ -461,6 +464,7 @@ pnpm deploy:cf
 | `pnpm dev` | Serveur de développement |
 | `pnpm forge list` | Liste des modules et de leurs composants |
 | `pnpm forge remove <id…>` | Supprimer des modules (et les retirer des pages) |
+| `pnpm forge langue es` | Ajoute une langue (module multilingue) : réglages, phrases à traduire, formulaires |
 | `pnpm forge init` | Base neuve + contenu de démo |
 | `pnpm forge reset-db` | Effacer la base et les médias locaux |
 | `pnpm forge setup-forms` | Créer les formulaires des modules (dev, serveur lancé) |

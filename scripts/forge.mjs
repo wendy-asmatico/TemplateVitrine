@@ -8,6 +8,7 @@
  *   pnpm forge reset-db                Efface la base locale et les médias (data.db, uploads/)
  *   pnpm forge setup-forms [url]       Crée les formulaires des modules (dev uniquement, serveur lancé)
  *   pnpm forge init                    reset-db + build-seed + seed (contenu de démo)
+ *   pnpm forge langue <code>           Ajoute une langue au site (ex. es) : réglages, phrases à traduire, formulaires
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
@@ -416,6 +417,81 @@ async function setupForms(baseUrl = "http://localhost:4321") {
 }
 
 // ─── CLI ───────────────────────────────────────────────────────────
+
+// ─── langue ────────────────────────────────────────────────────────
+/**
+ * Ajoute une langue (module multilingue) :
+ *  - langues.json : ordre, nom affiché, format des dates/prix, adresses (en français, à traduire) ;
+ *  - textes/<code>.ts : toutes les phrases du site, en français, avec l'anglais en commentaire ;
+ *  - forms/<form>.<code>.json : copie des formulaires français (slug « contact-es »), à traduire.
+ * Rien n'est écrasé : un fichier déjà présent est gardé.
+ */
+function ajouterLangue([code]) {
+	const dir = join(MODULES_DIR, "multilingue");
+	if (!existsSync(dir)) return console.error("Module multilingue absent : rien à faire.");
+	if (!/^[a-z]{2}$/.test(code ?? "")) return console.error("Usage : pnpm forge langue <code à 2 lettres>   (ex. pnpm forge langue es)");
+	const fichier = join(dir, "langues.json");
+	const config = readJson(fichier);
+	const nomDe = (c) => {
+		try {
+			const n = new Intl.DisplayNames([c], { type: "language" }).of(c) ?? c;
+			return n.charAt(0).toLocaleUpperCase(c) + n.slice(1);
+		} catch {
+			return c.toUpperCase();
+		}
+	};
+	if (!config.ordre.includes(code)) config.ordre.push(code);
+	config.langues[code] ??= { nom: nomDe(code), court: code.toUpperCase(), intl: `${code}-${code.toUpperCase()}` };
+	// Adresses : on part des adresses françaises (/es/a-propos) — à remplacer par la traduction
+	const francaises = Object.keys(Object.values(config.adresses ?? {})[0] ?? {});
+	config.adresses ??= {};
+	config.adresses[code] ??= Object.fromEntries(francaises.map((fr) => [fr, fr]));
+	writeJson(fichier, config);
+	log(`langues.json : « ${config.langues[code].nom} » ajoutée (${config.ordre.join(", ")})`);
+
+	// Phrases du site : modèle anglais → toutes les clés, valeur française à traduire
+	const cible = join(dir, "textes", `${code}.ts`);
+	const modele = join(dir, "textes", "en.ts");
+	if (existsSync(cible)) log(`textes/${code}.ts existe déjà : gardé`);
+	else if (existsSync(modele)) {
+		const lignes = [...readFileSync(modele, "utf8").matchAll(/^\t("(?:[^"\\]|\\.)*"): ("(?:[^"\\]|\\.)*"),$/gm)];
+		const entete = [
+			"/**",
+			` * Textes fixes du site en ${config.langues[code].nom} : « phrase française » → traduction.`,
+			" * À TRADUIRE : remplacer la partie droite de chaque ligne (l'anglais est en commentaire pour aider).",
+			" * Ne pas toucher à la partie gauche. {nom} = valeur insérée par le code, à garder telle quelle.",
+			" * Une ligne laissée en français s'affiche en français.",
+			" */",
+			"export default {",
+		];
+		const corps = lignes.map(([, fr, en]) => `\t${fr}: ${fr}, // ${JSON.parse(en)}`);
+		writeFileSync(cible, [...entete, ...corps, "} satisfies Record<string, string>;", ""].join("\n"));
+		log(`textes/${code}.ts créé : ${corps.length} phrases à traduire`);
+	}
+
+	// Formulaires : copie de la version française de chaque module
+	for (const m of loadModules()) {
+		const forms = join(m.dir, "forms");
+		if (!existsSync(forms)) continue;
+		for (const f of readdirSync(forms).filter((f) => /^[^.]+\.json$/.test(f))) {
+			const dest = join(forms, f.replace(/\.json$/, `.${code}.json`));
+			if (existsSync(dest)) continue;
+			const form = readJson(join(forms, f));
+			writeJson(dest, { ...form, name: `${form.name} (${config.langues[code].nom})`, slug: `${form.slug}-${code}` });
+			log(`${m.id}/forms/${f.replace(/\.json$/, `.${code}.json`)} créé (textes en français, à traduire)`);
+		}
+	}
+
+	console.log(`
+À faire maintenant :
+  1. src/modules/multilingue/langues.json → « adresses.${code} » : traduire les adresses (« a-propos »: « sobre-nosotros »…)
+  2. src/modules/multilingue/textes/${code}.ts → traduire chaque ligne
+  3. formulaires *.${code}.json des modules → traduire libellés, messages, e-mail de confirmation
+  4. Facultatif : contenu de démo en seed.${code}.json (comme seed.en.json)
+  5. Nouveau site : pnpm forge init, puis pnpm dev et pnpm forge setup-forms
+     Site déjà en ligne : NE PAS lancer init (efface le contenu) → redémarrer le site, puis setup-forms`);
+}
+
 const [cmd, ...args] = process.argv.slice(2);
 switch (cmd) {
 	case "list": list(); break;
@@ -423,7 +499,8 @@ switch (cmd) {
 	case "remove": remove(args); break;
 	case "reset-db": resetDb(); break;
 	case "init": init(); break;
+	case "langue": ajouterLangue(args); break;
 	case "setup-forms": await setupForms(args[0] ?? devEnCours()?.url ?? "http://localhost:4321"); break;
 	default:
-		console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(2, 11).map((l) => l.replace(/^ \* ?/, "")).join("\n"));
+		console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(2, 12).map((l) => l.replace(/^ \* ?/, "")).join("\n"));
 }
