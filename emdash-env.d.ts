@@ -147,7 +147,8 @@ export interface Evenement {
   lieu?: string;
   adresse?: string;
   en_ligne?: boolean;
-  prix?: string;
+  prix_type?: "Pas de prix affiché" | "Gratuit" | "Prix fixe" | "À partir de";
+  prix_montant?: number;
   inscription_site?: boolean;
   places?: number;
   lien_inscription?: string;
@@ -350,8 +351,11 @@ export interface Service {
   title: string;
   description?: string;
   categorie?: string;
-  prix?: string;
-  duree?: string;
+  prix_type?: "Pas de prix affiché" | "Prix fixe" | "À partir de" | "Sur devis";
+  prix_montant?: number;
+  duree_valeur?: number;
+  duree_max?: number;
+  duree_unite?: "minutes" | "heures" | "jours" | "semaines" | "mois";
   icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile";
   icone_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
