@@ -154,19 +154,42 @@ Sur l'accueil et la page contact, le site envoie à Google, de façon invisible,
 
 ## Le module agenda (événements)
 
-Rubrique **Agenda** de l'admin : une fiche par événement — nom, début et fin (date + heure), « toute la journée », résumé, image, lieu et adresse (vides = à l'adresse de l'entreprise), en ligne, prix, lien d'inscription, complet, annulé, description.
+Rubrique **Agenda** de l'admin : une fiche par événement — nom, début et fin (date + heure), « toute la journée », **récurrence**, résumé, image, lieu et adresse (vides = à l'adresse de l'entreprise), en ligne, prix, **inscription sur le site** et nombre de places, lien d'inscription externe, complet, annulé, description.
 
 | Adresse | Contenu |
 |---|---|
 | `/agenda` | Les événements à venir (du plus proche au plus lointain), puis les 6 derniers passés (réglable dans `src/pages/agenda/index.astro`, `PASSES_AFFICHES`) |
-| `/agenda/<événement>` | La fiche : date, lieu + itinéraire, prix, bouton « S'inscrire », « Ajouter à mon calendrier », description, partage |
-| `/agenda/<événement>.ics` | Le fichier d'ajout au calendrier (Google Agenda, Apple, Outlook) |
+| `/agenda/<événement>` | La fiche : date (ou prochaine date + « Tous les mois, le 2e samedi »), lieu + itinéraire, prix, « Je m'inscris », « Ajouter à mon calendrier », description, partage |
+| `/agenda/<événement>.ics?date=AAAA-MM-JJ` | Le fichier d'ajout au calendrier (Google Agenda, Apple, Outlook) pour une date |
+| `/agenda/<événement>/inscrits.csv` | Les inscrits, pour Excel — **seulement connecté à l'admin** |
+| `/agenda/annulation?code=…` | Le lien « Annuler mon inscription » envoyé par e-mail |
 
 - **Les événements passés se rangent tout seuls** : la cliente n'a rien à supprimer.
-- **Complet / Annulé** : un badge s'affiche, le bouton d'inscription disparaît (l'événement annulé est barré).
-- Les heures sont saisies et affichées à l'**heure de Paris** (réglage `timezone` du seed, et `FUSEAU` dans `src/modules/agenda/data.ts`).
-- Chaque événement envoie à Google ses **données structurées « Event »** (affichage enrichi dans les résultats) et figure dans le `sitemap.xml`.
+- **Complet / Annulé** : un badge s'affiche, les inscriptions se ferment (l'événement annulé est barré).
+- Les heures sont saisies et affichées à l'**heure de Paris** (réglage `timezone` du seed, et `FUSEAU` dans `src/modules/agenda/recurrence.ts`).
+- Chaque date envoie à Google ses **données structurées « Event »** ; l'événement figure dans le `sitemap.xml`.
 - Le menu reçoit l'entrée « Agenda » ; sur l'accueil : `<Agenda section="accueil-agenda" titre="Prochains rendez-vous" />`.
+
+### Événements récurrents
+
+Champ **« Se répète »** : chaque semaine, toutes les 2 semaines, chaque mois à la même date (le 15), ou chaque mois le même jour de la semaine (le 2e samedi ; si c'était le 5e, ce sera « le dernier »). Plus **« Se répète jusqu'au »** (vide = sur 12 mois) et **« Dates à sauter »** (une par ligne : `14/08/2027`).
+
+- Une seule fiche et une seule page ; dans l'agenda, l'événement apparaît à sa **prochaine date**, avec « Tous les mois, le 2e samedi ».
+- La durée de la première date (début → fin) est reprise pour toutes les dates. L'heure reste la même au changement d'heure été/hiver.
+- Une date exceptionnelle (autre lieu, autre prix) : créer un événement à part (bouton **Dupliquer** de l'admin) et sauter cette date dans l'événement récurrent.
+
+### Inscriptions sur le site (gratuites)
+
+Cocher **« Inscription sur le site »** et indiquer un **nombre de places par date** (vide = illimité).
+
+- Formulaire sur la page de l'événement : date (pour un événement récurrent, chaque date avec ses places restantes), nom, e-mail, téléphone (facultatif), nombre de personnes. Fonctionne sans JavaScript, avec un champ piège anti-robots.
+- **Confirmée tout de suite** s'il reste de la place ; sinon **liste d'attente** (et personne ne passe devant la liste d'attente).
+- **E-mails** : confirmation (ou liste d'attente) à la personne, avec le lien d'annulation et l'ajout au calendrier ; « Nouvelle inscription » à l'adresse e-mail de l'entreprise (Informations de l'entreprise). Il faut un envoi d'e-mails configuré (admin › Paramètres › E-mail, ou variables `EMAIL_SMTP_*`). En local, les e-mails s'affichent dans le terminal de `pnpm dev`.
+- **Désinscription** : le lien de l'e-mail demande une confirmation, annule, puis **donne la place aux premiers de la liste d'attente** (ils reçoivent « Une place s'est libérée »), et prévient l'entreprise.
+- **La liste des inscrits** : la cliente, **connectée à l'admin**, va sur la page de l'événement : un encadré « Inscrits » (visible par elle seule) montre chaque date, les inscrits, la liste d'attente, et des liens **Télécharger (Excel)**. Toutes les fiches sont aussi dans **admin › Inscriptions** (modifier, supprimer). Si elle libère une place à la main dans l'admin, la liste d'attente n'est pas avancée automatiquement.
+- **RGPD** : les données servent uniquement à l'inscription (phrase sous le formulaire). Conseiller au client de supprimer les inscriptions quelques mois après l'événement, et l'ajouter à la politique de confidentialité.
+- Pour un événement **payant**, utiliser plutôt « Lien d'inscription externe » (HelloAsso, Billetweb…).
+- Technique : `src/modules/agenda/inscriptions.ts` (règles, e-mails), `recurrence.ts` (calcul des dates), `src/lib/emdash-serveur.ts` (écriture en base depuis une page publique — détail interne d'EmDash, **à revérifier après une mise à jour d'EmDash**).
 
 ## Le module réseaux sociaux
 
@@ -202,6 +225,7 @@ Le logo, lui, est une image : il ne change pas de couleur (prévoir une version 
 | **Informations de l'entreprise** | Changer nom, **logo, favicon**, adresse (la carte et l'itinéraire suivent), téléphone (le bouton d'appel suit), e-mail, WhatsApp, horaires, réseaux sociaux (ajouter, retirer, changer un lien), informations légales (reprises dans les mentions légales) |
 | **En-têtes de page** | Changer photo, titre, sous-titre, texte des boutons |
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
+| **Agenda / Inscriptions** | Ajouter un événement (ponctuel ou récurrent), ouvrir les inscriptions, voir et exporter les inscrits (sur la page de l'événement, connectée) |
 | **Étapes** | Ajouter, modifier, réordonner les étapes : titre, petite description, icône (ou rien = le numéro) |
 | **Services** | Ajouter, modifier, supprimer un service : **icône** (liste visible sur la page `/icones` du site, ou sa propre image), titre, petite description, **prix** et **durée** (laisser vide = non affiché), image, ordre |
 | **Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
