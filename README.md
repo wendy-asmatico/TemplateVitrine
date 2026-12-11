@@ -67,7 +67,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<Texte texte="a-propos-histoire" />` | Texte mis en forme | Textes de page |
 | `<TexteImage texte="accueil-atelier" imageAGauche />` | Texte + image | Textes de page |
 | `<AppelAction texte="appel-devis" />` | Bandeau avec boutons | Textes de page |
-| `<Services titre="…" accueil prix={false} duree={false} />` | Cartes de services : icône, titre, petite description, durée et prix (facultatifs). `accueil` = seulement ceux cochés pour l'accueil ; `prix={false}` / `duree={false}` = ne jamais les afficher sur cette page | Services |
+| `<Services titre="…" accueil prix={false} duree={false} />` | Cartes de services : icône, titre, petite description, durée et prix (facultatifs). `accueil` = seulement ceux cochés pour l'accueil ; `prix={false}` / `duree={false}` = ne jamais les afficher sur cette page ; onglets automatiques par **catégorie** (`onglets={false}` pour les couper, `tous="Tous"` pour un onglet qui montre tout) | Services |
 | `<Chiffres />` | Chiffres clés | Chiffres clés |
 | `<Temoignages titre="…" />` | Avis clients avec étoiles | Témoignages |
 | `<Faq titre="…" rubrique="services" />` | Questions dépliables + données pour Google | Questions fréquentes |
@@ -135,6 +135,24 @@ Rubrique **Étapes** de l'admin : une fiche par étape (titre, petite descriptio
 - `numeros={false}` enlève les « Étape 1, 2… » au-dessus des titres.
 - **Plusieurs suites d'étapes** sur un site (ex. une séance et une formation) : dans l'admin, mettre un autre mot dans « Parcours » (ex. `formation`) pour ces étapes, puis `<Etapes parcours="formation" />`. Par défaut tout est dans `principal`.
 - Design : `src/components/Etapes.astro`.
+
+## Onglets (composant réutilisable)
+
+`src/components/ui/Onglets.astro` filtre les éléments qu'on met à l'intérieur : chaque élément porte `data-onglet="Nom de l'onglet"`.
+
+```astro
+<Onglets libelle="Catégories de soins" onglets={["Pour elle", "Pour lui"]} tous="Tous">
+  <ul class="grid …">
+    <li data-onglet="Pour elle">…</li>
+    <li data-onglet="Pour lui">…</li>
+  </ul>
+</Onglets>
+```
+
+- Moins de 2 onglets = pas de barre, tout est affiché (et sans JavaScript aussi).
+- Accessible : clavier (flèches, Début, Fin), lecteurs d'écran.
+- Déjà branché sur **Services** : dès que le client remplit au moins 2 « Catégories » différentes, les onglets apparaissent. Réutilisable pour la FAQ par thème, la galerie par type de réalisation, etc. : il suffit d'un champ « catégorie » dans la rubrique concernée.
+- Style volontairement simple, à refaire au design. Un événement `onglet-change` est envoyé quand on change d'onglet (utile pour une animation).
 
 ## Icônes
 
@@ -227,7 +245,7 @@ Le logo, lui, est une image : il ne change pas de couleur (prévoir une version 
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
 | **Agenda / Inscriptions** | Ajouter un événement (ponctuel ou récurrent), ouvrir les inscriptions, voir et exporter les inscrits (sur la page de l'événement, connectée) |
 | **Étapes** | Ajouter, modifier, réordonner les étapes : titre, petite description, icône (ou rien = le numéro) |
-| **Services** | Ajouter, modifier, supprimer un service : **icône** (liste visible sur la page `/icones` du site, ou sa propre image), titre, petite description, **prix** et **durée** (laisser vide = non affiché), image, ordre |
+| **Services** | Ajouter, modifier, supprimer un service : **icône** (liste visible sur la page `/icones` du site, ou sa propre image), titre, petite description, **prix** et **durée** (laisser vide = non affiché), **catégorie** (crée des onglets, ex. Pour elle / Pour lui), image, ordre |
 | **Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
 | **Apparence du site** | Choisir les couleurs principale, secondaire, foncée, de fond et des cartes ; revenir au design d'origine |
 | **Sections des pages** | Masquer / réafficher une section, changer son surtitre, titre, intro, et sa couleur de fond |

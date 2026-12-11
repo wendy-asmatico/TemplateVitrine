@@ -6,6 +6,10 @@
  *   <Services titre="Ce que nous faisons" accueil />   ← accueil = seulement ceux cochés pour l'accueil
  *   <Services prix={false} />                           ← ne jamais afficher les prix sur cette page
  *   <Services duree={false} />                          ← ne jamais afficher les durées sur cette page
+ *   <Services onglets={false} />                        ← ne jamais faire d'onglets, même avec des catégories
+ *   <Services tous="Tous les soins" />                  ← ajoute un onglet qui montre tout
+ * Onglets : dès que le client remplit au moins 2 « Catégories » différentes (ex. Pour elle / Pour lui),
+ * un onglet par catégorie apparaît (composant ui/Onglets, dans l'ordre d'affichage des services).
  */
 import { getSection } from "../lib/sections";
 import { Image } from "emdash/ui";
@@ -16,10 +20,13 @@ import SectionHeader from "./ui/SectionHeader.astro";
 import Button from "./ui/Button.astro";
 import Icon from "./ui/Icon.astro";
 import IconeChoisie from "./ui/IconeChoisie.astro";
-interface Props { titre?: string; intro?: string; accueil?: boolean; prix?: boolean; duree?: boolean; lienTout?: string; fond?: string; id?: string; section?: string }
-const { titre, intro, accueil, prix: avecPrix = true, duree: avecDuree = true, lienTout, fond, id, section } = Astro.props;
+import Onglets from "./ui/Onglets.astro";
+interface Props { titre?: string; intro?: string; accueil?: boolean; prix?: boolean; duree?: boolean; onglets?: boolean; tous?: string | false; lienTout?: string; fond?: string; id?: string; section?: string }
+const { titre, intro, accueil, prix: avecPrix = true, duree: avecDuree = true, onglets: avecOnglets = true, tous = false, lienTout, fond, id, section } = Astro.props;
 const services = await getServices({ accueil });
 const r = await getSection(section);
+const categorie = (s: Record<string, any>) => String(s.categorie ?? "").trim();
+const categories = avecOnglets ? [...new Set(services.map(categorie).filter(Boolean))] : [];
 
 ---
 
@@ -27,9 +34,10 @@ const r = await getSection(section);
 	services.length > 0 && (
 		<Section fond={fond} anchor={id} reglage={r}>
 			<SectionHeader surtitre={r.surtitre} titre={r.titre ?? titre} intro={r.intro ?? intro} />
+			<Onglets onglets={categories} libelle={`Catégories : ${r.titre || titre || "services"}`} tous={tous}>
 			<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
 				{services.map((s) => (
-					<li class="flex flex-col overflow-hidden rounded-carte border border-bordure carte">
+					<li class="flex flex-col overflow-hidden rounded-carte border border-bordure carte" data-onglet={categorie(s) || undefined}>
 						{s.image && <Image image={s.image} class="aspect-[16/10] w-full object-cover" />}
 						<div class="flex flex-1 flex-col p-7">
 							{(s.icone_image || (s.icone && s.icone !== "Aucune")) && (
@@ -51,6 +59,7 @@ const r = await getSection(section);
 					</li>
 				))}
 			</ul>
+			</Onglets>
 			{lienTout && <div class="mt-10"><Button href={lienTout} label="Voir tous nos services" variante="secondaire" /></div>}
 		</Section>
 	)

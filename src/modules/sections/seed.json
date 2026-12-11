@@ -87,6 +87,11 @@
 					"searchable": true
 				},
 				{
+					"slug": "categorie",
+					"label": "Catégorie (facultatif — ex. « Pour elle », « Pour lui » : crée des onglets ; écrire exactement le même nom pour les services d'une même catégorie)",
+					"type": "string"
+				},
+				{
 					"slug": "prix",
 					"label": "Prix (ex. « 60 € », « À partir de 45 € », « Sur devis ») — vide = non affiché",
 					"type": "string"
