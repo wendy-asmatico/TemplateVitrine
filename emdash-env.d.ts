@@ -56,6 +56,30 @@ export interface Article {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Bandeau {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  afficher?: boolean;
+  surtitre?: string;
+  titre: string;
+  texte?: string;
+  fin?: string;
+  texte_lien?: string;
+  lien?: string;
+  fond?: "Couleur principale" | "Couleur foncée" | "Couleur libre (ci-dessous)";
+  couleur?: string;
+  bandeau_haut?: boolean;
+  fermable?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Chiffre {
   id: string;
   slug: string | null;
@@ -385,6 +409,7 @@ declare module "emdash" {
     abonnes: Abonne;
     apparence: Apparence;
     articles: Article;
+    bandeau: Bandeau;
     chiffres: Chiffre;
     equipe: Equipe;
     etapes: Etape;
