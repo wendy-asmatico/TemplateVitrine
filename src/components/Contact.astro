@@ -71,29 +71,3 @@ const r = await getSection(section);
 		}
 	</div>
 </Section>
-
-<style is:global>
-	/* En local seulement : rappel si le formulaire n'a pas encore été créé (après un `pnpm forge init`) */
-	.forge-form-dev:not(:has(form))::before {
-		content: "Formulaire pas encore créé. Lancez « pnpm forge setup-forms » dans un autre terminal (pnpm dev doit tourner), puis rechargez la page. Ce message n'apparaît qu'en local.";
-		display: block;
-		padding: 1rem 1.25rem;
-		border: 2px dashed var(--color-primaire);
-		border-radius: 0.5rem;
-		font-size: 0.9rem;
-	}
-
-	/* Apparence du formulaire (plugin Forms) : à adapter au design du client */
-	.forge-form .ec-form {
-		--ec-form-gap: 1.25rem;
-		--ec-form-field-border: 1px solid var(--color-bordure);
-		--ec-form-field-radius: 0.5rem;
-		--ec-form-field-padding: 0.75rem 1rem;
-		--ec-form-field-bg: var(--color-fond);
-		--ec-form-help-color: var(--color-attenue);
-		--ec-form-submit-bg: var(--color-primaire);
-		--ec-form-submit-color: var(--color-primaire-texte);
-		--ec-form-submit-radius: var(--radius-bouton);
-		--ec-form-submit-padding: 0.75rem 1.75rem;
-	}
-</style>

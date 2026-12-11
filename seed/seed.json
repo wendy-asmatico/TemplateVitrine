@@ -1236,6 +1236,254 @@
 					"required": true
 				}
 			]
+		},
+		{
+			"slug": "newsletter",
+			"label": "Newsletter",
+			"labelSingular": "Bloc newsletter",
+			"supports": [
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Titre du bloc",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "description",
+					"label": "Petite description (1 à 2 phrases)",
+					"type": "text"
+				},
+				{
+					"slug": "icone",
+					"label": "Icône (voir la page /icones du site) — ignorée s'il y a une image",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Aucune",
+							"Main (massage, soin)",
+							"Main et cœur",
+							"Cœur",
+							"Étincelles",
+							"Fleur",
+							"Feuille",
+							"Pousse",
+							"Goutte",
+							"Flamme",
+							"Soleil",
+							"Lune",
+							"Sourire",
+							"Bain",
+							"Lit",
+							"Ciseaux",
+							"Pinceau",
+							"Palette",
+							"Diamant",
+							"Couronne",
+							"Marteau",
+							"Clé à molette",
+							"Règle",
+							"Maison",
+							"Canapé",
+							"Porte",
+							"Clé",
+							"Éclair (électricité)",
+							"Arbres",
+							"Camion",
+							"Colis",
+							"Couverts",
+							"Toque",
+							"Café",
+							"Verre de vin",
+							"Gâteau",
+							"Cadeau",
+							"Boutique",
+							"Sac",
+							"Vêtement",
+							"Voiture",
+							"Vélo",
+							"Haltère",
+							"Personne",
+							"Groupe",
+							"Poignée de main",
+							"Bébé",
+							"Patte (animaux)",
+							"Stéthoscope",
+							"Bouclier (sécurité)",
+							"Diplôme",
+							"Livre",
+							"Ampoule (idée)",
+							"Ordinateur",
+							"Graphique",
+							"Mallette",
+							"Appareil photo",
+							"Musique",
+							"Calendrier",
+							"Horloge",
+							"Téléphone",
+							"Message",
+							"Globe",
+							"Lieu",
+							"Coche",
+							"Récompense",
+							"Étoile"
+						]
+					},
+					"defaultValue": "Aucune"
+				},
+				{
+					"slug": "image",
+					"label": "Image (facultatif — remplace l'icône)",
+					"type": "image"
+				},
+				{
+					"slug": "texte_bouton",
+					"label": "Texte du bouton",
+					"type": "string",
+					"defaultValue": "Je m'inscris"
+				},
+				{
+					"slug": "texte_accord",
+					"label": "Texte de la case à cocher (consentement)",
+					"type": "string",
+					"defaultValue": "J'accepte de recevoir la newsletter. Je peux me désinscrire à tout moment."
+				},
+				{
+					"slug": "email_bienvenue",
+					"label": "Envoyer un e-mail de bienvenue (avec lien de désinscription)",
+					"type": "boolean",
+					"defaultValue": true
+				}
+			]
+		},
+		{
+			"slug": "abonnes",
+			"label": "Abonnés newsletter",
+			"labelSingular": "Abonné",
+			"supports": [],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "E-mail",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "statut",
+					"label": "Statut",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Inscrit",
+							"Désinscrit"
+						]
+					},
+					"defaultValue": "Inscrit"
+				},
+				{
+					"slug": "source",
+					"label": "Page d'inscription",
+					"type": "string"
+				},
+				{
+					"slug": "synchro",
+					"label": "Envoi vers l'outil de newsletter (Brevo, Resend…)",
+					"type": "string"
+				}
+			]
+		},
+		{
+			"slug": "bandeau",
+			"label": "Offre à durée limitée",
+			"labelSingular": "Offre",
+			"supports": [
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom interne (non affiché)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "afficher",
+					"label": "Offre active (affiche le bloc compte à rebours dans la page)",
+					"type": "boolean",
+					"defaultValue": false
+				},
+				{
+					"slug": "surtitre",
+					"label": "Surtitre (facultatif, ex. « Offre de lancement »)",
+					"type": "string"
+				},
+				{
+					"slug": "titre",
+					"label": "Titre (ex. « -20 % sur tous les ateliers »)",
+					"type": "string",
+					"required": true,
+					"validation": {
+						"maxLength": 120
+					}
+				},
+				{
+					"slug": "texte",
+					"label": "Petit texte (facultatif)",
+					"type": "text"
+				},
+				{
+					"slug": "fin",
+					"label": "Fin de l'offre (date et heure) — compte à rebours ; le bloc disparaît tout seul après. Vide = pas de compte à rebours",
+					"type": "datetime"
+				},
+				{
+					"slug": "texte_lien",
+					"label": "Texte du bouton (facultatif, ex. « J'en profite »)",
+					"type": "string"
+				},
+				{
+					"slug": "lien",
+					"label": "Lien du bouton (ex. /devis ou /agenda/atelier)",
+					"type": "string"
+				},
+				{
+					"slug": "fond",
+					"label": "Couleur",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Couleur principale",
+							"Couleur foncée",
+							"Couleur libre (ci-dessous)"
+						]
+					},
+					"defaultValue": "Couleur foncée"
+				},
+				{
+					"slug": "couleur",
+					"label": "Couleur libre",
+					"type": "string",
+					"widget": "color:picker",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					}
+				},
+				{
+					"slug": "bandeau_haut",
+					"label": "Afficher aussi un bandeau en haut de toutes les pages",
+					"type": "boolean",
+					"defaultValue": false
+				},
+				{
+					"slug": "fermable",
+					"label": "Bandeau du haut : le visiteur peut le fermer (croix)",
+					"type": "boolean",
+					"defaultValue": true
+				}
+			]
 		}
 	],
 	"taxonomies": [
@@ -1314,6 +1562,11 @@
 					"type": "custom",
 					"label": "Contact",
 					"url": "/contact"
+				},
+				{
+					"type": "custom",
+					"label": "Devis",
+					"url": "/devis"
 				},
 				{
 					"type": "custom",
@@ -2684,6 +2937,42 @@
 				}
 			}
 		],
+		"newsletter": [
+			{
+				"id": "bloc",
+				"slug": "bloc",
+				"status": "published",
+				"data": {
+					"title": "Restez informé·e",
+					"description": "[Recevez nos nouveautés, nos dates d'ateliers et nos offres, une fois par mois maximum.]",
+					"icone": "Message",
+					"texte_bouton": "Je m'inscris",
+					"texte_accord": "J'accepte de recevoir la newsletter. Je peux me désinscrire à tout moment.",
+					"email_bienvenue": true
+				}
+			}
+		],
+		"bandeau": [
+			{
+				"id": "bandeau",
+				"slug": "bandeau",
+				"status": "published",
+				"data": {
+					"title": "Offre à durée limitée",
+					"afficher": true,
+					"surtitre": "Offre de lancement",
+					"titre": "[-20 % sur tous les ateliers]",
+					"texte": "[Réservez avant la fin du compte à rebours pour profiter du tarif de lancement.]",
+					"fin": "2027-06-30T21:59:00.000Z",
+					"texte_lien": "J'en profite",
+					"lien": "/agenda",
+					"fond": "Couleur foncée",
+					"couleur": "#1f2a2e",
+					"bandeau_haut": false,
+					"fermable": true
+				}
+			}
+		],
 		"reglages_sections": [
 			{
 				"id": "section-a-propos-histoire",
@@ -2756,6 +3045,34 @@
 				}
 			},
 			{
+				"id": "section-devis-formulaire",
+				"slug": "devis-formulaire",
+				"status": "published",
+				"data": {
+					"title": "Demander un devis — Devis",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-devis-etapes",
+				"slug": "devis-etapes",
+				"status": "published",
+				"data": {
+					"title": "Demander un devis — Et ensuite ?",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "Et ensuite ?",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
 				"id": "section-accueil-services",
 				"slug": "accueil-services",
 				"status": "published",
@@ -2765,6 +3082,20 @@
 					"surtitre": "",
 					"titre": "Ce que nous faisons",
 					"intro": "Du premier croquis à la pose, un seul interlocuteur.",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-accueil-offre",
+				"slug": "accueil-offre",
+				"status": "published",
+				"data": {
+					"title": "Accueil — CompteARebours",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
 					"fond": "Couleur prévue par le design",
 					"couleur_fond": "#ffffff"
 				}
@@ -2904,6 +3235,20 @@
 					"afficher": true,
 					"surtitre": "",
 					"titre": "Questions fréquentes",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-accueil-newsletter",
+				"slug": "accueil-newsletter",
+				"status": "published",
+				"data": {
+					"title": "Accueil — Newsletter",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
 					"intro": "",
 					"fond": "Couleur prévue par le design",
 					"couleur_fond": "#ffffff"

@@ -86,6 +86,9 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<BoutonAppel />` | Bouton d'appel et WhatsApp flottants sur mobile (dans le Layout) | Informations |
 | `<BandeauCookies />` | Bandeau RGPD (dans le Layout) | — |
 | `<DerniersArticles nombre={3} categorie="…" />` | Les derniers articles du blog (ex. sur l'accueil) | Articles du blog |
+| `<Devis section="…" formulaire="devis" />` | Formulaire de demande de devis en 3 étapes (projet + photos/plans, budget et délai, coordonnées) | Formulaires › Demande de devis |
+| `<Newsletter section="…" fond="accent" />` | Bloc d'inscription à la newsletter : icône ou image, titre, description, formulaire (e-mail, case d'accord) | Newsletter, Abonnés newsletter |
+| `<CompteARebours section="…" />` | Offre à durée limitée : titre, texte, grand compte à rebours, bouton ; disparaît à la date de fin | Offre à durée limitée |
 | `<Etapes titre="…" parcours="principal" numeros />` | Suite d'étapes numérotées reliées par une ligne (« Comment se passe votre séance »), avec icône ou numéro | Étapes |
 | `<Agenda titre="…" nombre={3} />` | Les prochains événements (ex. sur l'accueil) ; disparaît s'il n'y en a aucun | Agenda |
 | `<Reseaux titre="…" limite={8} filtres />` | Carrousel des publications (vidéos, photos) avec filtres par réseau | Réseaux sociaux |
@@ -132,6 +135,47 @@ Dans le contenu d'un article, le client tape `/` pour insérer :
 - des **boutons** (bloc *Boutons*, ex. « Demander un devis ») : style du site (composant `BoutonsArticle.astro`).
 
 Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
+
+## Le module devis
+
+Page **`/devis`** (entrée « Devis » dans le menu) : un formulaire en **3 étapes** — 1. le projet (type, description, jusqu'à 2 photos, plans ou croquis en image ou PDF, 10 Mo chacun) ; 2. budget, délai, ville du chantier, particulier ou professionnel ; 3. coordonnées et accord RGPD. Puis la suite d'étapes « Et ensuite ? » (module étapes).
+
+- Fait avec le **plugin Forms**, comme le contact : le formulaire est créé par `pnpm forge setup-forms` à partir de `src/modules/devis/forms/devis.json`.
+- Dans **admin › Formulaires › Demande de devis**, le client voit les demandes et les fichiers joints, les exporte, et modifie les questions et les choix proposés (types de projet, tranches de budget…).
+- **À régler pour chaque client** dans ce même écran : les **destinataires** des demandes (e-mail de l'entreprise) — comme pour le formulaire de contact.
+- Le visiteur reçoit un **e-mail de confirmation** (« Nous avons bien reçu votre demande »), modifiable au même endroit.
+- Les types de projet de la démo sont ceux d'un menuisier : **à adapter** au métier du client dans `devis.json` avant le `setup-forms`, ou ensuite dans l'admin.
+- Le bouton « Demander un devis » de l'accueil pointe vers `/contact` dans la démo : le faire pointer vers `/devis` dans admin › Textes si le module est gardé.
+- Les styles des formulaires (contact, devis) sont dans `src/styles/global.css` (`.forge-form`).
+
+## Le module newsletter
+
+Le site s'occupe de **l'inscription** ; le client **écrit et envoie ses newsletters dans son outil** (Brevo, Resend…).
+
+1. Le visiteur met son e-mail dans le bloc `<Newsletter />` et coche la case d'accord (obligatoire) → il est **tout de suite inscrit** (admin › Abonnés newsletter), sans e-mail de confirmation, et **envoyé automatiquement dans l'outil du client** s'il est configuré.
+2. E-mail de bienvenue (désactivable dans l'admin) avec un lien de désinscription (`/newsletter/desinscription`), qui marque « Désinscrit » ici et dans l'outil. Dans les newsletters elles-mêmes, c'est l'outil qui gère son lien de désinscription.
+
+- **Contenu du bloc** : admin › Newsletter (titre, description, icône de la liste `/icones` ou image, texte du bouton, texte de la case d'accord, e-mail de bienvenue oui/non). Le surtitre, le masquage et le fond se règlent comme toute section (`section="…"`).
+- **Export Excel** des abonnés : `/newsletter/abonnes.csv`, connecté à l'admin. Utile sans outil, ou pour changer d'outil.
+- **Outil du client** (fichier `.env`, voir `.env.example`) :
+  - `NEWSLETTER_OUTIL=brevo` + `BREVO_API_KEY` + `BREVO_LISTE` (numéro de la liste). Gratuit jusqu'à 300 e-mails/jour, interface en français : le plus simple pour un client qui écrit seul.
+  - `NEWSLETTER_OUTIL=resend` + `RESEND_API_KEY` (+ `RESEND_SEGMENT` facultatif). Gratuit jusqu'à 1 000 contacts.
+  - vide : les abonnés restent dans l'admin (export Excel).
+  - La colonne « Envoi vers l'outil » de chaque abonné dit si l'envoi a marché ; en cas d'erreur (clé fausse, outil en panne), l'ajouter à la main dans l'outil.
+- L'e-mail de bienvenue part par l'envoi d'e-mails du site (admin › Paramètres › E-mail, ou `EMAIL_SMTP_*` — par exemple le SMTP de Resend). En local, il s'affiche dans le terminal.
+- **RGPD** : case d'accord obligatoire et lien vers la politique de confidentialité (à compléter avec la newsletter et l'outil utilisé).
+- Code : `src/modules/newsletter/data.ts`, `outils.ts` (Brevo, Resend ; pour en ajouter un, écrire une fonction sur le même modèle).
+
+## Le module offre à durée limitée (compte à rebours)
+
+Un **bloc dans la page** à poser où l'on veut : `<CompteARebours section="accueil-offre" />` (sur l'accueil dans la démo). Surtitre, titre, petit texte, **grand compte à rebours** (jours / heures / minutes / secondes) et bouton, sur fond foncé, principal ou couleur libre.
+
+Géré par le client dans **admin › Offre à durée limitée** : case « Offre active », textes, **date et heure de fin**, bouton (texte + lien), couleur, et en option **« Afficher aussi un bandeau en haut de toutes les pages »** (bandeau rappel avec le même compte à rebours, fermable par le visiteur).
+
+- À la date de fin, le bloc et le bandeau **disparaissent tout seuls** (même sur une page déjà ouverte).
+- Sans date de fin : bloc d'annonce sans compte à rebours.
+- Comme toute section : masquable, titre et fond réglables dans « Sections des pages ».
+- Design : `src/components/CompteARebours.astro` (bloc), `BandeauUrgence.astro` (bandeau du haut, placé par le Layout seulement si le module est présent).
 
 ## Le module étapes
 
@@ -249,6 +293,8 @@ Le logo, lui, est une image : il ne change pas de couleur (prévoir une version 
 | **En-têtes de page** | Changer photo, titre, sous-titre, texte des boutons |
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
 | **Agenda / Inscriptions** | Ajouter un événement (ponctuel ou récurrent), ouvrir les inscriptions, voir et exporter les inscrits (sur la page de l'événement, connectée) |
+| **Newsletter / Abonnés newsletter** | Modifier le bloc (titre, description, icône ou image, texte du bouton, e-mail de bienvenue) ; voir les abonnés et leur statut |
+| **Offre à durée limitée** | Activer une offre avec titre, texte, compte à rebours jusqu'à une date, bouton, couleur ; option bandeau rappel en haut des pages |
 | **Étapes** | Ajouter, modifier, réordonner les étapes : titre, petite description, icône (ou rien = le numéro) |
 | **Services** | Ajouter, modifier, supprimer un service : **icône** (liste visible sur la page `/icones` du site, ou sa propre image), titre, petite description, **prix** et **durée** (laisser vide = non affiché), **catégorie** (crée des onglets, ex. Pour elle / Pour lui), image, ordre |
 | **Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
