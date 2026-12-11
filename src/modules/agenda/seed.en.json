@@ -1,0 +1,88 @@
+{
+	"menus": {
+		"primary": {
+			"items": {
+				"/agenda": "Events"
+			}
+		}
+	},
+	"content": {
+		"evenements": {
+			"portes-ouvertes": {
+				"slug": "open-house",
+				"data": {
+					"title": "[Workshop open days]",
+					"resume": "[Summary: come and discover the workshop, the machines and our latest projects.]",
+					"prix": "Free",
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "[Full description of the event: programme, schedule, who it is for, what to bring…]",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			"atelier-initiation": {
+				"slug": "beginners-workshop",
+				"data": {
+					"title": "[Monthly beginners' workshop]",
+					"resume": "[Example of a workshop held every month, with online booking and 8 places per date.]",
+					"lieu": "[Venue name]",
+					"adresse": "[Venue address]",
+					"prix": "Free",
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "[Full description of the workshop.]",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			"salon-habitat": {
+				"slug": "home-show",
+				"data": {
+					"title": "[Home and living show]",
+					"resume": "[Example of a past event: it no longer appears under “Upcoming”.]",
+					"lieu": "[Exhibition centre]",
+					"adresse": "[Show address]",
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "[Description of the past event.]",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			}
+		}
+	}
+}

@@ -4,13 +4,14 @@
  * Chargée seulement après accord du visiteur pour les contenus externes (RGPD).
  * YouTube passe par youtube-nocookie.com.
  */
+import { t } from "../lib/langue";
 interface Props {
 	node: { src: string; title?: string; width?: number; height?: number; allowFullscreen?: boolean };
 }
 const { node } = Astro.props;
 let src = typeof node?.src === "string" && node.src.startsWith("https://") ? node.src : "";
 src = src.replace("https://www.youtube.com/embed/", "https://www.youtube-nocookie.com/embed/");
-const service = /youtube/.test(src) ? "YouTube" : /vimeo/.test(src) ? "Vimeo" : "un site externe";
+const service = /youtube/.test(src) ? "YouTube" : /vimeo/.test(src) ? "Vimeo" : t("un site externe");
 const ratio = node?.width && node?.height ? `${node.width} / ${node.height}` : "16 / 9";
 const titre = node?.title || `Vidéo ${service}`;
 ---
@@ -18,11 +19,11 @@ const titre = node?.title || `Vidéo ${service}`;
 {
 	src && (
 		<figure class="not-prose my-8">
-			<div class="relative w-full overflow-hidden rounded-carte bg-accent text-accent-texte" style={`aspect-ratio: ${ratio}`} data-video data-src={src} data-title={titre} data-fullscreen={node.allowFullscreen !== false ? "1" : "0"}>
+			<div class="relative w-full overflow-hidden rounded-carte bg-accent text-accent-texte" style={`aspect-ratio: ${ratio}`} data-video data-src={src} data-title={titre || t("Vidéo")} data-fullscreen={node.allowFullscreen !== false ? "1" : "0"}>
 				<div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center" data-video-placeholder>
 					<p class="font-semibold">{titre}</p>
-					<p class="max-w-md text-sm opacity-80">Lire cette vidéo charge un contenu de {service}, qui peut déposer des cookies.</p>
-					<button type="button" class="rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte hover:bg-primaire-fonce" data-video-accept>Lire la vidéo</button>
+					<p class="max-w-md text-sm opacity-80">{t("Lire cette vidéo charge un contenu de {service}, qui peut déposer des cookies.", { service })}</p>
+					<button type="button" class="rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte hover:bg-primaire-fonce" data-video-accept>{t("Lire la vidéo")}</button>
 				</div>
 			</div>
 		</figure>

@@ -7,6 +7,7 @@
  * à la fin du compte à rebours, il disparaît aussi de la page ouverte.
  * Fermé par le visiteur : il ne revient pas tant que le message ne change pas.
  */
+import { lien, t } from "../lib/langue";
 import { sanitizeHref } from "emdash";
 import { enStyle } from "../lib/couleurs";
 import { getOffre } from "../modules/bandeau/data";
@@ -23,12 +24,12 @@ const b = o?.bandeauHaut
 
 {
 	b && (
-		<div class:list={["bandeau-urgence relative", b.classe]} style={b.style} data-bandeau={b.cle} data-fin={b.fin?.toISOString()} role="region" aria-label="Annonce">
+		<div class:list={["bandeau-urgence relative", b.classe]} style={b.style} data-bandeau={b.cle} data-fin={b.fin?.toISOString()} data-unites={JSON.stringify([t("j"), t("h"), t("min"), t("s"), t("jours"), t("heures"), t("minutes")])} role="region" aria-label={t("Annonce")}>
 			<div class="conteneur flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 py-2.5 pr-10 text-center text-sm">
 				<p class="font-semibold">{b.texte}</p>
 				{b.fin && (
 					<p class="flex items-center gap-1.5 tabular-nums" aria-live="off">
-						<span class="opacity-80">Plus que</span>
+						<span class="opacity-80">{t("Plus que")}</span>
 						<span data-compte class="rounded bg-black/15 px-2 py-0.5 font-bold">
 							{/* Valeur calculée au chargement par le script ci-dessous */}
 							…
@@ -36,13 +37,13 @@ const b = o?.bandeauHaut
 					</p>
 				)}
 				{b.texteLien && b.lien && (
-					<a href={sanitizeHref(b.lien)} class="font-semibold underline underline-offset-2 hover:no-underline">
+					<a href={lien(sanitizeHref(b.lien))} class="font-semibold underline underline-offset-2 hover:no-underline">
 						{b.texteLien} →
 					</a>
 				)}
 			</div>
 			{b.fermable && (
-				<button type="button" class="absolute top-1/2 right-2 -translate-y-1/2 rounded-full p-1.5 opacity-80 hover:bg-black/10 hover:opacity-100" aria-label="Fermer l'annonce" data-fermer-bandeau>
+				<button type="button" class="absolute top-1/2 right-2 -translate-y-1/2 rounded-full p-1.5 opacity-80 hover:bg-black/10 hover:opacity-100" aria-label={t("Fermer l'annonce")} data-fermer-bandeau>
 					<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
 				</button>
 			)}
@@ -68,6 +69,7 @@ const b = o?.bandeauHaut
 		const fin = bandeau.dataset.fin ? new Date(bandeau.dataset.fin).getTime() : null;
 		if (!compte || !fin) return;
 		const deux = (n: number) => String(n).padStart(2, "0");
+		const U: string[] = JSON.parse(bandeau.dataset.unites ?? "[]");
 		const maj = () => {
 			const reste = Math.max(0, Math.floor((fin - Date.now()) / 1000));
 			if (reste === 0) {
@@ -79,8 +81,8 @@ const b = o?.bandeauHaut
 			const h = Math.floor((reste % 86400) / 3600);
 			const m = Math.floor((reste % 3600) / 60);
 			const s = reste % 60;
-			compte.textContent = j > 0 ? `${j} j ${deux(h)} h ${deux(m)} min ${deux(s)} s` : `${deux(h)} h ${deux(m)} min ${deux(s)} s`;
-			compte.setAttribute("aria-label", `${j} jours ${h} heures ${m} minutes`);
+			compte.textContent = j > 0 ? `${j} ${U[0]} ${deux(h)} ${U[1]} ${deux(m)} ${U[2]} ${deux(s)} ${U[3]}` : `${deux(h)} ${U[1]} ${deux(m)} ${U[2]} ${deux(s)} ${U[3]}`;
+			compte.setAttribute("aria-label", `${j} ${U[4]} ${h} ${U[5]} ${m} ${U[6]}`);
 		};
 		const minuteur = setInterval(maj, 1000);
 		maj();

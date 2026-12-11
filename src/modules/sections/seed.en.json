@@ -1,0 +1,164 @@
+{
+	"content": {
+		"heros": {
+			"accueil": {
+				"data": {
+					"title": "Home",
+					"surtitre": "Joiner in Lyon since 2008",
+					"titre": "Furniture and fittings designed to last",
+					"sous_titre": "Kitchens, wardrobes, bookcases and staircases made in our workshop, installed in your home.",
+					"bouton_label": "Request a quote",
+					"bouton2_label": "Our work"
+				}
+			},
+			"a-propos": {
+				"data": {
+					"title": "About",
+					"surtitre": "About",
+					"titre": "A team passionate about wood",
+					"sous_titre": "Three craftspeople, one workshop, the same high standards."
+				}
+			},
+			"services": {
+				"data": {
+					"title": "Services",
+					"surtitre": "Services",
+					"titre": "What we offer",
+					"sous_titre": "Design, making and installation, for private clients and businesses."
+				}
+			}
+		},
+		"services": {
+			"service-1": {
+				"data": {
+					"title": "Interior fittings",
+					"description": "Bespoke wardrobes, cupboards, bookcases and storage.",
+					"prix": "From €1,500",
+					"duree": "4 to 6 weeks"
+				}
+			},
+			"service-2": {
+				"data": {
+					"title": "Kitchens",
+					"description": "Design and making of kitchens in solid or veneered wood.",
+					"prix": "On quotation"
+				}
+			},
+			"service-3": {
+				"data": {
+					"title": "Staircases",
+					"description": "Straight, quarter-turn or floating staircases, tailored to your space.",
+					"prix": "From €3,000",
+					"duree": "2 to 3 weeks"
+				}
+			},
+			"service-4": {
+				"data": {
+					"title": "Doors and windows",
+					"description": "Interior and exterior wooden joinery."
+				}
+			},
+			"service-5": {
+				"data": {
+					"title": "Shop fittings",
+					"description": "Counters, displays, shop furniture."
+				}
+			},
+			"service-6": {
+				"data": {
+					"title": "Restoration",
+					"description": "Restoring antique furniture."
+				}
+			}
+		},
+		"chiffres": {
+			"chiffre-1": {
+				"data": {
+					"title": "of experience",
+					"suffixe": " years"
+				}
+			},
+			"chiffre-2": {
+				"data": {
+					"title": "projects completed"
+				}
+			},
+			"chiffre-3": {
+				"data": {
+					"title": "average Google rating",
+					"valeur": "4.9"
+				}
+			},
+			"chiffre-4": {
+				"data": {
+					"title": "made in our workshop",
+					"suffixe": "%"
+				}
+			}
+		},
+		"temoignages": {
+			"temoignage-1": {
+				"data": {
+					"citation": "Careful work, deadlines met and a team that listened from start to finish.",
+					"detail": "Bespoke wardrobe"
+				}
+			},
+			"temoignage-2": {
+				"data": {
+					"title": "Thomas and Julie",
+					"citation": "Our kitchen is exactly as we imagined it. Thank you!",
+					"detail": "Oak kitchen"
+				}
+			},
+			"temoignage-3": {
+				"data": {
+					"citation": "Very good advice on choosing the wood species and finishes.",
+					"detail": "Bookcase"
+				}
+			}
+		},
+		"faq": {
+			"faq-1": {
+				"data": {
+					"title": "Is the quote free?",
+					"reponse": "Yes, the visit and the quote are free within 40 km of Lyon."
+				}
+			},
+			"faq-2": {
+				"data": {
+					"title": "How long does it take?",
+					"reponse": "Allow 6 to 8 weeks on average between quote approval and installation."
+				}
+			},
+			"faq-3": {
+				"data": {
+					"title": "Do you work outside Lyon?",
+					"reponse": "Yes, throughout the Rhône and neighbouring départements."
+				}
+			},
+			"faq-4": {
+				"data": {
+					"title": "Do you install?",
+					"reponse": "Yes, all our work is installed by our own team."
+				}
+			}
+		},
+		"equipe": {
+			"membre-1": {
+				"data": {
+					"role": "Founder, joiner"
+				}
+			},
+			"membre-2": {
+				"data": {
+					"role": "Design and quotes"
+				}
+			},
+			"membre-3": {
+				"data": {
+					"role": "Joiner and installer"
+				}
+			}
+		}
+	}
+}

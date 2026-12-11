@@ -7,9 +7,10 @@ import { getEvenement, lieuComplet, ics } from "../../modules/agenda/data";
 import { getInfos } from "../../modules/infos/data";
 
 export const GET: APIRoute = async ({ params, url }) => {
-	const slug = decodeSlug(params.slug);
+	// Adresse traduite (/en/events/<slug>.ics) : Astro ne transmet pas le paramètre lors de la réécriture
+	const slug = decodeSlug(params.slug ?? url.pathname.match(/([^/]+)\.ics$/)?.[1]);
 	const { evenement: tout } = slug ? await getEvenement(slug) : { evenement: null };
-	if (!tout) return new Response("Événement introuvable", { status: 404 });
+	if (!tout) return new Response("Not found", { status: 404 });
 	// Événement récurrent : ?date=2027-03-15 pour une date précise, sinon la prochaine
 	const cle = url.searchParams.get("date");
 	const o = (cle && tout.occurrences.find((x) => x.cle === cle)) || null;

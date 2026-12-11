@@ -4,7 +4,7 @@
  *  - en option, un bandeau rappel en haut de toutes les pages (<BandeauUrgence />, placé par le Layout).
  * Rien n'est affiché si l'offre est désactivée ou si la date de fin est passée.
  */
-import { getEmDashEntry } from "emdash";
+import { getEntreeTraduite } from "../../lib/contenus";
 import { isHex, texteSur } from "../../lib/couleurs";
 
 export type Offre = {
@@ -25,7 +25,7 @@ export type Offre = {
 };
 
 export async function getOffre(): Promise<Offre | null> {
-	const { entry } = await getEmDashEntry("bandeau" as any, "bandeau");
+	const { entry } = await getEntreeTraduite("bandeau", "bandeau");
 	const d = (entry?.data ?? {}) as Record<string, any>;
 	const titre = String(d.titre ?? "").trim();
 	if (!entry || !d.afficher || !titre) return null;

@@ -10,10 +10,11 @@
  *
  * Le slug d'un abonné est un code secret : il sert dans le lien de désinscription.
  */
-import { getEmDashCollection, getEmDashEntry } from "emdash";
+import { getCollectionSysteme, getEntreeSysteme, getEntreeTraduite } from "../../lib/contenus";
 import { emdashServeur } from "../../lib/emdash-serveur";
 import { getInfos } from "../infos/data";
 import { outilNewsletter } from "./outils";
+import { lien as adresse, t } from "../../lib/langue";
 
 export const STATUTS = { inscrit: "Inscrit", desinscrit: "Désinscrit" } as const;
 
@@ -31,15 +32,15 @@ export type BlocNewsletter = {
 };
 
 export async function getBlocNewsletter(): Promise<BlocNewsletter> {
-	const { entry } = await getEmDashEntry("newsletter" as any, "bloc");
+	const { entry } = await getEntreeTraduite("newsletter", "bloc");
 	const d = (entry?.data ?? {}) as Data;
 	return {
-		titre: d.title || "Newsletter",
+		titre: d.title || t("Newsletter"),
 		description: d.description || "",
 		icone: d.icone || "Aucune",
 		image: d.image ?? null,
-		texteBouton: d.texte_bouton || "Je m'inscris",
-		texteAccord: d.texte_accord || "J'accepte de recevoir la newsletter. Je peux me désinscrire à tout moment.",
+		texteBouton: d.texte_bouton || t("Je m'abonne"),
+		texteAccord: d.texte_accord || t("J'accepte de recevoir la newsletter. Je peux me désinscrire à tout moment."),
 		bienvenue: d.email_bienvenue !== false,
 	};
 }
@@ -57,18 +58,18 @@ const versAbonne = (e: any): Abonne => ({
 });
 
 export async function getAbonnes(): Promise<Abonne[]> {
-	const { entries } = await getEmDashCollection("abonnes" as any, { status: "published", limit: 10000, orderBy: { created_at: "asc" } } as any);
+	const { entries } = await getCollectionSysteme("abonnes", { status: "published", limit: 10000, orderBy: { created_at: "asc" } });
 	return (entries as any[]).map(versAbonne);
 }
 
 async function trouverParEmail(email: string) {
-	const { entries } = await getEmDashCollection("abonnes" as any, { status: "published", limit: 5, where: { title: email } } as any);
+	const { entries } = await getCollectionSysteme("abonnes", { status: "published", limit: 5, where: { title: email } });
 	return (entries as any[]).map(versAbonne)[0] ?? null;
 }
 
 export async function trouverParCode(code: string) {
 	if (!code || !/^[\w-]{10,}$/.test(code)) return null;
-	const { entry } = await getEmDashEntry("abonnes" as any, code);
+	const { entry } = await getEntreeSysteme("abonnes", code);
 	return entry ? versAbonne(entry) : null;
 }
 
@@ -87,7 +88,7 @@ async function envoyer(locals: Locals, message: { to: string; subject: string; t
 	}
 }
 
-const lien = (origine: string, chemin: string, code: string) => new URL(`${chemin}?code=${encodeURIComponent(code)}`, origine).href;
+const lien = (origine: string, chemin: string, code: string) => new URL(`${adresse(chemin)}?code=${encodeURIComponent(code)}`, origine).href;
 
 /** Inscription depuis le formulaire : inscrit tout de suite, sans confirmation */
 export async function abonner(locals: Locals, demande: { email: string; source: string }, origine: string): Promise<"ok" | "deja" | "erreur"> {
@@ -124,13 +125,13 @@ export async function abonner(locals: Locals, demande: { email: string; source: 
 		await envoyer(locals, {
 			to: abonne.email,
 			replyTo: infos.email || undefined,
-			subject: `Bienvenue dans la newsletter — ${nomSite}`,
+			subject: t("Bienvenue dans la newsletter — {site}", { site: nomSite }),
 			text: [
-				`Bonjour,`,
+				t("Bonjour,"),
 				"",
-				`Merci de votre inscription : vous recevrez nos prochaines nouvelles.`,
+				t("Merci de votre inscription : vous recevrez nos prochaines nouvelles."),
 				"",
-				`Vous n'êtes pas à l'origine de cette inscription, ou vous changez d'avis ? Désinscription : ${lien(origine, "/newsletter/desinscription", abonne.code)}`,
+				t("Vous n'êtes pas à l'origine de cette inscription, ou vous changez d'avis ? Désinscription : {lien}", { lien: lien(origine, "/newsletter/desinscription", abonne.code) }),
 				"",
 				nomSite,
 			].join("\n"),

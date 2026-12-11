@@ -1,3 +1,4 @@
+import { locale, t } from "../../lib/langue";
 /**
  * Récurrence des événements (« tous les mois », « chaque semaine »…).
  *
@@ -127,17 +128,18 @@ export function calculerOccurrences(opts: {
 /** « Tous les mois, le 2e samedi », « Chaque semaine, le mardi »… ; null si pas de récurrence */
 export function recurrenceTexte(recurrence: string, debut: Date): string | null {
 	const l = versLocal(debut);
-	const nomJour = new Intl.DateTimeFormat("fr-FR", { timeZone: FUSEAU, weekday: "long" }).format(debut);
+	const nomJour = new Intl.DateTimeFormat(locale(), { timeZone: FUSEAU, weekday: "long" }).format(debut);
 	switch (recurrence) {
 		case RECURRENCES.semaine:
-			return `Chaque semaine, le ${nomJour}`;
+			return t("Chaque semaine, le {jour}", { jour: nomJour });
 		case RECURRENCES.deuxSemaines:
-			return `Un ${nomJour} sur deux`;
+			return t("Un {jour} sur deux", { jour: nomJour });
 		case RECURRENCES.moisDate:
-			return `Tous les mois, le ${l.d === 1 ? "1er" : l.d}`;
+			return t("Tous les mois, le {date}", { date: l.d === 1 ? t("1er") : l.d });
 		case RECURRENCES.moisJour: {
 			const rang = Math.ceil(l.d / 7);
-			return `Tous les mois, le ${rang >= 5 ? "dernier" : rang === 1 ? "1er" : `${rang}e`} ${nomJour}`;
+			const ordinal = rang >= 5 ? t("dernier") : t(["1er", "2e", "3e", "4e"][rang - 1]);
+			return t("Tous les mois, le {rang} {jour}", { rang: ordinal, jour: nomJour });
 		}
 		default:
 			return null;

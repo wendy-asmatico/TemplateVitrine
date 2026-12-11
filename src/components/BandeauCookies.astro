@@ -8,37 +8,38 @@
  * Pour un script de statistiques : <script type="text/plain" data-consent="mesure" data-src="…"></script>
  * il ne sera chargé qu'après accord.
  */
+import { lien, t } from "../lib/langue";
 ---
 
 <div id="forge-consent" class="fixed inset-x-0 bottom-0 z-50 hidden p-4 md:p-6" role="dialog" aria-modal="false" aria-labelledby="forge-consent-titre">
 	<div class="mx-auto max-w-3xl rounded-carte border border-bordure carte p-6 shadow-2xl">
-		<p id="forge-consent-titre" class="font-titre text-xl">Vos choix en matière de cookies</p>
+		<p id="forge-consent-titre" class="font-titre text-xl">{t("Vos choix en matière de cookies")}</p>
 		<p class="mt-2 text-sm text-attenue">
-			Ce site n'utilise pas de cookie publicitaire. Certains contenus externes (carte Google Maps…) et la mesure d'audience déposent des cookies : ils ne sont activés qu'avec votre accord.
-			<a href="/politique-de-confidentialite" class="underline">En savoir plus</a>
+			{t("Ce site n'utilise pas de cookie publicitaire. Certains contenus externes (carte Google Maps…) et la mesure d'audience déposent des cookies : ils ne sont activés qu'avec votre accord.")}
+			<a href={lien("/politique-de-confidentialite")} class="underline">{t("En savoir plus")}</a>
 		</p>
 
 		<fieldset class="mt-4 hidden space-y-3 border-t border-bordure pt-4" data-consent-details>
-			<legend class="sr-only">Choix par catégorie</legend>
+			<legend class="sr-only">{t("Choix par catégorie")}</legend>
 			<label class="flex items-start gap-3">
 				<input type="checkbox" checked disabled class="mt-1" />
-				<span><strong>Nécessaires</strong><br /><span class="text-sm text-attenue">Fonctionnement du site, mémorisation de vos choix. Toujours actifs.</span></span>
+				<span><strong>{t("Nécessaires")}</strong><br /><span class="text-sm text-attenue">{t("Fonctionnement du site, mémorisation de vos choix. Toujours actifs.")}</span></span>
 			</label>
 			<label class="flex items-start gap-3">
 				<input type="checkbox" name="externes" class="mt-1 accent-primaire" />
-				<span><strong>Contenus externes</strong><br /><span class="text-sm text-attenue">Cartes Google Maps, vidéos intégrées.</span></span>
+				<span><strong>{t("Contenus externes")}</strong><br /><span class="text-sm text-attenue">{t("Cartes Google Maps, vidéos intégrées.")}</span></span>
 			</label>
 			<label class="flex items-start gap-3">
 				<input type="checkbox" name="mesure" class="mt-1 accent-primaire" />
-				<span><strong>Mesure d'audience</strong><br /><span class="text-sm text-attenue">Statistiques de fréquentation anonymisées.</span></span>
+				<span><strong>{t("Mesure d'audience")}</strong><br /><span class="text-sm text-attenue">{t("Statistiques de fréquentation anonymisées.")}</span></span>
 			</label>
 		</fieldset>
 
 		<div class="mt-5 flex flex-wrap gap-3">
-			<button type="button" class="rounded-bouton border border-bordure px-5 py-2.5 font-semibold" data-consent="refuse">Tout refuser</button>
-			<button type="button" class="rounded-bouton border border-bordure px-5 py-2.5 font-semibold" data-consent="details">Personnaliser</button>
-			<button type="button" class="hidden rounded-bouton border border-bordure px-5 py-2.5 font-semibold" data-consent="save">Enregistrer mes choix</button>
-			<button type="button" class="rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte hover:bg-primaire-fonce" data-consent="accept">Tout accepter</button>
+			<button type="button" class="rounded-bouton border border-bordure px-5 py-2.5 font-semibold" data-consent="refuse">{t("Tout refuser")}</button>
+			<button type="button" class="rounded-bouton border border-bordure px-5 py-2.5 font-semibold" data-consent="details">{t("Personnaliser")}</button>
+			<button type="button" class="hidden rounded-bouton border border-bordure px-5 py-2.5 font-semibold" data-consent="save">{t("Enregistrer mes choix")}</button>
+			<button type="button" class="rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte hover:bg-primaire-fonce" data-consent="accept">{t("Tout accepter")}</button>
 		</div>
 	</div>
 </div>

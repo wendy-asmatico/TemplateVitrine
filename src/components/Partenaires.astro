@@ -5,6 +5,7 @@
  *   <Partenaires titre="Nos partenaires" />            ← bandeau de logos
  *   <Partenaires titre="…" cartes />                   ← cartes avec présentation
  */
+import { t } from "../lib/langue";
 import { getSection } from "../lib/sections";
 import { Image } from "emdash/ui";
 import { toParagraphs } from "../lib/text";
@@ -29,7 +30,7 @@ const r = await getSection(section);
 							{p.logo && <Image image={p.logo} class="h-14 w-auto self-start object-contain" />}
 							<h3 class="mt-5 text-xl">{p.title}</h3>
 							{toParagraphs(p.description).map((t) => <p class="mt-3 text-attenue">{t}</p>)}
-							{p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" class="mt-auto pt-5 font-semibold text-primaire">Visiter le site</a>}
+							{p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" class="mt-auto pt-5 font-semibold text-primaire">{t("Visiter le site")}</a>}
 						</li>
 					))}
 				</ul>

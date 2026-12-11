@@ -6,6 +6,7 @@
  *   <Agenda titre="…" nombre={6} lienTout={false} />
  * La section disparaît s'il n'y a aucun événement à venir.
  */
+import { t } from "../lib/langue";
 import { getSection } from "../lib/sections";
 import { getEvenements, AGENDA_URL } from "../modules/agenda/data";
 import Section from "./ui/Section.astro";
@@ -28,7 +29,7 @@ const [{ evenements }, r] = await Promise.all([getEvenements({ quand: "a-venir",
 					</li>
 				))}
 			</ul>
-			{lienTout && <div class="mt-10"><Button href={lienTout} label="Voir tout l'agenda" variante="secondaire" /></div>}
+			{lienTout && <div class="mt-10"><Button href={lienTout} label={t("Voir tout l'agenda")} variante="secondaire" /></div>}
 		</Section>
 	)
 }

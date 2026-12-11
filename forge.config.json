@@ -2,6 +2,7 @@
 	"client": "Démo La Forge",
 	"modules": [
 		"core",
+		"multilingue",
 		"infos",
 		"sections",
 		"etapes",

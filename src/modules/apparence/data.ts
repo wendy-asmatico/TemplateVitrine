@@ -13,12 +13,12 @@
  * de src/styles/global.css. Les composants n'ont rien à changer, tant qu'ils utilisent
  * les couleurs du thème (bg-primaire, text-accent, classe « carte »…) et pas des couleurs fixes.
  */
-import { getEmDashEntry } from "emdash";
+import { getEntreeSysteme } from "../../lib/contenus";
 import { CLAIR, SOMBRE, assurerContraste, isHex, mix, texteSur, variablesPourCarte, variablesPourFond } from "../../lib/couleurs";
 
 /** Variables CSS calculées à partir des choix du client, ou null (design d'origine) */
 export async function getThemeVariables(): Promise<Record<string, string> | null> {
-	const { entry } = await getEmDashEntry("apparence" as any, "couleurs");
+	const { entry } = await getEntreeSysteme("apparence", "couleurs");
 	const d = (entry?.data ?? {}) as Record<string, unknown>;
 	if (!d.personnaliser) return null;
 	if (![d.couleur_principale, d.couleur_accent, d.couleur_fond].every(isHex)) return null;

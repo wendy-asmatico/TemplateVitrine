@@ -9,7 +9,7 @@
  * Les fiches sont créées automatiquement par `pnpm forge init` à partir des pages
  * (tous les composants qui ont un attribut section="…").
  */
-import { getEmDashEntry } from "emdash";
+import { getEntreeTraduite } from "./contenus";
 import { enStyle, isHex, variablesPourFond } from "./couleurs";
 
 export type ReglageSection = {
@@ -25,7 +25,7 @@ const texte = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : un
 
 export async function getSection(id?: string | null): Promise<ReglageSection> {
 	if (!id) return { afficher: true };
-	const { entry } = await getEmDashEntry("reglages_sections" as any, id);
+	const { entry } = await getEntreeTraduite("reglages_sections", id);
 	if (!entry) return { afficher: true };
 	const d = entry.data as Record<string, unknown>;
 	const fondLibre = typeof d.fond === "string" && d.fond.startsWith("Couleur libre") && isHex(d.couleur_fond);

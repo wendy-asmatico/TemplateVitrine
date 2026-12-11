@@ -6,6 +6,7 @@
  *   <DerniersArticles titre="…" nombre={6} categorie="conseils" />
  * La section disparaît s'il n'y a aucun article publié.
  */
+import { t } from "../lib/langue";
 import { getSection } from "../lib/sections";
 import { getArticles, BLOG_URL } from "../modules/blog/data";
 import Section from "./ui/Section.astro";
@@ -30,7 +31,7 @@ const r = await getSection(section);
 					</li>
 				))}
 			</ul>
-			{lienTout && <div class="mt-10"><Button href={lienTout} label="Voir tous les articles" variante="secondaire" /></div>}
+			{lienTout && <div class="mt-10"><Button href={lienTout} label={t("Voir tous les articles")} variante="secondaire" /></div>}
 		</Section>
 	)
 }

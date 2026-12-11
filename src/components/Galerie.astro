@@ -5,6 +5,7 @@
  *   <Galerie titre="Nos réalisations" id="realisations" />
  *   <Galerie titre="…" album="chantiers" />     ← seulement les photos de l'album « chantiers »
  */
+import { t } from "../lib/langue";
 import { getSection } from "../lib/sections";
 import { Image } from "emdash/ui";
 import { getPhotos } from "../modules/galerie/data";
@@ -34,7 +35,7 @@ const dialogId = `galerie-${album || "principale"}-${Math.random().toString(36).
 				))}
 			</ul>
 
-			<dialog id={dialogId} class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/90" aria-label="Photo agrandie">
+			<dialog id={dialogId} class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/90" aria-label={t("Photo agrandie")}>
 				<div class="relative flex h-dvh w-screen items-center justify-center p-4 md:p-12" data-fond>
 					{photos.map((p, i) => (
 						<figure class="hidden max-h-full flex-col items-center" data-slide={i}>
@@ -42,9 +43,9 @@ const dialogId = `galerie-${album || "principale"}-${Math.random().toString(36).
 							<figcaption class="mt-3 text-center text-white/90">{p.title}</figcaption>
 						</figure>
 					))}
-					<button type="button" data-close class="absolute top-4 right-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label="Fermer"><Icon name="close" class="size-6" /></button>
-					<button type="button" data-prev class="absolute left-2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:left-6" aria-label="Photo précédente"><Icon name="arrow" class="size-6 rotate-180" /></button>
-					<button type="button" data-next class="absolute right-2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:right-6" aria-label="Photo suivante"><Icon name="arrow" class="size-6" /></button>
+					<button type="button" data-close class="absolute top-4 right-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label={t("Fermer")}><Icon name="close" class="size-6" /></button>
+					<button type="button" data-prev class="absolute left-2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:left-6" aria-label={t("Photo précédente")}><Icon name="arrow" class="size-6 rotate-180" /></button>
+					<button type="button" data-next class="absolute right-2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:right-6" aria-label={t("Photo suivante")}><Icon name="arrow" class="size-6" /></button>
 				</div>
 			</dialog>
 		</Section>

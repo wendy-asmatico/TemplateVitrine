@@ -1,4 +1,5 @@
 ---
+import { alternatives, contexte, infoLangue, langue, lien, MULTILINGUE, t } from "../lib/langue";
 import type { Site } from "../lib/site";
 import { Image } from "emdash/ui";
 import Icon from "./ui/Icon.astro";
@@ -10,7 +11,10 @@ interface Props {
 	telHref?: string;
 }
 const { site, telephone, telHref, logo } = Astro.props;
-const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+// Adresse demandée par le visiteur (ex. /en/about), pas la page française qui l'affiche
+const current = (contexte()?.chemin ?? Astro.url.pathname).replace(/\/$/, "") || "/";
+const autres = MULTILINGUE ? Object.entries(alternatives()) : [];
+const ici = langue();
 const isCurrent = (url: string) => {
 	const cible = url.replace(/\/$/, "") || "/";
 	// La rubrique reste active sur ses sous-pages (ex. « Blog » sur /blog/mon-article)
@@ -20,19 +24,19 @@ const isCurrent = (url: string) => {
 
 <header class="sticky top-0 z-40 border-b border-bordure bg-fond/90 backdrop-blur">
 	<div class="conteneur flex h-16 items-center justify-between gap-6 md:h-20">
-		<a href="/" class="flex items-center gap-3 font-titre text-xl font-semibold">
+		<a href={lien("/")} class="flex items-center gap-3 font-titre text-xl font-semibold">
 			{logo ? <Image image={logo as any} alt={site.title} class="h-10 w-auto object-contain" loading="eager" /> : site.title}
 		</a>
 
-		<nav aria-label="Navigation principale" class="hidden md:block">
+		<nav aria-label={t("Navigation principale")} class="hidden md:block">
 			<ul class="flex items-center gap-7">
 				{
 					site.menu.map((item) => (
 						<li>
 							<a
-								href={item.url}
+								href={lien(item.url)}
 								target={item.target}
-								aria-current={isCurrent(item.url) ? "page" : undefined}
+								aria-current={isCurrent(lien(item.url)) ? "page" : undefined}
 								class="font-medium text-attenue transition-colors hover:text-texte aria-[current=page]:text-primaire"
 							>
 								{item.label}
@@ -45,6 +49,19 @@ const isCurrent = (url: string) => {
 
 		<div class="flex items-center gap-3">
 			{
+				autres.length > 1 && (
+					<ul class="hidden items-center gap-1 text-sm font-semibold md:flex" aria-label={t("Langue du site")}>
+						{autres.map(([code, url]) => (
+							<li>
+								<a href={url} hreflang={code} lang={code} aria-current={code === ici ? "true" : undefined} title={infoLangue(code).nom} class="rounded px-2 py-1 text-attenue hover:text-texte aria-[current=true]:bg-surface aria-[current=true]:text-texte">
+									{infoLangue(code).court}
+								</a>
+							</li>
+						))}
+					</ul>
+				)
+			}
+			{
 				telephone && telHref && (
 					<a href={telHref} class="hidden items-center gap-2 rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte hover:bg-primaire-fonce lg:inline-flex">
 						<Icon name="phone" class="size-4" />
@@ -53,22 +70,31 @@ const isCurrent = (url: string) => {
 				)
 			}
 			<button type="button" class="p-2 md:hidden" aria-controls="menu-mobile" aria-expanded="false" data-menu-toggle>
-				<Icon name="menu" class="size-6" label="Ouvrir le menu" />
+				<Icon name="menu" class="size-6" label={t("Ouvrir le menu")} />
 			</button>
 		</div>
 	</div>
 
-	<nav id="menu-mobile" aria-label="Navigation principale" class="hidden border-t border-bordure md:hidden" data-menu>
+	<nav id="menu-mobile" aria-label={t("Navigation principale")} class="hidden border-t border-bordure md:hidden" data-menu>
 		<ul class="conteneur flex flex-col py-4">
 			{
 				site.menu.map((item) => (
 					<li>
-						<a href={item.url} target={item.target} aria-current={isCurrent(item.url) ? "page" : undefined} class="block py-3 text-lg font-medium aria-[current=page]:text-primaire">
+						<a href={lien(item.url)} target={item.target} aria-current={isCurrent(lien(item.url)) ? "page" : undefined} class="block py-3 text-lg font-medium aria-[current=page]:text-primaire">
 							{item.label}
 						</a>
 					</li>
 				))
 			}
+			{autres.length > 1 && (
+				<li class="mt-2 flex gap-2 border-t border-bordure pt-4">
+					{autres.map(([code, url]) => (
+						<a href={url} hreflang={code} lang={code} aria-current={code === ici ? "true" : undefined} class="rounded-bouton border border-bordure px-4 py-2 font-semibold aria-[current=true]:bg-surface">
+							{infoLangue(code).nom}
+						</a>
+					))}
+				</li>
+			)}
 		</ul>
 	</nav>
 </header>
