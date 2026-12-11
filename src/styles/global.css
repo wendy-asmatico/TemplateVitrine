@@ -18,6 +18,11 @@
 	--color-primaire: #b4471f;
 	--color-primaire-fonce: #8f3616;
 	--color-primaire-texte: #ffffff;
+	--color-secondaire: #d8c3a5; /* décorations, formes, fonds d'accompagnement */
+	--color-secondaire-texte: #1c1917;
+	--color-carte: #ffffff; /* cartes et encadrés */
+	--color-carte-texte: #1c1917;
+	--color-carte-attenue: #57534e;
 	--color-accent: #1f2a2e;
 	--color-accent-texte: #f5f2ed;
 
@@ -51,6 +56,30 @@
 }
 
 @layer components {
+	/* Carte / encadré : fond « carte » et texte toujours lisible dessus,
+	   même dans une section dont la cliente a changé le fond. */
+	/* Sections sur fond foncé ou secondaire : le texte (et les couleurs de texte
+	   utilisées à l'intérieur) s'adapte à ce fond. */
+	.fond-accent {
+		background-color: var(--color-accent);
+		color: var(--color-accent-texte);
+		--color-texte: var(--color-accent-texte);
+		--color-attenue: color-mix(in srgb, var(--color-accent-texte) 75%, var(--color-accent));
+		--color-bordure: color-mix(in srgb, var(--color-accent-texte) 20%, var(--color-accent));
+	}
+	.fond-secondaire {
+		background-color: var(--color-secondaire);
+		color: var(--color-secondaire-texte);
+		--color-texte: var(--color-secondaire-texte);
+		--color-attenue: color-mix(in srgb, var(--color-secondaire-texte) 75%, var(--color-secondaire));
+		--color-bordure: color-mix(in srgb, var(--color-secondaire-texte) 20%, var(--color-secondaire));
+	}
+	.carte {
+		background-color: var(--color-carte);
+		color: var(--color-carte-texte);
+		--color-texte: var(--color-carte-texte);
+		--color-attenue: var(--color-carte-attenue);
+	}
 	.conteneur {
 		@apply mx-auto w-full px-5 md:px-8;
 		max-width: var(--container-site);
@@ -71,3 +100,29 @@
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
 }
+
+/* Formulaires du plugin Forms (contact, devis…) : à adapter au design du client.
+   Hors @layer exprès : sinon les styles du plugin passent devant. */
+	/* En local seulement : rappel si le formulaire n'a pas encore été créé (après un `pnpm forge init`) */
+	.forge-form-dev:not(:has(form))::before {
+		content: "Formulaire pas encore créé. Lancez « pnpm forge setup-forms » dans un autre terminal (pnpm dev doit tourner), puis rechargez la page. Ce message n'apparaît qu'en local.";
+		display: block;
+		padding: 1rem 1.25rem;
+		border: 2px dashed var(--color-primaire);
+		border-radius: 0.5rem;
+		font-size: 0.9rem;
+	}
+
+	/* Apparence du formulaire (plugin Forms) : à adapter au design du client */
+	.forge-form .ec-form {
+		--ec-form-gap: 1.25rem;
+		--ec-form-field-border: 1px solid var(--color-bordure);
+		--ec-form-field-radius: 0.5rem;
+		--ec-form-field-padding: 0.75rem 1rem;
+		--ec-form-field-bg: var(--color-fond);
+		--ec-form-help-color: var(--color-attenue);
+		--ec-form-submit-bg: var(--color-primaire);
+		--ec-form-submit-color: var(--color-primaire-texte);
+		--ec-form-submit-radius: var(--radius-bouton);
+		--ec-form-submit-padding: 0.75rem 1.75rem;
+	}

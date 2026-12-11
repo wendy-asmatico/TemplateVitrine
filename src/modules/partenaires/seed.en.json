@@ -1,0 +1,26 @@
+{
+	"content": {
+		"partenaires": {
+			"partenaire-1": {
+				"data": {
+					"description": "Short presentation of the partner."
+				}
+			},
+			"partenaire-2": {
+				"data": {
+					"description": "Short presentation of the partner."
+				}
+			},
+			"partenaire-3": {
+				"data": {
+					"description": "Short presentation of the partner."
+				}
+			},
+			"partenaire-4": {
+				"data": {
+					"description": "Short presentation of the partner."
+				}
+			}
+		}
+	}
+}

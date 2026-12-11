@@ -5,6 +5,81 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
+export interface Abonne {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  statut?: "Inscrit" | "Désinscrit";
+  source?: string;
+  synchro?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Apparence {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  personnaliser?: boolean;
+  couleur_principale?: string;
+  couleur_secondaire?: string;
+  couleur_accent?: string;
+  couleur_fond?: string;
+  couleur_carte?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Article {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  extrait?: string;
+  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  contenu?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Bandeau {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  afficher?: boolean;
+  surtitre?: string;
+  titre: string;
+  texte?: string;
+  fin?: string;
+  texte_lien?: string;
+  lien?: string;
+  fond?: "Couleur principale" | "Couleur foncée" | "Couleur libre (ci-dessous)";
+  couleur?: string;
+  bandeau_haut?: boolean;
+  fermable?: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Chiffre {
   id: string;
   slug: string | null;
@@ -30,6 +105,56 @@ export interface Equipe {
   photo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   bio?: string;
   ordre?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Etape {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  description?: string;
+  icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile";
+  icone_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  parcours?: string;
+  ordre?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Evenement {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  debut: string;
+  fin?: string;
+  journee?: boolean;
+  recurrence?: "Non" | "Chaque semaine" | "Toutes les 2 semaines" | "Chaque mois, à la même date (ex. le 15)" | "Chaque mois, le même jour de la semaine (ex. le 2e samedi)";
+  recurrence_fin?: string;
+  dates_exclues?: string;
+  resume?: string;
+  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  lieu?: string;
+  adresse?: string;
+  en_ligne?: boolean;
+  prix_type?: "Pas de prix affiché" | "Gratuit" | "Prix fixe" | "À partir de";
+  prix_montant?: number;
+  inscription_site?: boolean;
+  places?: number;
+  lien_inscription?: string;
+  complet?: boolean;
+  annule?: boolean;
+  description?: PortableTextBlock[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -81,6 +206,7 @@ export interface Info {
   status: string;
   title: string;
   nom_commercial?: string;
+  type_activite?: "Entreprise locale (général)" | "Artisan, bâtiment, rénovation" | "Beauté, bien-être, massage, coiffure" | "Santé, paramédical" | "Restaurant, café, traiteur" | "Commerce, boutique" | "Services aux entreprises, conseil" | "Sport, loisirs" | "Hébergement (gîte, hôtel, chambres d'hôtes)" | "Auto, moto" | "Formation, cours, école";
   logo?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   favicon?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   telephone?: string;
@@ -92,7 +218,7 @@ export interface Info {
   zone_intervention?: string;
   horaires?: { "jours": string; "heures": string }[];
   horaires_note?: string;
-  reseaux?: { "reseau": "facebook" | "instagram" | "linkedin" | "tiktok" | "youtube" | "x" | "pinterest" | "google"; "url": string }[];
+  reseaux?: { "reseau": "facebook" | "instagram" | "linkedin" | "tiktok" | "snapchat" | "youtube" | "x" | "pinterest" | "google"; "url": string }[];
   raison_sociale?: string;
   forme_juridique?: string;
   capital?: string;
@@ -101,6 +227,45 @@ export interface Info {
   tva?: string;
   directeur_publication?: string;
   hebergeur?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Inscription {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  nom: string;
+  email: string;
+  telephone?: string;
+  personnes?: number;
+  statut?: "Inscrit" | "Liste d'attente" | "Annulé";
+  evenement: string;
+  date_evenement: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Newsletter {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  description?: string;
+  icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile";
+  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  texte_bouton?: string;
+  texte_accord?: string;
+  email_bienvenue?: boolean;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -142,12 +307,57 @@ export interface Photo {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Publication {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  type?: "Vidéo" | "Photo";
+  reseau: "Instagram" | "TikTok" | "Snapchat" | "Facebook" | "YouTube";
+  lien: string;
+  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  ordre?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface ReglagesSection {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  afficher?: boolean;
+  surtitre?: string;
+  titre?: string;
+  intro?: string;
+  fond?: "Couleur prévue par le design" | "Couleur libre (ci-dessous)";
+  couleur_fond?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Service {
   id: string;
   slug: string | null;
   status: string;
   title: string;
   description?: string;
+  categorie?: string;
+  prix_type?: "Pas de prix affiché" | "Prix fixe" | "À partir de" | "Sur devis";
+  prix_montant?: number;
+  duree_valeur?: number;
+  duree_max?: number;
+  duree_unite?: "minutes" | "heures" | "jours" | "semaines" | "mois";
+  icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile";
+  icone_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   accueil?: boolean;
   ordre?: number;
@@ -200,13 +410,23 @@ export interface Texte {
 
 declare module "emdash" {
   interface EmDashCollections {
+    abonnes: Abonne;
+    apparence: Apparence;
+    articles: Article;
+    bandeau: Bandeau;
     chiffres: Chiffre;
     equipe: Equipe;
+    etapes: Etape;
+    evenements: Evenement;
     faq: Faq;
     heros: Hero;
     infos: Info;
+    inscriptions: Inscription;
+    newsletter: Newsletter;
     partenaires: Partenaire;
     photos: Photo;
+    publications: Publication;
+    reglages_sections: ReglagesSection;
     services: Service;
     temoignages: Temoignage;
     textes: Texte;

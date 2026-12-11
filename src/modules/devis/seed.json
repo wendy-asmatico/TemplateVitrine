@@ -1,0 +1,15 @@
+{
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Navigation principale",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Devis",
+					"url": "/devis"
+				}
+			]
+		}
+	]
+}

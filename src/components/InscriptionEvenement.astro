@@ -1,0 +1,122 @@
+---
+/**
+ * Bloc « Inscription » de la page d'un événement (module agenda) :
+ * dates à venir avec places restantes, formulaire, message après envoi.
+ * Le formulaire est envoyé à /agenda/<slug>/inscription (fonctionne sans JavaScript).
+ */
+import { langue, lien, t } from "../lib/langue";
+import { quandTexte, type Evenement } from "../modules/agenda/data";
+import { MAX_PERSONNES, type EtatDate } from "../modules/agenda/inscriptions";
+interface Props { evenement: Evenement; dates: EtatDate[]; ouvertes: boolean; retour?: string | null }
+const { evenement: e, dates, ouvertes, retour } = Astro.props;
+
+const MESSAGES: Record<string, { texte: string; ok: boolean }> = {
+	ok: { texte: t("C'est noté, votre inscription est confirmée ! Vous allez recevoir un e-mail récapitulatif."), ok: true },
+	attente: { texte: t("Cette date est complète : vous êtes sur la liste d'attente. Si une place se libère, votre inscription sera confirmée automatiquement et vous serez prévenu·e par e-mail."), ok: true },
+	"erreur-champs": { texte: t("Merci de vérifier votre nom, votre e-mail et le nombre de personnes."), ok: false },
+	"erreur-date": { texte: t("Cette date n'est plus disponible. Choisissez-en une autre."), ok: false },
+	ferme: { texte: t("Les inscriptions sont fermées pour cet événement."), ok: false },
+	erreur: { texte: t("Votre inscription n'a pas pu être enregistrée. Réessayez dans un instant, ou contactez-nous."), ok: false },
+};
+const message = retour ? MESSAGES[retour] : null;
+const maxPersonnes = Math.min(MAX_PERSONNES, e.places ?? MAX_PERSONNES);
+const court = (d: EtatDate) => quandTexte({ debut: d.occurrence.debut, fin: d.occurrence.fin, journee: e.journee });
+const placesTexte = (d: EtatDate) =>
+	d.restantes === null ? "" : d.complet ? t("complet — liste d'attente") : d.restantes > 1 ? t("{n} places restantes", { n: d.restantes }) : t("1 place restante");
+const toutComplet = dates.length > 0 && dates.every((d) => d.complet);
+/** Nombre de dates affichées avant « Voir les autres dates » */
+const VISIBLES = 4;
+const premiereLibre = Math.max(0, dates.findIndex((d) => !d.complet));
+---
+
+<section id="inscription" class="carte mt-12 scroll-mt-28 rounded-carte border border-bordure p-6 md:p-8" aria-labelledby="titre-inscription">
+	<h2 id="titre-inscription" class="text-2xl">{t("Je m'inscris")}</h2>
+	{e.prix && <p class="mt-1 text-attenue">{e.prix}</p>}
+
+	{message && (
+		<p class:list={["mt-5 rounded-carte p-4 font-semibold", message.ok ? "bg-primaire/10" : "bg-red-50 text-red-900"]} role={message.ok ? "status" : "alert"}>
+			{message.texte}
+		</p>
+	)}
+
+	{
+		!ouvertes ? (
+			<p class="mt-5 text-attenue">{t("Les inscriptions sont fermées pour cet événement.")}</p>
+		) : (
+			<form method="post" action={`/agenda/${e.slugPage}/inscription?langue=${langue()}`} class="mt-6 grid gap-5 sm:grid-cols-2">
+				{dates.length > 1 ? (
+					<fieldset class="sm:col-span-2">
+						<legend class="mb-2 font-semibold">{t("Date")}</legend>
+						<div class="grid gap-2">
+							{dates.map((d, i) => {
+								const ligne = (
+									<label class="flex cursor-pointer items-center justify-between gap-3 rounded-carte border border-bordure px-4 py-3 has-[:checked]:border-primaire has-[:checked]:bg-primaire/5">
+										<span class="flex items-center gap-3">
+											<input type="radio" name="date" value={d.occurrence.cle} checked={i === premiereLibre} class="accent-[var(--color-primaire)]" required />
+											{court(d)}
+										</span>
+										<span class:list={["text-sm", d.complet ? "text-attenue" : "font-semibold text-primaire"]}>{placesTexte(d)}</span>
+									</label>
+								);
+								return i < VISIBLES ? ligne : null;
+							})}
+							{dates.length > VISIBLES && (
+								<details class="group">
+									<summary class="cursor-pointer py-2 text-sm font-semibold text-primaire">{t("Voir les {n} autres dates", { n: dates.length - VISIBLES })}</summary>
+									<div class="grid gap-2">
+										{dates.slice(VISIBLES).map((d, j) => (
+											<label class="flex cursor-pointer items-center justify-between gap-3 rounded-carte border border-bordure px-4 py-3 has-[:checked]:border-primaire has-[:checked]:bg-primaire/5">
+												<span class="flex items-center gap-3">
+													<input type="radio" name="date" value={d.occurrence.cle} checked={j + VISIBLES === premiereLibre} class="accent-[var(--color-primaire)]" required />
+													{court(d)}
+												</span>
+												<span class:list={["text-sm", d.complet ? "text-attenue" : "font-semibold text-primaire"]}>{placesTexte(d)}</span>
+											</label>
+										))}
+									</div>
+								</details>
+							)}
+						</div>
+					</fieldset>
+				) : (
+					<p class="sm:col-span-2">
+						<input type="hidden" name="date" value={dates[0]?.occurrence.cle} />
+						<span class="font-semibold">{dates[0] && court(dates[0])}</span>
+						{dates[0] && placesTexte(dates[0]) && <span class="ml-2 text-sm text-primaire">· {placesTexte(dates[0])}</span>}
+					</p>
+				)}
+
+				<label class="grid gap-1.5">
+					<span class="font-semibold">{t("Nom et prénom")}</span>
+					<input name="nom" required minlength="2" maxlength="120" autocomplete="name" class="rounded-carte border border-bordure bg-transparent px-4 py-3" />
+				</label>
+				<label class="grid gap-1.5">
+					<span class="font-semibold">{t("E-mail")}</span>
+					<input name="email" type="email" required maxlength="200" autocomplete="email" class="rounded-carte border border-bordure bg-transparent px-4 py-3" />
+				</label>
+				<label class="grid gap-1.5">
+					<span class="font-semibold">{t("Téléphone")} <span class="font-normal text-attenue">{t("(facultatif)")}</span></span>
+					<input name="telephone" type="tel" maxlength="40" autocomplete="tel" class="rounded-carte border border-bordure bg-transparent px-4 py-3" />
+				</label>
+				<label class="grid gap-1.5">
+					<span class="font-semibold">{t("Nombre de personnes")}</span>
+					<select name="personnes" class="rounded-carte border border-bordure bg-transparent px-4 py-3">
+						{Array.from({ length: maxPersonnes }, (_, i) => <option value={i + 1}>{i + 1}</option>)}
+					</select>
+				</label>
+				{/* Champ piège pour les robots, invisible pour les visiteurs */}
+				<label class="absolute -left-[9999px]" aria-hidden="true">Site web <input name="site_web" tabindex="-1" autocomplete="off" /></label>
+
+				<p class="text-sm text-attenue sm:col-span-2">
+					{t("Vos coordonnées servent uniquement à gérer votre inscription et à vous prévenir en cas de changement. Vous recevrez un e-mail avec un lien pour annuler si besoin.")}
+					<a href={lien("/politique-de-confidentialite")} class="underline">{t("En savoir plus")}</a>
+				</p>
+				<div class="sm:col-span-2">
+					<button type="submit" class="rounded-bouton bg-primaire px-6 py-3 font-semibold text-primaire-texte hover:bg-primaire-fonce">
+						{toutComplet ? t("M'inscrire sur la liste d'attente") : t("Je m'inscris")}
+					</button>
+				</div>
+			</form>
+		)
+	}
+</section>

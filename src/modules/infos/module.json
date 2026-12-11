@@ -9,6 +9,7 @@
 	"components": [
 		"Horaires.astro",
 		"MentionsLegales.astro",
-		"BoutonAppel.astro"
+		"BoutonAppel.astro",
+		"DonneesEntreprise.astro"
 	]
 }

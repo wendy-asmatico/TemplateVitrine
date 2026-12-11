@@ -4,9 +4,11 @@
  * Ajouter / retirer / réordonner les composants ci-dessous selon le client.
  * Le contenu de chaque composant est modifiable par le client dans l'admin.
  */
+import { t } from "../lib/langue";
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import Services from "../components/Services.astro";
+import Etapes from "../components/Etapes.astro";
 import Chiffres from "../components/Chiffres.astro";
 import TexteImage from "../components/TexteImage.astro";
 import Galerie from "../components/Galerie.astro";
@@ -14,16 +16,27 @@ import Temoignages from "../components/Temoignages.astro";
 import Partenaires from "../components/Partenaires.astro";
 import Faq from "../components/Faq.astro";
 import AppelAction from "../components/AppelAction.astro";
+import DerniersArticles from "../components/DerniersArticles.astro";
+import Reseaux from "../components/Reseaux.astro";
+import Agenda from "../components/Agenda.astro";
+import Newsletter from "../components/Newsletter.astro";
+import CompteARebours from "../components/CompteARebours.astro";
 ---
 
 <Layout>
 	<Hero page="accueil" />
-	<Services titre="Ce que nous faisons" intro="Du premier croquis à la pose, un seul interlocuteur." accueil lienTout="/services" />
-	<Chiffres />
-	<TexteImage texte="accueil-atelier" />
-	<Galerie titre="Nos réalisations" intro="Quelques projets récents." id="realisations" />
-	<Temoignages titre="Ils nous ont fait confiance" />
-	<Partenaires titre="Nos partenaires" />
-	<Faq titre="Questions fréquentes" rubrique="general" />
-	<AppelAction texte="appel-devis" />
+	<Services section="accueil-services" titre={t("Ce que nous faisons")} intro={t("Du premier croquis à la pose, un seul interlocuteur.")} accueil lienTout="/services" />
+	<CompteARebours section="accueil-offre" />
+	<Etapes section="accueil-etapes" titre={t("Votre projet, étape par étape")} />
+	<Chiffres section="accueil-chiffres" titre="" />
+	<TexteImage texte="accueil-atelier" section="accueil-atelier" />
+	<Galerie section="accueil-realisations" titre={t("Nos réalisations")} intro={t("Quelques projets récents.")} id="realisations" />
+	<Agenda section="accueil-agenda" titre={t("Prochains rendez-vous")} />
+	<Reseaux section="accueil-reseaux" titre={t("En coulisses, en vidéo")} />
+	<Temoignages section="accueil-temoignages" titre={t("Ils nous ont fait confiance")} />
+	<Partenaires section="accueil-partenaires" titre={t("Nos partenaires")} />
+	<DerniersArticles section="accueil-articles" titre={t("Nos derniers articles")} fond="alterne" />
+	<Faq section="accueil-faq" titre={t("Questions fréquentes")} rubrique="general" />
+	<Newsletter section="accueil-newsletter" />
+	<AppelAction texte="appel-devis" section="accueil-appel" />
 </Layout>

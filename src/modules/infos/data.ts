@@ -5,26 +5,42 @@
  *   const infos = await getInfos();
  *   infos.telephone, infos.telHref, infos.adresseComplete, infos.itineraireUrl, infos.reseaux…
  */
-import { getEmDashEntry } from "emdash";
+import { getEntreeTraduite } from "../../lib/contenus";
 
-export type Reseau = "facebook" | "instagram" | "linkedin" | "tiktok" | "youtube" | "x" | "pinterest" | "google";
+export type Reseau = "facebook" | "instagram" | "linkedin" | "tiktok" | "snapchat" | "youtube" | "x" | "pinterest" | "google";
 
 export const RESEAUX_LABELS: Record<Reseau, string> = {
 	facebook: "Facebook",
 	instagram: "Instagram",
 	linkedin: "LinkedIn",
 	tiktok: "TikTok",
+	snapchat: "Snapchat",
 	youtube: "YouTube",
 	x: "X (Twitter)",
 	pinterest: "Pinterest",
 	google: "Google",
 };
 
+/** Libellé affiché dans l'admin → type schema.org (données structurées pour Google) */
+export const TYPES_ACTIVITE: Record<string, string> = {
+	"Entreprise locale (général)": "LocalBusiness",
+	"Artisan, bâtiment, rénovation": "HomeAndConstructionBusiness",
+	"Beauté, bien-être, massage, coiffure": "HealthAndBeautyBusiness",
+	"Santé, paramédical": "MedicalBusiness",
+	"Restaurant, café, traiteur": "FoodEstablishment",
+	"Commerce, boutique": "Store",
+	"Services aux entreprises, conseil": "ProfessionalService",
+	"Sport, loisirs": "SportsActivityLocation",
+	"Hébergement (gîte, hôtel, chambres d'hôtes)": "LodgingBusiness",
+	"Auto, moto": "AutomotiveBusiness",
+	"Formation, cours, école": "EducationalOrganization",
+};
+
 type Raw = Record<string, any>;
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
 export async function getInfos() {
-	const { entry } = await getEmDashEntry("infos" as any, "coordonnees");
+	const { entry } = await getEntreeTraduite("infos", "coordonnees");
 	const d: Raw = (entry?.data as Raw) ?? {};
 
 	const telephone = str(d.telephone);
@@ -39,6 +55,8 @@ export async function getInfos() {
 		edit: (entry?.edit ?? {}) as Record<string, Record<string, string>>,
 		id: (entry?.data as Raw)?.id as string | undefined,
 		nomCommercial: str(d.nom_commercial),
+		/** Type schema.org (LocalBusiness, HealthAndBeautyBusiness…) choisi dans « Type d'activité » */
+		typeActivite: TYPES_ACTIVITE[str(d.type_activite)] ?? "LocalBusiness",
 		/** Logo et favicon : objets image EmDash (afficher avec <Image image={…} /> ou mediaUrl()) */
 		logo: (d.logo ?? null) as Record<string, any> | null,
 		favicon: (d.favicon ?? null) as Record<string, any> | null,

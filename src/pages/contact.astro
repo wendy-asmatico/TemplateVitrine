@@ -1,12 +1,13 @@
 ---
+import { t } from "../lib/langue";
 import Layout from "../layouts/Layout.astro";
 import TitrePage from "../components/TitrePage.astro";
 import Contact from "../components/Contact.astro";
 import Horaires from "../components/Horaires.astro";
 ---
 
-<Layout title="Contact">
-	<TitrePage titre="Contact" />
-	<Contact />
-	<Horaires titre="Horaires d'ouverture" fond="alterne" />
+<Layout title={t("Contact")}>
+	<TitrePage titre={t("Contact")} />
+	<Contact section="contact-formulaire" />
+	<Horaires section="contact-horaires" titre={t("Horaires d'ouverture")} fond="alterne" />
 </Layout>

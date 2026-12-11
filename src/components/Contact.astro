@@ -8,6 +8,8 @@
  *   <Contact />
  *   <Contact texte="contact-intro" formulaire="contact" carte={false} />
  */
+import { formulaireLangue, t } from "../lib/langue";
+import { getSection } from "../lib/sections";
 import { PortableText } from "emdash/ui";
 import { Form } from "@emdash-cms/plugin-forms/ui";
 import { getTexte } from "../modules/core/data";
@@ -17,25 +19,27 @@ import Icon from "./ui/Icon.astro";
 import Carte from "./Carte.astro";
 import "@emdash-cms/plugin-forms/styles";
 
-interface Props { texte?: string; formulaire?: string; coordonnees?: boolean; carte?: boolean; fond?: string; id?: string }
-const { texte = "contact-intro", formulaire = "contact", coordonnees = true, carte = true, fond, id } = Astro.props;
-const [t, infos] = await Promise.all([getTexte(texte), getInfos()]);
+interface Props { texte?: string; formulaire?: string; coordonnees?: boolean; carte?: boolean; fond?: string; id?: string; section?: string }
+const { texte = "contact-intro", formulaire = "contact", coordonnees = true, carte = true, fond, id, section } = Astro.props;
+const [txt, infos] = await Promise.all([getTexte(texte), getInfos()]);
 const afficherCarte = carte && infos.carteEmbedUrl;
+const r = await getSection(section);
+
 ---
 
-<Section fond={fond} anchor={id}>
+<Section fond={fond} anchor={id} reglage={r}>
 	<div class="grid gap-12 lg:grid-cols-5">
 		<div class="lg:col-span-3">
-			{t?.titre && <h2 class="text-3xl md:text-4xl">{t.titre}</h2>}
-			{t?.contenu && <div class="mt-4 text-lg opacity-80"><PortableText value={t.contenu} /></div>}
-			<div class="forge-form mt-8"><Form id={formulaire} /></div>
+			{(r.titre ?? txt?.titre) && <h2 class="text-3xl md:text-4xl">{r.titre ?? txt?.titre}</h2>}
+			{txt?.contenu && <div class="mt-4 text-lg opacity-80"><PortableText value={txt.contenu} /></div>}
+			<div class:list={["forge-form mt-8", import.meta.env.DEV && "forge-form-dev"]}><Form id={formulaireLangue(formulaire)} /></div>
 		</div>
 
 		{
 			(coordonnees || afficherCarte) && (
 				<aside class="space-y-6 lg:col-span-2">
 					{coordonnees && (
-						<ul class="space-y-4 rounded-carte border border-bordure bg-fond p-7 text-texte" role="list">
+						<ul class="space-y-4 rounded-carte border border-bordure carte p-7" role="list">
 							{infos.telephone && (
 								<li class="flex gap-3">
 									<Icon name="phone" class="mt-0.5 size-5 shrink-0 text-primaire" />
@@ -54,12 +58,12 @@ const afficherCarte = carte && infos.carteEmbedUrl;
 									<span>
 										{infos.adresse}<br />{infos.codePostal} {infos.ville}
 										<a href={infos.itineraireUrl} target="_blank" rel="noopener noreferrer" class="mt-2 flex items-center gap-1.5 font-semibold text-primaire">
-											<Icon name="route" class="size-4" /> Itinéraire
+											<Icon name="route" class="size-4" /> {t("Itinéraire")}
 										</a>
 									</span>
 								</li>
 							)}
-							{infos.zoneIntervention && <li class="text-sm text-attenue">Zone d'intervention : {infos.zoneIntervention}</li>}
+							{infos.zoneIntervention && <li class="text-sm text-attenue">{t("Zone d'intervention :")} {infos.zoneIntervention}</li>}
 						</ul>
 					)}
 					{afficherCarte && <Carte embedUrl={infos.carteEmbedUrl} itineraireUrl={infos.itineraireUrl} adresse={infos.adresseComplete} class="aspect-[4/3]" />}
@@ -68,19 +72,3 @@ const afficherCarte = carte && infos.carteEmbedUrl;
 		}
 	</div>
 </Section>
-
-<style is:global>
-	/* Apparence du formulaire (plugin Forms) : à adapter au design du client */
-	.forge-form .ec-form {
-		--ec-form-gap: 1.25rem;
-		--ec-form-field-border: 1px solid var(--color-bordure);
-		--ec-form-field-radius: 0.5rem;
-		--ec-form-field-padding: 0.75rem 1rem;
-		--ec-form-field-bg: var(--color-fond);
-		--ec-form-help-color: var(--color-attenue);
-		--ec-form-submit-bg: var(--color-primaire);
-		--ec-form-submit-color: var(--color-primaire-texte);
-		--ec-form-submit-radius: var(--radius-bouton);
-		--ec-form-submit-padding: 0.75rem 1.75rem;
-	}
-</style>

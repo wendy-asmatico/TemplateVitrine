@@ -1,4 +1,21 @@
 {
-  "client": "Démo La Forge",
-  "modules": ["core", "infos", "sections", "galerie", "partenaires", "contact", "cookies"]
+	"client": "Démo La Forge",
+	"modules": [
+		"core",
+		"multilingue",
+		"infos",
+		"sections",
+		"etapes",
+		"galerie",
+		"partenaires",
+		"contact",
+		"devis",
+		"blog",
+		"apparence",
+		"reseaux",
+		"agenda",
+		"newsletter",
+		"bandeau",
+		"cookies"
+	]
 }

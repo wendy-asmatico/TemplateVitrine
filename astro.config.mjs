@@ -18,11 +18,36 @@ const forge = JSON.parse(readFileSync(new URL("./forge.config.json", import.meta
 const hasModule = (/** @type {string} */ id) => forge.modules.includes(id);
 const target = process.env.FORGE_TARGET ?? "node";
 
+/** Langues du site (module multilingue) : la première est la langue par défaut */
+const langues = (() => {
+	try {
+		return JSON.parse(readFileSync(new URL("./src/modules/multilingue/langues.json", import.meta.url), "utf8")).ordre;
+	} catch {
+		return ["fr"];
+	}
+})();
+
 /** Plugins EmDash requis par les modules actifs */
 const plugins = [];
-if (hasModule("contact")) {
+/** Plugins déclarés dans les module.json des modules actifs (ex. contact, devis → plugin-forms) */
+const pluginsDemandes = new Set(
+	forge.modules.flatMap((/** @type {string} */ id) => {
+		try {
+			return JSON.parse(readFileSync(new URL(`./src/modules/${id}/module.json`, import.meta.url), "utf8")).plugins ?? [];
+		} catch {
+			return [];
+		}
+	}),
+);
+if (pluginsDemandes.has("@emdash-cms/plugin-forms")) {
 	const { formsPlugin } = await import("@emdash-cms/plugin-forms");
 	plugins.push(formsPlugin({ defaultSpamProtection: "honeypot" }));
+}
+
+// Sélecteur de couleur dans l'admin (sections des pages, module apparence)
+{
+	const { colorPlugin } = await import("@emdash-cms/plugin-color");
+	plugins.push(colorPlugin());
 }
 
 let adapter;
@@ -52,6 +77,8 @@ export default defineConfig({
 	output: "server",
 	adapter,
 	site: process.env.SITE_URL,
+	// Plusieurs langues : EmDash propose les traductions dans l'admin ; les adresses /en/… sont gérées par src/middleware.ts
+	...(langues.length > 1 ? { i18n: { defaultLocale: langues[0], locales: langues, routing: "manual" } } : {}),
 	image: { layout: "constrained", responsiveStyles: true },
 	vite: { plugins: [tailwindcss()] },
 	integrations: [

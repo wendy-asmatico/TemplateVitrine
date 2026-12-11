@@ -1,0 +1,383 @@
+{
+	"collections": [
+		{
+			"slug": "evenements",
+			"label": "Agenda",
+			"labelSingular": "Événement",
+			"urlPattern": "/agenda/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"seo",
+				"search"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom de l'événement",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "debut",
+					"label": "Début (date et heure)",
+					"type": "datetime",
+					"required": true,
+					"translatable": false
+				},
+				{
+					"slug": "fin",
+					"label": "Fin (facultatif — même jour ou plusieurs jours)",
+					"type": "datetime",
+					"translatable": false
+				},
+				{
+					"slug": "journee",
+					"label": "Toute la journée (n'affiche pas les heures)",
+					"type": "boolean",
+					"defaultValue": false,
+					"translatable": false
+				},
+				{
+					"slug": "recurrence",
+					"label": "Se répète",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Non",
+							"Chaque semaine",
+							"Toutes les 2 semaines",
+							"Chaque mois, à la même date (ex. le 15)",
+							"Chaque mois, le même jour de la semaine (ex. le 2e samedi)"
+						]
+					},
+					"defaultValue": "Non",
+					"translatable": false
+				},
+				{
+					"slug": "recurrence_fin",
+					"label": "Se répète jusqu'au (vide = sur les 12 prochains mois)",
+					"type": "datetime",
+					"translatable": false
+				},
+				{
+					"slug": "dates_exclues",
+					"label": "Dates à sauter (une par ligne, ex. 14/04/2027) — vacances, jours fériés…",
+					"type": "text",
+					"translatable": false
+				},
+				{
+					"slug": "resume",
+					"label": "Résumé (1 à 2 phrases, affiché dans la liste et sur Google)",
+					"type": "text",
+					"searchable": true,
+					"validation": {
+						"maxLength": 300
+					}
+				},
+				{
+					"slug": "image",
+					"label": "Image",
+					"type": "image",
+					"translatable": false
+				},
+				{
+					"slug": "lieu",
+					"label": "Lieu (ex. « À l'atelier », « Salon de l'habitat ») — vide = à l'adresse de l'entreprise",
+					"type": "string"
+				},
+				{
+					"slug": "adresse",
+					"label": "Adresse du lieu — vide = adresse de l'entreprise",
+					"type": "string",
+					"translatable": false
+				},
+				{
+					"slug": "en_ligne",
+					"label": "Événement en ligne (visio)",
+					"type": "boolean",
+					"defaultValue": false,
+					"translatable": false
+				},
+				{
+					"slug": "prix_type",
+					"label": "Prix",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Pas de prix affiché",
+							"Gratuit",
+							"Prix fixe",
+							"À partir de"
+						]
+					},
+					"defaultValue": "Pas de prix affiché",
+					"translatable": false
+				},
+				{
+					"slug": "prix_montant",
+					"label": "Montant en euros (ex. 25 ou 12,50)",
+					"type": "number",
+					"translatable": false
+				},
+				{
+					"slug": "inscription_site",
+					"label": "Inscription sur le site (gratuite : nom, e-mail, téléphone)",
+					"type": "boolean",
+					"defaultValue": false,
+					"translatable": false
+				},
+				{
+					"slug": "places",
+					"label": "Nombre de places par date (vide = illimité) — au-delà, liste d'attente",
+					"type": "integer",
+					"translatable": false
+				},
+				{
+					"slug": "lien_inscription",
+					"label": "Lien d'inscription externe / billetterie (HelloAsso, Billetweb… — pour les événements payants)",
+					"type": "url",
+					"translatable": false
+				},
+				{
+					"slug": "complet",
+					"label": "Complet (ferme les inscriptions sur toutes les dates)",
+					"type": "boolean",
+					"defaultValue": false,
+					"translatable": false
+				},
+				{
+					"slug": "annule",
+					"label": "Annulé",
+					"type": "boolean",
+					"defaultValue": false,
+					"translatable": false
+				},
+				{
+					"slug": "description",
+					"label": "Description complète (tapez « / » pour insérer une image, une vidéo ou des boutons)",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		},
+		{
+			"slug": "inscriptions",
+			"label": "Inscriptions",
+			"labelSingular": "Inscription",
+			"supports": [],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Inscription (nom · événement · date)",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "nom",
+					"label": "Nom",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "email",
+					"label": "E-mail",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "telephone",
+					"label": "Téléphone",
+					"type": "string"
+				},
+				{
+					"slug": "personnes",
+					"label": "Nombre de personnes",
+					"type": "integer",
+					"defaultValue": 1
+				},
+				{
+					"slug": "statut",
+					"label": "Statut",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Inscrit",
+							"Liste d'attente",
+							"Annulé"
+						]
+					},
+					"defaultValue": "Inscrit"
+				},
+				{
+					"slug": "evenement",
+					"label": "Événement (identifiant — ne pas modifier)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "date_evenement",
+					"label": "Date de l'événement (AAAA-MM-JJ — ne pas modifier)",
+					"type": "string",
+					"required": true
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Navigation principale",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Agenda",
+					"url": "/agenda"
+				}
+			]
+		}
+	],
+	"content": {
+		"evenements": [
+			{
+				"id": "portes-ouvertes",
+				"slug": "portes-ouvertes",
+				"status": "published",
+				"data": {
+					"title": "[Portes ouvertes de l'atelier]",
+					"debut": "2027-03-13T09:00:00.000Z",
+					"fin": "2027-03-14T17:00:00.000Z",
+					"journee": false,
+					"resume": "[Résumé : venez découvrir l'atelier, les machines et nos dernières réalisations.]",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-1.jpg",
+							"alt": "Événement 1",
+							"filename": "evenement-1.jpg"
+						}
+					},
+					"lieu": "",
+					"adresse": "",
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "[Description complète de l'événement : programme, déroulé, public concerné, ce qu'il faut apporter…]",
+									"marks": []
+								}
+							]
+						}
+					],
+					"recurrence": "Non",
+					"inscription_site": false,
+					"dates_exclues": "",
+					"prix_type": "Gratuit"
+				}
+			},
+			{
+				"id": "atelier-initiation",
+				"slug": "atelier-initiation",
+				"status": "published",
+				"data": {
+					"title": "[Atelier mensuel d'initiation]",
+					"debut": "2027-01-09T13:00:00.000Z",
+					"fin": "2027-01-09T16:00:00.000Z",
+					"journee": false,
+					"resume": "[Exemple d'atelier qui revient tous les mois, avec inscription sur le site et 8 places par date.]",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-2.jpg",
+							"alt": "Événement 2",
+							"filename": "evenement-2.jpg"
+						}
+					},
+					"lieu": "[Nom du lieu]",
+					"adresse": "[Adresse du lieu]",
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "[Description complète de l'atelier.]",
+									"marks": []
+								}
+							]
+						}
+					],
+					"recurrence": "Chaque mois, le même jour de la semaine (ex. le 2e samedi)",
+					"recurrence_fin": "2027-12-31T12:00:00.000Z",
+					"dates_exclues": "14/08/2027",
+					"inscription_site": true,
+					"places": 8,
+					"prix_type": "Gratuit"
+				}
+			},
+			{
+				"id": "salon-habitat",
+				"slug": "salon-habitat",
+				"status": "published",
+				"data": {
+					"title": "[Salon de l'habitat]",
+					"debut": "2026-10-03T08:00:00.000Z",
+					"fin": "2026-10-05T16:00:00.000Z",
+					"journee": true,
+					"resume": "[Exemple d'événement passé : il n'apparaît plus dans « À venir ».]",
+					"image": {
+						"$media": {
+							"file": "media/agenda/evenement-3.jpg",
+							"alt": "Événement 3",
+							"filename": "evenement-3.jpg"
+						}
+					},
+					"lieu": "[Parc des expositions]",
+					"adresse": "[Adresse du salon]",
+					"en_ligne": false,
+					"lien_inscription": "",
+					"complet": false,
+					"annule": false,
+					"description": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s0",
+									"text": "[Description de l'événement passé.]",
+									"marks": []
+								}
+							]
+						}
+					],
+					"recurrence": "Non",
+					"dates_exclues": "",
+					"inscription_site": false
+				}
+			}
+		]
+	}
+}

@@ -1,0 +1,12 @@
+---
+/** Vignette de date (jour + mois) d'un événement — module agenda. */
+import { vignette } from "../modules/agenda/data";
+interface Props { debut: Date; class?: string }
+const { debut, class: className } = Astro.props;
+const v = vignette(debut);
+---
+
+<span class:list={["flex w-16 shrink-0 flex-col items-center rounded-carte bg-primaire py-2 text-primaire-texte", className]} aria-hidden="true">
+	<span class="text-2xl leading-none font-bold">{v.jour}</span>
+	<span class="mt-1 text-xs font-semibold tracking-wide uppercase">{v.mois}</span>
+</span>

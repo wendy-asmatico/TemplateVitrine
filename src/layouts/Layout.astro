@@ -3,11 +3,20 @@
  * Layout commun à toutes les pages : <head> SEO, en-tête, pied de page,
  * bouton d'appel mobile et bandeau cookies.
  */
+import { alternatives, cheminFrCourant, contexte, langue, LANGUE_DEFAUT, MULTILINGUE, t } from "../lib/langue";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import DonneesEntreprise from "../components/DonneesEntreprise.astro";
 import { createPublicPageContext } from "emdash/page";
 import { getSite } from "../lib/site";
 import { getInfos } from "../modules/infos/data";
 import { mediaUrl } from "../lib/media";
+import { enStyle } from "../lib/couleurs";
+
+// Module « apparence » (facultatif) : couleurs choisies par le client dans l'admin
+// Bandeau d'annonce (module bandeau) : affiché seulement si le module est présent
+const bandeau = Object.values(import.meta.glob("../components/BandeauUrgence.astro", { eager: true }))[0] as any;
+const Annonce = bandeau?.default ?? null;
+const apparence = import.meta.glob<{ getThemeVariables: () => Promise<Record<string, string> | null> }>("../modules/apparence/data.ts", { eager: true });
 import BoutonAppel from "../components/BoutonAppel.astro";
 import BandeauCookies from "../components/BandeauCookies.astro";
 import Header from "../components/Header.astro";
@@ -22,32 +31,45 @@ interface Props {
 	canonical?: string | null;
 	robots?: string | null;
 	content?: { collection: string; id: string; slug?: string | null };
+	/** Pour un article de blog : type « article » + dates (Open Graph, données structurées) */
+	article?: { publishedTime?: string | null; modifiedTime?: string | null };
 }
 
-const { title, description, image, canonical, robots, content } = Astro.props;
+const { title, description, image, canonical, robots, content, article } = Astro.props;
 const [site, infos] = await Promise.all([getSite(), getInfos()]);
 const fullTitle = title ? `${title} ${site.separator} ${site.title}` : site.tagline ? `${site.title} ${site.separator} ${site.tagline}` : site.title;
 // Logo et favicon : ceux saisis par le client dans « Informations de l'entreprise », sinon ceux des Paramètres
 const logo = infos.logo ?? site.logo?.url ?? null;
 const favicon = mediaUrl(infos.favicon) ?? site.favicon;
+const themeVars = (await Object.values(apparence)[0]?.getThemeVariables()) ?? null;
+const themeStyle = themeVars ? enStyle(themeVars) : undefined;
 const metaDescription = description || site.tagline || undefined;
+
+// Adresse vue par le visiteur (/en/about), pas celle de la page française qui l'affiche
+const cheminVisiteur = contexte()?.chemin ?? Astro.url.pathname;
+const canonique = canonical ?? new URL(cheminVisiteur, Astro.url.origin).href;
+const versions = MULTILINGUE ? alternatives() : {};
 
 const pageCtx = createPublicPageContext({
 	Astro,
 	kind: content ? "content" : "custom",
-	pageType: "website",
+	pageType: article ? "article" : "website",
+	articleMeta: article,
 	title: fullTitle,
 	pageTitle: title ?? site.title,
 	description: metaDescription,
-	canonical: canonical ?? undefined,
+	canonical: canonique,
 	image: image ?? undefined,
 	content,
 	siteName: site.title,
 });
+/** Pages qui portent la fiche « entreprise locale » (données structurées Google) */
+const PAGES_FICHE_ENTREPRISE = ["/", "/contact"];
+const cheminFr = cheminFrCourant().replace(/\/$/, "") || "/";
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={langue()} style={themeStyle}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -57,10 +79,16 @@ const pageCtx = createPublicPageContext({
 		<!-- description, canonical, Open Graph, Twitter et JSON-LD : générés par <EmDashHead> -->
 		{favicon ? <link rel="icon" href={favicon} /> : <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
 		<EmDashHead page={pageCtx} />
+		{/* Fiche « entreprise locale » pour Google, sur l'accueil et la page contact */}
+		{PAGES_FICHE_ENTREPRISE.includes(cheminFr) && <DonneesEntreprise image={image} />}
+		{/* Versions de la page dans les autres langues (Google) */}
+		{Object.entries(versions).map(([code, url]) => <link rel="alternate" hreflang={code} href={new URL(url, Astro.url.origin).href} />)}
+		{MULTILINGUE && <link rel="alternate" hreflang="x-default" href={new URL(versions[LANGUE_DEFAUT] ?? "/", Astro.url.origin).href} />}
 	</head>
 	<body class="flex min-h-dvh flex-col">
 		<EmDashBodyStart page={pageCtx} />
-		<a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-fond focus:px-4 focus:py-2">Aller au contenu</a>
+		<a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-fond focus:px-4 focus:py-2">{t("Aller au contenu")}</a>
+		{Annonce && <Annonce />}
 		<Header site={site} telephone={infos.telephone} telHref={infos.telHref} logo={logo} />
 		<main id="contenu" class="flex-1">
 			<slot />

@@ -1,0 +1,178 @@
+---
+/**
+ * Page d'un événement : /agenda/<slug> (module agenda).
+ * Données structurées « Event » pour Google, bouton d'inscription, ajout au calendrier (.ics).
+ */
+import { Image, PortableText } from "emdash/ui";
+import { decodeSlug, getSeoMeta } from "emdash";
+import Layout from "../../layouts/Layout.astro";
+import Partage from "../../components/Partage.astro";
+import EvenementDate from "../../components/EvenementDate.astro";
+import Icon from "../../components/ui/Icon.astro";
+import { getEvenement, lieuComplet, quandTexte, AGENDA_URL } from "../../modules/agenda/data";
+import { signalerTraductions } from "../../lib/contenus";
+import { lien, t } from "../../lib/langue";
+import { etatDates, getInscriptions, inscriptionsOuvertes } from "../../modules/agenda/inscriptions";
+import InscriptionEvenement from "../../components/InscriptionEvenement.astro";
+import InscritsEvenement from "../../components/InscritsEvenement.astro";
+import { getInfos } from "../../modules/infos/data";
+import { mediaUrl } from "../../lib/media";
+
+// Si le module blog est présent, on réutilise son rendu (vidéos avec consentement, boutons)
+const contenuBlog = Object.values(import.meta.glob("../../components/ArticleContenu.astro", { eager: true }))[0] as any;
+const Contenu = contenuBlog?.default ?? null;
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { evenement: e, entry, cacheHint } = await getEvenement(slug);
+if (!e || !entry) return Astro.rewrite("/404");
+await signalerTraductions("evenements", entry as any, AGENDA_URL);
+// Personne connectée à l'admin (Éditeur ou plus) : elle voit la liste des inscrits
+const user = (Astro.locals as any).user;
+const gestion = !!user && (user.role ?? 0) >= 40;
+// Les places restantes changent à chaque inscription : pas de cache pour ces pages
+if (e.inscriptionSite || gestion) Astro.response.headers.set("Cache-Control", "private, no-store");
+else if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const inscriptions = e.inscriptionSite || gestion ? await getInscriptions(e.slug) : [];
+const dates = etatDates(e, inscriptions);
+const ouvertes = inscriptionsOuvertes(e);
+
+const [{ lieu, adresse, itineraire }, infos] = await Promise.all([lieuComplet(e), getInfos()]);
+const seo = getSeoMeta(entry as any, { siteUrl: Astro.url.origin, path: e.url });
+const imageUrl = mediaUrl(e.image);
+const imageAbs = imageUrl ? new URL(imageUrl, Astro.url.origin).href : null;
+const inscriptionOuverte = !e.inscriptionSite && e.inscription && !e.passe && !e.complet && !e.annule;
+const etat = e.annule ? t("Cet événement est annulé.") : e.passe ? t("Cet événement est terminé.") : e.complet ? t("Cet événement est complet.") : null;
+
+// Données structurées schema.org/Event (affichage enrichi dans Google)
+const datesLd = (e.prochaines.length ? e.prochaines : [{ debut: e.debut, fin: e.fin }]).slice(0, 10);
+const jsonLd = datesLd.map((o) => ({
+	"@context": "https://schema.org",
+	"@type": "Event",
+	name: e.titre,
+	startDate: o.debut.toISOString(),
+	...(o.fin ? { endDate: o.fin.toISOString() } : {}),
+	...(e.resume ? { description: e.resume } : {}),
+	...(imageAbs ? { image: [imageAbs] } : {}),
+	eventStatus: e.annule ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
+	eventAttendanceMode: e.enLigne ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
+	location: e.enLigne
+		? { "@type": "VirtualLocation", url: e.inscription || new URL(e.url, Astro.url.origin).href }
+		: { "@type": "Place", name: lieu || adresse, ...(adresse ? { address: adresse } : {}) },
+	organizer: { "@type": "Organization", name: infos.nomCommercial || "", url: Astro.url.origin },
+	...(e.prixNombre !== null
+		? {
+				offers: {
+					"@type": "Offer",
+					price: e.prixNombre,
+					priceCurrency: "EUR",
+					availability: e.complet ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+					url: e.inscription || new URL(e.url, Astro.url.origin).href,
+				},
+			}
+		: {}),
+}));
+---
+
+<Layout
+	title={e.titre}
+	description={seo.description || e.resume}
+	image={seo.ogImage || imageAbs}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "evenements", id: (entry.data as any).id, slug: entry.id }}
+>
+	<article class="pb-16 md:pb-24">
+		<header class="conteneur max-w-4xl pt-12 md:pt-16">
+			<nav class="mb-6 text-sm text-attenue" aria-label={t("Fil d'Ariane")}>
+				<a href={lien(AGENDA_URL)} class="hover:text-primaire">{t("Agenda")}</a>
+			</nav>
+			<div class="flex items-start gap-5">
+				<EvenementDate debut={e.debut} class="hidden sm:flex" />
+				<div>
+					<h1 class:list={["text-4xl md:text-5xl", e.annule && "line-through"]}>{e.titre}</h1>
+					{e.resume && <p class="mt-4 text-xl leading-relaxed text-attenue">{e.resume}</p>}
+				</div>
+			</div>
+			{etat && <p class="mt-6 rounded-carte bg-surface px-5 py-3 font-semibold" role="status">{etat}</p>}
+
+			<dl class="carte mt-8 grid gap-5 rounded-carte border border-bordure p-6 sm:grid-cols-2">
+				<div class="flex gap-3">
+					<Icon name="calendar" class="mt-0.5 size-5 shrink-0 text-primaire" />
+					<div>
+						<dt class="sr-only">{t("Date")}</dt>
+						<dd>{e.recurrence && e.prochaines.length > 0 && <span class="text-sm text-attenue">{t("Prochaine date :")} </span>}<time datetime={e.debut.toISOString()}>{quandTexte(e)}</time></dd>
+						{e.recurrence && <dd class="mt-1 text-sm font-semibold">{e.recurrence}</dd>}
+						{!e.passe && !e.annule && (
+							<dd class="mt-1"><a href={`${e.url}.ics?date=${e.prochaines[0]?.cle ?? ""}`} class="text-sm font-semibold text-primaire hover:underline" download>{t("Ajouter à mon calendrier")}</a></dd>
+						)}
+					</div>
+				</div>
+				{(lieu || adresse) && (
+					<div class="flex gap-3">
+						<Icon name="pin" class="mt-0.5 size-5 shrink-0 text-primaire" />
+						<div>
+							<dt class="sr-only">{t("Lieu")}</dt>
+							{lieu && <dd class="font-semibold">{lieu}</dd>}
+							{adresse && <dd class="text-attenue">{adresse}</dd>}
+							{itineraire && !e.passe && (
+								<dd class="mt-1"><a href={itineraire} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-primaire hover:underline">{t("Itinéraire")}</a></dd>
+							)}
+						</div>
+					</div>
+				)}
+				{e.prix && (
+					<div class="flex gap-3">
+						<span class="mt-0.5 w-5 shrink-0 text-center font-bold text-primaire" aria-hidden="true">€</span>
+						<div>
+							<dt class="sr-only">{t("Prix")}</dt>
+							<dd>{e.prix}</dd>
+						</div>
+					</div>
+				)}
+				{ouvertes && (
+					<div class="flex items-center sm:justify-end">
+						<a href="#inscription" class="inline-flex items-center gap-2 rounded-bouton bg-primaire px-6 py-3 font-semibold text-primaire-texte hover:bg-primaire-fonce">{t("Je m'inscris")}</a>
+					</div>
+				)}
+				{inscriptionOuverte && (
+					<div class="flex items-center sm:justify-end">
+						<a href={e.inscription} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-bouton bg-primaire px-6 py-3 font-semibold text-primaire-texte hover:bg-primaire-fonce">
+							{t("S'inscrire")} <Icon name="external" class="size-4" />
+						</a>
+					</div>
+				)}
+			</dl>
+		</header>
+
+		{
+			e.image && (
+				<div class="conteneur mt-10 max-w-5xl">
+					<Image image={e.image} class="aspect-[16/9] w-full rounded-carte object-cover" loading="eager" fetchpriority="high" />
+				</div>
+			)
+		}
+
+		<div class="conteneur mt-10 max-w-3xl">
+			{
+				e.description.length > 0 &&
+					(Contenu ? (
+						<Contenu contenu={e.description} />
+					) : (
+						<div class="prose-forge">
+							<PortableText value={e.description} />
+						</div>
+					))
+			}
+			{e.inscriptionSite && !e.passe && (
+				<InscriptionEvenement evenement={e} dates={dates} ouvertes={ouvertes} retour={Astro.url.searchParams.get("inscription")} />
+			)}
+			{gestion && <InscritsEvenement evenement={e} inscriptions={inscriptions} />}
+			<div class="mt-10 border-t border-bordure pt-8">
+				<Partage titre={e.titre} />
+			</div>
+			<p class="mt-10"><a href={lien(AGENDA_URL)} class="font-semibold text-primaire">← {t("Retour à l'agenda")}</a></p>
+		</div>
+	</article>
+	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Layout>

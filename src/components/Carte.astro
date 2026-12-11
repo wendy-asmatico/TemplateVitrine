@@ -4,6 +4,7 @@
  * tant que le visiteur n'a pas accepté les contenus externes, un encart
  * propose de l'afficher ou d'ouvrir l'itinéraire dans Google Maps.
  */
+import { t } from "../lib/langue";
 import Icon from "./ui/Icon.astro";
 interface Props {
 	embedUrl: string;
@@ -16,14 +17,14 @@ const { embedUrl, itineraireUrl, adresse, class: className } = Astro.props;
 
 {
 	embedUrl && (
-		<div class:list={["relative overflow-hidden rounded-carte border border-bordure bg-surface", className]} data-carte data-src={embedUrl}>
+		<div class:list={["relative overflow-hidden rounded-carte border border-bordure bg-surface", className]} data-carte data-src={embedUrl} data-titre-carte={t("Carte Google Maps")}>
 			<div class="flex h-full min-h-72 flex-col items-center justify-center gap-4 p-8 text-center text-texte" data-carte-placeholder>
 				<Icon name="pin" class="size-8 text-primaire" />
 				<p class="font-semibold">{adresse}</p>
-				<p class="max-w-sm text-sm text-attenue">Afficher la carte charge un contenu de Google, qui peut déposer des cookies.</p>
+				<p class="max-w-sm text-sm text-attenue">{t("Afficher la carte charge un contenu de Google, qui peut déposer des cookies.")}</p>
 				<div class="flex flex-wrap justify-center gap-3">
-					<button type="button" class="rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte hover:bg-primaire-fonce" data-carte-accept>Afficher la carte</button>
-					<a href={itineraireUrl} target="_blank" rel="noopener noreferrer" class="rounded-bouton border border-bordure bg-fond px-5 py-2.5 font-semibold">Ouvrir dans Google Maps</a>
+					<button type="button" class="rounded-bouton bg-primaire px-5 py-2.5 font-semibold text-primaire-texte hover:bg-primaire-fonce" data-carte-accept>{t("Afficher la carte")}</button>
+					<a href={itineraireUrl} target="_blank" rel="noopener noreferrer" class="rounded-bouton border border-bordure carte px-5 py-2.5 font-semibold">{t("Ouvrir dans Google Maps")}</a>
 				</div>
 			</div>
 		</div>
@@ -37,7 +38,7 @@ const { embedUrl, itineraireUrl, adresse, class: className } = Astro.props;
 		if (el.querySelector("iframe")) return;
 		const iframe = document.createElement("iframe");
 		iframe.src = el.dataset.src!;
-		iframe.title = "Carte Google Maps";
+		iframe.title = el.dataset.titreCarte ?? "Carte Google Maps";
 		iframe.loading = "lazy";
 		iframe.referrerPolicy = "no-referrer-when-downgrade";
 		iframe.className = "absolute inset-0 h-full w-full border-0";
