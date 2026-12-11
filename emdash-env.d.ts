@@ -189,6 +189,26 @@ export interface Info {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Inscription {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  nom: string;
+  email: string;
+  telephone?: string;
+  personnes?: number;
+  statut?: "Inscrit" | "Liste d'attente" | "Annulé";
+  evenement: string;
+  date_evenement: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Partenaire {
   id: string;
   slug: string | null;
@@ -330,6 +350,7 @@ declare module "emdash" {
     faq: Faq;
     heros: Hero;
     infos: Info;
+    inscriptions: Inscription;
     partenaires: Partenaire;
     photos: Photo;
     publications: Publication;

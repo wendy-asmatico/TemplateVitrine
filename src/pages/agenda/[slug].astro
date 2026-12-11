@@ -10,6 +10,9 @@ import Partage from "../../components/Partage.astro";
 import EvenementDate from "../../components/EvenementDate.astro";
 import Icon from "../../components/ui/Icon.astro";
 import { getEvenement, lieuComplet, quandTexte, AGENDA_URL } from "../../modules/agenda/data";
+import { etatDates, getInscriptions, inscriptionsOuvertes } from "../../modules/agenda/inscriptions";
+import InscriptionEvenement from "../../components/InscriptionEvenement.astro";
+import InscritsEvenement from "../../components/InscritsEvenement.astro";
 import { getInfos } from "../../modules/infos/data";
 import { mediaUrl } from "../../lib/media";
 
@@ -20,24 +23,33 @@ const Contenu = contenuBlog?.default ?? null;
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
 const { evenement: e, entry, cacheHint } = await getEvenement(slug);
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 if (!e || !entry) return Astro.rewrite("/404");
+// Personne connectée à l'admin (Éditeur ou plus) : elle voit la liste des inscrits
+const user = (Astro.locals as any).user;
+const gestion = !!user && (user.role ?? 0) >= 40;
+// Les places restantes changent à chaque inscription : pas de cache pour ces pages
+if (e.inscriptionSite || gestion) Astro.response.headers.set("Cache-Control", "private, no-store");
+else if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const inscriptions = e.inscriptionSite || gestion ? await getInscriptions(e.slug) : [];
+const dates = etatDates(e, inscriptions);
+const ouvertes = inscriptionsOuvertes(e);
 
 const [{ lieu, adresse, itineraire }, infos] = await Promise.all([lieuComplet(e), getInfos()]);
 const seo = getSeoMeta(entry as any, { siteUrl: Astro.url.origin, path: e.url });
 const imageUrl = mediaUrl(e.image);
 const imageAbs = imageUrl ? new URL(imageUrl, Astro.url.origin).href : null;
-const inscriptionOuverte = e.inscription && !e.passe && !e.complet && !e.annule;
+const inscriptionOuverte = !e.inscriptionSite && e.inscription && !e.passe && !e.complet && !e.annule;
 const etat = e.annule ? "Cet événement est annulé." : e.passe ? "Cet événement est terminé." : e.complet ? "Cet événement est complet." : null;
 
 // Données structurées schema.org/Event (affichage enrichi dans Google)
 const prixNombre = /gratuit/i.test(e.prix) ? 0 : Number.parseFloat(e.prix.replace(",", ".").replace(/[^\d.]/g, ""));
-const jsonLd = {
+const datesLd = (e.prochaines.length ? e.prochaines : [{ debut: e.debut, fin: e.fin }]).slice(0, 10);
+const jsonLd = datesLd.map((o) => ({
 	"@context": "https://schema.org",
 	"@type": "Event",
 	name: e.titre,
-	startDate: e.debut.toISOString(),
-	...(e.fin ? { endDate: e.fin.toISOString() } : {}),
+	startDate: o.debut.toISOString(),
+	...(o.fin ? { endDate: o.fin.toISOString() } : {}),
 	...(e.resume ? { description: e.resume } : {}),
 	...(imageAbs ? { image: [imageAbs] } : {}),
 	eventStatus: e.annule ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
@@ -57,7 +69,7 @@ const jsonLd = {
 				},
 			}
 		: {}),
-};
+}));
 ---
 
 <Layout
@@ -87,9 +99,10 @@ const jsonLd = {
 					<Icon name="calendar" class="mt-0.5 size-5 shrink-0 text-primaire" />
 					<div>
 						<dt class="sr-only">Date</dt>
-						<dd><time datetime={e.debut.toISOString()}>{quandTexte(e)}</time></dd>
+						<dd>{e.recurrence && e.prochaines.length > 0 && <span class="text-sm text-attenue">Prochaine date : </span>}<time datetime={e.debut.toISOString()}>{quandTexte(e)}</time></dd>
+						{e.recurrence && <dd class="mt-1 text-sm font-semibold">{e.recurrence}</dd>}
 						{!e.passe && !e.annule && (
-							<dd class="mt-1"><a href={`${e.url}.ics`} class="text-sm font-semibold text-primaire hover:underline" download>Ajouter à mon calendrier</a></dd>
+							<dd class="mt-1"><a href={`${e.url}.ics?date=${e.prochaines[0]?.cle ?? ""}`} class="text-sm font-semibold text-primaire hover:underline" download>Ajouter à mon calendrier</a></dd>
 						)}
 					</div>
 				</div>
@@ -113,6 +126,11 @@ const jsonLd = {
 							<dt class="sr-only">Prix</dt>
 							<dd>{e.prix}</dd>
 						</div>
+					</div>
+				)}
+				{ouvertes && (
+					<div class="flex items-center sm:justify-end">
+						<a href="#inscription" class="inline-flex items-center gap-2 rounded-bouton bg-primaire px-6 py-3 font-semibold text-primaire-texte hover:bg-primaire-fonce">Je m'inscris</a>
 					</div>
 				)}
 				{inscriptionOuverte && (
@@ -144,6 +162,10 @@ const jsonLd = {
 						</div>
 					))
 			}
+			{e.inscriptionSite && !e.passe && (
+				<InscriptionEvenement evenement={e} dates={dates} ouvertes={ouvertes} retour={Astro.url.searchParams.get("inscription")} />
+			)}
+			{gestion && <InscritsEvenement evenement={e} inscriptions={inscriptions} />}
 			<div class="mt-10 border-t border-bordure pt-8">
 				<Partage titre={e.titre} />
 			</div>

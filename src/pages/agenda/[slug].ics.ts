@@ -8,8 +8,12 @@ import { getInfos } from "../../modules/infos/data";
 
 export const GET: APIRoute = async ({ params, url }) => {
 	const slug = decodeSlug(params.slug);
-	const { evenement: e } = slug ? await getEvenement(slug) : { evenement: null };
-	if (!e) return new Response("Événement introuvable", { status: 404 });
+	const { evenement: tout } = slug ? await getEvenement(slug) : { evenement: null };
+	if (!tout) return new Response("Événement introuvable", { status: 404 });
+	// Événement récurrent : ?date=2027-03-15 pour une date précise, sinon la prochaine
+	const cle = url.searchParams.get("date");
+	const o = (cle && tout.occurrences.find((x) => x.cle === cle)) || null;
+	const e = o ? { ...tout, debut: o.debut, fin: o.fin } : tout;
 	const [{ lieu, adresse }, infos] = await Promise.all([lieuComplet(e), getInfos()]);
 	const corps = ics(e, {
 		url: new URL(e.url, url.origin).href,

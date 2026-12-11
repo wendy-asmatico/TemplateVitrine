@@ -7,13 +7,16 @@
  *
  * Un événement est « passé » quand sa fin (ou son début, s'il n'a pas de fin) est dépassée :
  * il disparaît tout seul de la liste « à venir », sans que le client ait à le supprimer.
+ *
+ * Événement récurrent (« tous les mois ») : debut / fin sont ceux de la PROCHAINE date,
+ * `occurrences` contient toutes les dates et `prochaines` celles à venir (voir recurrence.ts).
  */
 import { getEmDashCollection, getEmDashEntry } from "emdash";
 import { getInfos } from "../infos/data";
+import { FUSEAU, calculerOccurrences, cleDuJour, lireDatesExclues, recurrenceTexte, type Occurrence } from "./recurrence";
 
+export { FUSEAU };
 export const AGENDA_URL = "/agenda";
-/** Fuseau utilisé pour afficher les dates (le serveur, lui, est souvent en UTC) */
-export const FUSEAU = "Europe/Paris";
 
 type Data = Record<string, any>;
 
@@ -34,6 +37,15 @@ export type Evenement = {
 	complet: boolean;
 	annule: boolean;
 	passe: boolean;
+	/** « Tous les mois, le 2e samedi »… ; null si l'événement ne se répète pas */
+	recurrence: string | null;
+	/** Toutes les dates de l'événement, et celles qui ne sont pas encore terminées */
+	occurrences: Occurrence[];
+	prochaines: Occurrence[];
+	/** Inscription gratuite sur le site (module agenda › inscriptions) */
+	inscriptionSite: boolean;
+	/** Places par date (null = illimité) */
+	places: number | null;
 };
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -45,20 +57,31 @@ const date = (v: unknown): Date | null => {
 
 function versEvenement(entry: { id: string; data: Data }, maintenant = Date.now()): Evenement | null {
 	const d = entry.data;
-	const debut = date(d.debut);
-	if (!debut) return null;
-	let fin = date(d.fin);
-	if (fin && fin < debut) fin = null;
-	const finEffective = fin ?? (d.journee ? finDeJournee(debut) : debut);
+	const premier = date(d.debut);
+	if (!premier) return null;
+	let finPremier = date(d.fin);
+	if (finPremier && finPremier < premier) finPremier = null;
+	const journee = !!d.journee;
+	const occurrences = calculerOccurrences({
+		debut: premier,
+		fin: finPremier,
+		recurrence: str(d.recurrence),
+		jusquau: date(d.recurrence_fin),
+		exclues: lireDatesExclues(str(d.dates_exclues)),
+	});
+	const finDe = (o: Occurrence) => o.fin ?? (journee ? finDeJournee(o.debut) : o.debut);
+	const prochaines = occurrences.filter((o) => finDe(o).getTime() >= maintenant);
+	const affichee = prochaines[0] ?? occurrences[occurrences.length - 1] ?? { cle: "", debut: premier, fin: finPremier };
+	const places = Number.parseInt(String(d.places ?? ""), 10);
 	return {
 		slug: entry.id,
 		url: `${AGENDA_URL}/${entry.id}`,
 		titre: d.title,
 		resume: str(d.resume),
 		image: d.image ?? null,
-		debut,
-		fin,
-		journee: !!d.journee,
+		debut: affichee.debut,
+		fin: affichee.fin,
+		journee,
 		lieu: str(d.lieu),
 		adresse: str(d.adresse),
 		enLigne: !!d.en_ligne,
@@ -66,7 +89,12 @@ function versEvenement(entry: { id: string; data: Data }, maintenant = Date.now(
 		inscription: str(d.lien_inscription),
 		complet: !!d.complet,
 		annule: !!d.annule,
-		passe: finEffective.getTime() < maintenant,
+		passe: prochaines.length === 0,
+		recurrence: occurrences.length > 1 ? recurrenceTexte(str(d.recurrence), premier) : null,
+		occurrences,
+		prochaines,
+		inscriptionSite: !!d.inscription_site,
+		places: Number.isFinite(places) && places > 0 ? places : null,
 	};
 }
 
@@ -152,7 +180,7 @@ export function ics(e: Evenement, opts: { url: string; lieu: string; organisateu
 		"CALSCALE:GREGORIAN",
 		"METHOD:PUBLISH",
 		"BEGIN:VEVENT",
-		`UID:${e.slug}@${new URL(opts.url).host}`,
+		`UID:${e.slug}-${cleDuJour(e.debut)}@${new URL(opts.url).host}`,
 		`DTSTAMP:${icsDate(new Date())}`,
 	];
 	if (e.journee) {
