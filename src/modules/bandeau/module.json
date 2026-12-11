@@ -1,0 +1,11 @@
+{
+	"id": "bandeau",
+	"label": "Bandeau d'urgence",
+	"description": "Bandeau d'annonce en haut de toutes les pages, avec compte à rebours jusqu'à une date (il disparaît tout seul ensuite), bouton, couleur au choix, fermable par le visiteur. Géré par le client (admin › Bandeau d'annonce).",
+	"dependsOn": [
+		"core"
+	],
+	"components": [
+		"BandeauUrgence.astro"
+	]
+}

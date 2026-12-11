@@ -165,6 +165,15 @@ Le site s'occupe de **l'inscription** ; le client **écrit et envoie ses newslet
 - **RGPD** : case d'accord obligatoire et lien vers la politique de confidentialité (à compléter avec la newsletter et l'outil utilisé).
 - Code : `src/modules/newsletter/data.ts`, `outils.ts` (Brevo, Resend ; pour en ajouter un, écrire une fonction sur le même modèle).
 
+## Le module bandeau d'urgence
+
+Un bandeau en **haut de toutes les pages** (au-dessus du menu), géré par le client dans **admin › Bandeau d'annonce** : case « Afficher », message, **date et heure de fin** (compte à rebours « Plus que 3 j 04 h 12 min 30 s »), bouton facultatif (texte + lien), couleur (principale, foncée ou libre, texte lisible automatiquement), croix de fermeture oui/non.
+
+- À la date de fin, le bandeau **disparaît tout seul** (même sur une page déjà ouverte) : rien à décocher.
+- Sans date de fin : simple bandeau d'annonce, sans compte à rebours.
+- Fermé par un visiteur : il ne revient pas pour lui… sauf si le message ou la date change.
+- Placé par `src/layouts/Layout.astro` seulement si le module est présent ; design dans `src/components/BandeauUrgence.astro`.
+
 ## Le module étapes
 
 Rubrique **Étapes** de l'admin : une fiche par étape (titre, petite description, icône, ordre). Composant `<Etapes />` : pastilles avec l'icône (ou le numéro si « Aucune »), « Étape 1, 2… », titre et texte ; une ligne pointillée relie les étapes en grand écran ; en dessous, elles s'empilent.
@@ -282,6 +291,7 @@ Le logo, lui, est une image : il ne change pas de couleur (prévoir une version 
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
 | **Agenda / Inscriptions** | Ajouter un événement (ponctuel ou récurrent), ouvrir les inscriptions, voir et exporter les inscrits (sur la page de l'événement, connectée) |
 | **Newsletter / Abonnés newsletter** | Modifier le bloc (titre, description, icône ou image, texte du bouton, e-mail de bienvenue) ; voir les abonnés et leur statut |
+| **Bandeau d'annonce** | Afficher un message en haut de toutes les pages, avec compte à rebours jusqu'à une date, bouton, couleur ; le désactiver |
 | **Étapes** | Ajouter, modifier, réordonner les étapes : titre, petite description, icône (ou rien = le numéro) |
 | **Services** | Ajouter, modifier, supprimer un service : **icône** (liste visible sur la page `/icones` du site, ou sa propre image), titre, petite description, **prix** et **durée** (laisser vide = non affiché), **catégorie** (crée des onglets, ex. Pour elle / Pour lui), image, ordre |
 | **Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |

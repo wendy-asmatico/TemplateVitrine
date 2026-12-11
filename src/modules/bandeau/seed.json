@@ -1,0 +1,98 @@
+{
+	"collections": [
+		{
+			"slug": "bandeau",
+			"label": "Bandeau d'annonce",
+			"labelSingular": "Bandeau",
+			"supports": [
+				"revisions"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nom interne (non affiché)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "afficher",
+					"label": "Afficher le bandeau en haut de toutes les pages",
+					"type": "boolean",
+					"defaultValue": false
+				},
+				{
+					"slug": "texte",
+					"label": "Message (ex. « -20 % sur les ateliers de printemps »)",
+					"type": "string",
+					"required": true,
+					"validation": {
+						"maxLength": 140
+					}
+				},
+				{
+					"slug": "fin",
+					"label": "Fin de l'offre (date et heure) — affiche un compte à rebours ; le bandeau disparaît tout seul après. Vide = pas de compte à rebours",
+					"type": "datetime"
+				},
+				{
+					"slug": "texte_lien",
+					"label": "Texte du bouton (facultatif, ex. « J'en profite »)",
+					"type": "string"
+				},
+				{
+					"slug": "lien",
+					"label": "Lien du bouton (ex. /devis ou /agenda/atelier)",
+					"type": "string"
+				},
+				{
+					"slug": "fond",
+					"label": "Couleur du bandeau",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Couleur principale",
+							"Couleur foncée",
+							"Couleur libre (ci-dessous)"
+						]
+					},
+					"defaultValue": "Couleur principale"
+				},
+				{
+					"slug": "couleur",
+					"label": "Couleur libre",
+					"type": "string",
+					"widget": "color:picker",
+					"validation": {
+						"pattern": "^#[0-9a-fA-F]{6}$"
+					}
+				},
+				{
+					"slug": "fermable",
+					"label": "Le visiteur peut fermer le bandeau (croix)",
+					"type": "boolean",
+					"defaultValue": true
+				}
+			]
+		}
+	],
+	"content": {
+		"bandeau": [
+			{
+				"id": "bandeau",
+				"slug": "bandeau",
+				"status": "published",
+				"data": {
+					"title": "Bandeau d'annonce",
+					"afficher": true,
+					"texte": "[Offre de lancement : -20 % sur tous les ateliers]",
+					"fin": "2027-06-30T21:59:00.000Z",
+					"texte_lien": "J'en profite",
+					"lien": "/agenda",
+					"fond": "Couleur principale",
+					"couleur": "#1f2a2e",
+					"fermable": true
+				}
+			}
+		]
+	}
+}
