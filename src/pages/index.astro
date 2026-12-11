@@ -19,11 +19,13 @@ import DerniersArticles from "../components/DerniersArticles.astro";
 import Reseaux from "../components/Reseaux.astro";
 import Agenda from "../components/Agenda.astro";
 import Newsletter from "../components/Newsletter.astro";
+import CompteARebours from "../components/CompteARebours.astro";
 ---
 
 <Layout>
 	<Hero page="accueil" />
 	<Services section="accueil-services" titre="Ce que nous faisons" intro="Du premier croquis à la pose, un seul interlocuteur." accueil lienTout="/services" />
+	<CompteARebours section="accueil-offre" />
 	<Etapes section="accueil-etapes" titre="Votre projet, étape par étape" />
 	<Chiffres section="accueil-chiffres" titre="" />
 	<TexteImage texte="accueil-atelier" section="accueil-atelier" />

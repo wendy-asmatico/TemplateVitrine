@@ -1,39 +1,49 @@
 /**
- * Module bandeau — annonce en haut de page avec compte à rebours (admin › Bandeau d'annonce).
- * Rien n'est affiché si le bandeau est décoché ou si la date de fin est passée.
+ * Module « offre à durée limitée » (admin › Offre à durée limitée) :
+ *  - le bloc <CompteARebours /> posé dans une page ;
+ *  - en option, un bandeau rappel en haut de toutes les pages (<BandeauUrgence />, placé par le Layout).
+ * Rien n'est affiché si l'offre est désactivée ou si la date de fin est passée.
  */
 import { getEmDashEntry } from "emdash";
-import { enStyle, isHex, texteSur } from "../../lib/couleurs";
+import { isHex, texteSur } from "../../lib/couleurs";
 
-export type Bandeau = {
+export type Offre = {
+	surtitre: string;
+	titre: string;
 	texte: string;
 	fin: Date | null;
 	texteLien: string;
 	lien: string;
-	classe: string;
-	style: string | undefined;
+	/** Couleur : classe du thème ou couleur libre */
+	theme: "principale" | "foncee" | "libre";
+	couleur: string | null;
+	couleurTexte: string | null;
+	bandeauHaut: boolean;
 	fermable: boolean;
-	/** Identifiant qui change avec le message : un nouveau bandeau réapparaît même si l'ancien a été fermé */
+	/** Change avec le message : un nouveau bandeau réapparaît même si l'ancien a été fermé */
 	cle: string;
 };
 
-export async function getBandeau(): Promise<Bandeau | null> {
+export async function getOffre(): Promise<Offre | null> {
 	const { entry } = await getEmDashEntry("bandeau" as any, "bandeau");
 	const d = (entry?.data ?? {}) as Record<string, any>;
-	const texte = String(d.texte ?? "").trim();
-	if (!entry || !d.afficher || !texte) return null;
+	const titre = String(d.titre ?? "").trim();
+	if (!entry || !d.afficher || !titre) return null;
 	const fin = d.fin ? new Date(d.fin) : null;
-	if (fin && Number.isNaN(fin.getTime())) return null;
-	if (fin && fin.getTime() <= Date.now()) return null;
+	if (fin && (Number.isNaN(fin.getTime()) || fin.getTime() <= Date.now())) return null;
 	const libre = String(d.fond ?? "").startsWith("Couleur libre") && isHex(d.couleur);
 	return {
-		texte,
+		surtitre: String(d.surtitre ?? "").trim(),
+		titre,
+		texte: String(d.texte ?? "").trim(),
 		fin,
 		texteLien: String(d.texte_lien ?? "").trim(),
 		lien: String(d.lien ?? "").trim(),
-		classe: libre ? "" : d.fond === "Couleur foncée" ? "bg-accent text-accent-texte" : "bg-primaire text-primaire-texte",
-		style: libre ? enStyle({ "background-color": d.couleur, color: texteSur(d.couleur) }) : undefined,
+		theme: libre ? "libre" : d.fond === "Couleur principale" ? "principale" : "foncee",
+		couleur: libre ? d.couleur : null,
+		couleurTexte: libre ? texteSur(d.couleur) : null,
+		bandeauHaut: !!d.bandeau_haut,
 		fermable: d.fermable !== false,
-		cle: `${texte}|${fin?.toISOString() ?? ""}`,
+		cle: `${titre}|${fin?.toISOString() ?? ""}`,
 	};
 }

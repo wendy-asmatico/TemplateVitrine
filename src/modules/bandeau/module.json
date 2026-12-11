@@ -1,11 +1,12 @@
 {
 	"id": "bandeau",
-	"label": "Bandeau d'urgence",
-	"description": "Bandeau d'annonce en haut de toutes les pages, avec compte à rebours jusqu'à une date (il disparaît tout seul ensuite), bouton, couleur au choix, fermable par le visiteur. Géré par le client (admin › Bandeau d'annonce).",
+	"label": "Offre à durée limitée (compte à rebours)",
+	"description": "Bloc « offre à durée limitée » à poser dans une page (<CompteARebours />) : titre, texte, grand compte à rebours jusqu'à une date, bouton ; disparaît tout seul après la date. Option : bandeau rappel en haut de toutes les pages. Géré par le client (admin › Offre à durée limitée).",
 	"dependsOn": [
 		"core"
 	],
 	"components": [
+		"CompteARebours.astro",
 		"BandeauUrgence.astro"
 	]
 }

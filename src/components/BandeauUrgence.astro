@@ -1,14 +1,24 @@
 ---
 /**
- * Bandeau d'annonce en haut de page, avec compte à rebours (module bandeau).
- * Contenu : admin › Bandeau d'annonce. Placé par le Layout sur toutes les pages.
+ * Bandeau rappel en haut de toutes les pages, avec compte à rebours (module bandeau).
+ * Affiché seulement si « Afficher aussi un bandeau en haut de toutes les pages » est coché
+ * dans admin › Offre à durée limitée. Placé par le Layout.
  * Rien ne s'affiche si le bandeau est désactivé ou si la date de fin est passée ;
  * à la fin du compte à rebours, il disparaît aussi de la page ouverte.
  * Fermé par le visiteur : il ne revient pas tant que le message ne change pas.
  */
 import { sanitizeHref } from "emdash";
-import { getBandeau } from "../modules/bandeau/data";
-const b = await getBandeau();
+import { enStyle } from "../lib/couleurs";
+import { getOffre } from "../modules/bandeau/data";
+const o = await getOffre();
+const b = o?.bandeauHaut
+	? {
+			...o,
+			texte: o.titre,
+			classe: o.theme === "principale" ? "bg-primaire text-primaire-texte" : o.theme === "foncee" ? "bg-accent text-accent-texte" : "",
+			style: o.couleur ? enStyle({ "background-color": o.couleur, color: o.couleurTexte! }) : undefined,
+		}
+	: null;
 ---
 
 {

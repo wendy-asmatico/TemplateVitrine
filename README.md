@@ -88,6 +88,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<DerniersArticles nombre={3} categorie="…" />` | Les derniers articles du blog (ex. sur l'accueil) | Articles du blog |
 | `<Devis section="…" formulaire="devis" />` | Formulaire de demande de devis en 3 étapes (projet + photos/plans, budget et délai, coordonnées) | Formulaires › Demande de devis |
 | `<Newsletter section="…" fond="accent" />` | Bloc d'inscription à la newsletter : icône ou image, titre, description, formulaire (e-mail, case d'accord) | Newsletter, Abonnés newsletter |
+| `<CompteARebours section="…" />` | Offre à durée limitée : titre, texte, grand compte à rebours, bouton ; disparaît à la date de fin | Offre à durée limitée |
 | `<Etapes titre="…" parcours="principal" numeros />` | Suite d'étapes numérotées reliées par une ligne (« Comment se passe votre séance »), avec icône ou numéro | Étapes |
 | `<Agenda titre="…" nombre={3} />` | Les prochains événements (ex. sur l'accueil) ; disparaît s'il n'y en a aucun | Agenda |
 | `<Reseaux titre="…" limite={8} filtres />` | Carrousel des publications (vidéos, photos) avec filtres par réseau | Réseaux sociaux |
@@ -165,14 +166,16 @@ Le site s'occupe de **l'inscription** ; le client **écrit et envoie ses newslet
 - **RGPD** : case d'accord obligatoire et lien vers la politique de confidentialité (à compléter avec la newsletter et l'outil utilisé).
 - Code : `src/modules/newsletter/data.ts`, `outils.ts` (Brevo, Resend ; pour en ajouter un, écrire une fonction sur le même modèle).
 
-## Le module bandeau d'urgence
+## Le module offre à durée limitée (compte à rebours)
 
-Un bandeau en **haut de toutes les pages** (au-dessus du menu), géré par le client dans **admin › Bandeau d'annonce** : case « Afficher », message, **date et heure de fin** (compte à rebours « Plus que 3 j 04 h 12 min 30 s »), bouton facultatif (texte + lien), couleur (principale, foncée ou libre, texte lisible automatiquement), croix de fermeture oui/non.
+Un **bloc dans la page** à poser où l'on veut : `<CompteARebours section="accueil-offre" />` (sur l'accueil dans la démo). Surtitre, titre, petit texte, **grand compte à rebours** (jours / heures / minutes / secondes) et bouton, sur fond foncé, principal ou couleur libre.
 
-- À la date de fin, le bandeau **disparaît tout seul** (même sur une page déjà ouverte) : rien à décocher.
-- Sans date de fin : simple bandeau d'annonce, sans compte à rebours.
-- Fermé par un visiteur : il ne revient pas pour lui… sauf si le message ou la date change.
-- Placé par `src/layouts/Layout.astro` seulement si le module est présent ; design dans `src/components/BandeauUrgence.astro`.
+Géré par le client dans **admin › Offre à durée limitée** : case « Offre active », textes, **date et heure de fin**, bouton (texte + lien), couleur, et en option **« Afficher aussi un bandeau en haut de toutes les pages »** (bandeau rappel avec le même compte à rebours, fermable par le visiteur).
+
+- À la date de fin, le bloc et le bandeau **disparaissent tout seuls** (même sur une page déjà ouverte).
+- Sans date de fin : bloc d'annonce sans compte à rebours.
+- Comme toute section : masquable, titre et fond réglables dans « Sections des pages ».
+- Design : `src/components/CompteARebours.astro` (bloc), `BandeauUrgence.astro` (bandeau du haut, placé par le Layout seulement si le module est présent).
 
 ## Le module étapes
 
@@ -291,7 +294,7 @@ Le logo, lui, est une image : il ne change pas de couleur (prévoir une version 
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
 | **Agenda / Inscriptions** | Ajouter un événement (ponctuel ou récurrent), ouvrir les inscriptions, voir et exporter les inscrits (sur la page de l'événement, connectée) |
 | **Newsletter / Abonnés newsletter** | Modifier le bloc (titre, description, icône ou image, texte du bouton, e-mail de bienvenue) ; voir les abonnés et leur statut |
-| **Bandeau d'annonce** | Afficher un message en haut de toutes les pages, avec compte à rebours jusqu'à une date, bouton, couleur ; le désactiver |
+| **Offre à durée limitée** | Activer une offre avec titre, texte, compte à rebours jusqu'à une date, bouton, couleur ; option bandeau rappel en haut des pages |
 | **Étapes** | Ajouter, modifier, réordonner les étapes : titre, petite description, icône (ou rien = le numéro) |
 | **Services** | Ajouter, modifier, supprimer un service : **icône** (liste visible sur la page `/icones` du site, ou sa propre image), titre, petite description, **prix** et **durée** (laisser vide = non affiché), **catégorie** (crée des onglets, ex. Pour elle / Pour lui), image, ordre |
 | **Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
