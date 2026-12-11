@@ -4,6 +4,7 @@
 		"core",
 		"multilingue",
 		"infos",
+		"maintenance",
 		"sections",
 		"etapes",
 		"galerie",
@@ -17,5 +18,8 @@
 		"newsletter",
 		"bandeau",
 		"cookies"
-	]
+	],
+	"maintenance": {
+		"email": ""
+	}
 }

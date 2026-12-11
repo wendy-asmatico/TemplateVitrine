@@ -9,6 +9,7 @@
  * Les plugins EmDash sont activés selon les modules présents dans forge.config.json.
  */
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
@@ -42,6 +43,20 @@ const pluginsDemandes = new Set(
 if (pluginsDemandes.has("@emdash-cms/plugin-forms")) {
 	const { formsPlugin } = await import("@emdash-cms/plugin-forms");
 	plugins.push(formsPlugin({ defaultSpamProtection: "honeypot" }));
+}
+
+// « Demander une maintenance » dans l'admin (module maintenance, obligatoire).
+// Adresse de La Forge : forge.config.json › maintenance.email (ou FORGE_EMAIL_MAINTENANCE dans .env)
+if (forge.modules.includes("maintenance")) {
+	plugins.push({
+		id: "forge-maintenance",
+		version: "1.0.0",
+		entrypoint: fileURLToPath(new URL("./src/modules/maintenance/plugin.ts", import.meta.url)),
+		options: { email: forge.maintenance?.email ?? "" },
+		capabilities: ["email:send"],
+		adminPages: [{ path: "/", label: "Demander une maintenance", icon: "inbox" }],
+		adminWidgets: [{ id: "maintenance", size: "third", title: "Besoin d'aide ?" }],
+	});
 }
 
 // Sélecteur de couleur dans l'admin (sections des pages, module apparence)

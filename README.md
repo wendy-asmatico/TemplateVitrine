@@ -268,6 +268,24 @@ Rubrique **Réseaux sociaux** de l'admin : une fiche par publication (légende, 
 - Pas de récupération automatique de toutes les publications : l'API Instagram demande un compte professionnel et une application Meta, celle de TikTok une validation développeur, et Snapchat n'en a pas pour ça.
 - Le design se refait dans `src/components/Reseaux.astro` (taille des cartes, grille au lieu du carrousel, etc.).
 
+## Le module maintenance (demandes du client à La Forge)
+
+Module **obligatoire** (ne se retire pas). Dans l'admin du client :
+- une entrée **« Demander une maintenance »** dans le menu (en bas, section Plugins) ;
+- un encadré **« Besoin d'aide ? »** sur le tableau de bord, avec un bouton vers ce formulaire.
+
+Le client choisit le type (bug, modification, nouvelle fonctionnalité, question), l'urgence (pas pressé, dans la semaine, urgent), la page concernée, décrit sa demande et peut laisser un téléphone. À l'envoi :
+- **La Forge reçoit un e-mail** « [Maintenance] Nom du site — type » (« [Maintenance URGENTE] » si urgent), avec le site, la personne connectée, son e-mail et la demande. Répondre à l'e-mail répond directement au client.
+- **Le client reçoit une copie.** Pour une capture d'écran, il répond à cette copie en la joignant (le formulaire de l'admin ne permet pas d'envoyer un fichier).
+
+**Adresse de La Forge** :
+- pour tous les clients : `forge.config.json` › `"maintenance": { "email": "…" }` (à remplir une fois dans le template) ;
+- pour un seul site : `FORGE_EMAIL_MAINTENANCE` dans son `.env` (prioritaire).
+
+Tant qu'aucune adresse n'est réglée, le formulaire affiche « Adresse de La Forge non configurée » et n'envoie rien. Les e-mails partent par l'envoi d'e-mails du site (admin › Paramètres › E-mail, ou `EMAIL_SMTP_*`) ; en local, ils s'affichent dans le terminal.
+
+Code : `src/modules/maintenance/plugin.ts` (plugin EmDash, écrans en « Block Kit »), déclaré dans `astro.config.mjs`.
+
 ## Le module multilingue (site en plusieurs langues)
 
 Le français est la langue principale : ses adresses ne changent pas (`/a-propos`). Les autres langues ont un préfixe et des adresses traduites (`/en/about`). Un sélecteur **FR / EN** s'affiche dans le header (ordinateur et menu mobile). Les balises `hreflang` et le `sitemap.xml` listent chaque page dans chaque langue.
@@ -401,7 +419,7 @@ Les modules se retirent dans le dépôt **du client** : le template d'origine ga
 | Offre à durée limitée | `pnpm forge remove bandeau` | Compte à rebours et bandeau en haut des pages | Offre à durée limitée |
 | Cookies | `pnpm forge remove cookies` | Bandeau cookies, lien « Gérer les cookies » | — |
 
-- **Impossible à retirer** : `core` (header, footer, textes, sections des pages) et `infos` (coordonnées, horaires, mentions légales). La commande refuse.
+- **Impossible à retirer** : `core` (header, footer, textes, sections des pages), `infos` (coordonnées, horaires, mentions légales) et `maintenance` (demandes du client à La Forge). La commande refuse.
 - **Cookies** : à garder dès que le site affiche une carte Google Maps, des vidéos (YouTube, TikTok…) ou une mesure d'audience. Sans bandeau, le visiteur peut encore accepter une carte ou une vidéo avec son bouton, mais il ne peut plus revenir sur son choix, ce que le RGPD demande.
 - **Formulaires** : le plugin Forms (admin › Forms / Submissions) disparaît tout seul quand ni `contact` ni `devis` ne sont gardés.
 - Les liens du menu, les blocs posés dans les pages (`<Agenda />` sur l'accueil…) et les adresses du plan du site sont retirés automatiquement.
