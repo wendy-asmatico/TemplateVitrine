@@ -1475,6 +1475,11 @@
 				},
 				{
 					"type": "custom",
+					"label": "Devis",
+					"url": "/devis"
+				},
+				{
+					"type": "custom",
 					"label": "Blog",
 					"url": "/blog"
 				},
@@ -2923,6 +2928,34 @@
 					"afficher": true,
 					"surtitre": "",
 					"titre": "Horaires d'ouverture",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-devis-formulaire",
+				"slug": "devis-formulaire",
+				"status": "published",
+				"data": {
+					"title": "Demander un devis — Devis",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "",
+					"intro": "",
+					"fond": "Couleur prévue par le design",
+					"couleur_fond": "#ffffff"
+				}
+			},
+			{
+				"id": "section-devis-etapes",
+				"slug": "devis-etapes",
+				"status": "published",
+				"data": {
+					"title": "Demander un devis — Et ensuite ?",
+					"afficher": true,
+					"surtitre": "",
+					"titre": "Et ensuite ?",
 					"intro": "",
 					"fond": "Couleur prévue par le design",
 					"couleur_fond": "#ffffff"
