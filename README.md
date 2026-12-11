@@ -20,7 +20,12 @@ pnpm dev                 # http://localhost:4321
 pnpm forge setup-forms   # dans un 2e terminal, serveur lancé : crée le formulaire « contact »
 ```
 
-Administration en local, sans compte : http://localhost:4321/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin
+Administration en local, sans compte : http://localhost:4321/_emdash/api/setup/dev-bypass?content=0&redirect=/_emdash/admin (à garder en favori : à refaire après chaque `pnpm forge init`, qui efface aussi les comptes).
+
+À savoir :
+- **`pnpm forge init` efface toute la base locale** (contenu, comptes, formulaire, inscriptions) : il refuse de tourner tant que `pnpm dev` est lancé (le site garderait l'ancienne base ouverte). Arrêter `pnpm dev` (Ctrl + C) avant. `--force` pour passer outre.
+- Après un `init`, le formulaire de contact est à recréer avec `pnpm forge setup-forms` ; en local, la page Contact affiche un rappel tant qu'il manque. La commande trouve toute seule l'adresse du site lancé.
+- `seed/seed.json` et `emdash-env.d.ts` sont **fabriqués automatiquement** (par `forge init` / `build-seed` et par `pnpm dev`) : ne pas les modifier à la main, juste les committer quand ils changent.
 
 ---
 

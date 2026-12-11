@@ -239,7 +239,30 @@ function cleanUsages(files) {
 }
 
 // ─── reset-db / init ───────────────────────────────────────────────
+/**
+ * Garde-fou : si `pnpm dev` tourne, il garde l'ancienne base ouverte et continue de l'utiliser
+ * même après l'effacement (nouveaux champs invisibles, connexion impossible…). On refuse donc.
+ */
+function devEnCours() {
+	const fichier = join(ROOT, ".astro", "dev.json");
+	if (!existsSync(fichier)) return null;
+	try {
+		const { pid, url } = JSON.parse(readFileSync(fichier, "utf8"));
+		process.kill(pid, 0); // lève une erreur si le processus n'existe plus
+		return { pid, url };
+	} catch {
+		return null;
+	}
+}
+
 function resetDb() {
+	const dev = args.includes("--force") ? null : devEnCours();
+	if (dev) {
+		console.error(`\n✋ Le site tourne encore (pnpm dev, ${dev.url ?? "pid " + dev.pid}).`);
+		console.error("   Arrêtez-le d'abord : Ctrl + C dans son terminal, ou `npx astro dev stop`,");
+		console.error("   puis relancez cette commande. Rien n'a été effacé.\n");
+		process.exit(1);
+	}
 	for (const p of ["data", "data.db", "data.db-wal", "data.db-shm", "uploads", ".emdash"]) rmSync(join(ROOT, p), { recursive: true, force: true });
 	log("base locale et médias effacés");
 }
@@ -261,7 +284,9 @@ async function setupForms(baseUrl = "http://localhost:4321") {
 	if (!defs.length) return log("aucun formulaire à créer");
 
 	// Session admin de développement (endpoint disponible uniquement avec `astro dev`)
-	const bypass = await fetch(`${baseUrl}/_emdash/api/setup/dev-bypass?content=0`, { redirect: "manual" });
+	baseUrl = baseUrl.replace(/\/$/, "");
+	const bypass = await fetch(`${baseUrl}/_emdash/api/setup/dev-bypass?content=0`, { redirect: "manual" }).catch(() => null);
+	if (!bypass) fail(`Le site ne répond pas sur ${baseUrl} : lancez d'abord \`pnpm dev\` dans un autre terminal, puis relancez \`pnpm forge setup-forms\`.`);
 	const cookie = (bypass.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0]).join("; ");
 	if (!cookie) fail(`Impossible d'ouvrir une session de dev sur ${baseUrl} (le serveur \`pnpm dev\` tourne-t-il ?)`);
 	const headers = { cookie, "content-type": "application/json", origin: baseUrl, "x-emdash-request": "1" };
@@ -291,7 +316,7 @@ switch (cmd) {
 	case "remove": remove(args); break;
 	case "reset-db": resetDb(); break;
 	case "init": init(); break;
-	case "setup-forms": await setupForms(args[0]); break;
+	case "setup-forms": await setupForms(args[0] ?? devEnCours()?.url ?? "http://localhost:4321"); break;
 	default:
 		console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(2, 11).map((l) => l.replace(/^ \* ?/, "")).join("\n"));
 }

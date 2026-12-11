@@ -31,7 +31,7 @@ const r = await getSection(section);
 		<div class="lg:col-span-3">
 			{(r.titre ?? t?.titre) && <h2 class="text-3xl md:text-4xl">{r.titre ?? t?.titre}</h2>}
 			{t?.contenu && <div class="mt-4 text-lg opacity-80"><PortableText value={t.contenu} /></div>}
-			<div class="forge-form mt-8"><Form id={formulaire} /></div>
+			<div class:list={["forge-form mt-8", import.meta.env.DEV && "forge-form-dev"]}><Form id={formulaire} /></div>
 		</div>
 
 		{
@@ -73,6 +73,16 @@ const r = await getSection(section);
 </Section>
 
 <style is:global>
+	/* En local seulement : rappel si le formulaire n'a pas encore été créé (après un `pnpm forge init`) */
+	.forge-form-dev:not(:has(form))::before {
+		content: "Formulaire pas encore créé. Lancez « pnpm forge setup-forms » dans un autre terminal (pnpm dev doit tourner), puis rechargez la page. Ce message n'apparaît qu'en local.";
+		display: block;
+		padding: 1rem 1.25rem;
+		border: 2px dashed var(--color-primaire);
+		border-radius: 0.5rem;
+		font-size: 0.9rem;
+	}
+
 	/* Apparence du formulaire (plugin Forms) : à adapter au design du client */
 	.forge-form .ec-form {
 		--ec-form-gap: 1.25rem;
