@@ -86,6 +86,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<BoutonAppel />` | Bouton d'appel et WhatsApp flottants sur mobile (dans le Layout) | Informations |
 | `<BandeauCookies />` | Bandeau RGPD (dans le Layout) | — |
 | `<DerniersArticles nombre={3} categorie="…" />` | Les derniers articles du blog (ex. sur l'accueil) | Articles du blog |
+| `<Newsletter section="…" fond="accent" />` | Bloc d'inscription à la newsletter : icône ou image, titre, description, formulaire (prénom facultatif, e-mail, case d'accord) | Newsletter, Abonnés newsletter |
 | `<Etapes titre="…" parcours="principal" numeros />` | Suite d'étapes numérotées reliées par une ligne (« Comment se passe votre séance »), avec icône ou numéro | Étapes |
 | `<Agenda titre="…" nombre={3} />` | Les prochains événements (ex. sur l'accueil) ; disparaît s'il n'y en a aucun | Agenda |
 | `<Reseaux titre="…" limite={8} filtres />` | Carrousel des publications (vidéos, photos) avec filtres par réseau | Réseaux sociaux |
@@ -132,6 +133,25 @@ Dans le contenu d'un article, le client tape `/` pour insérer :
 - des **boutons** (bloc *Boutons*, ex. « Demander un devis ») : style du site (composant `BoutonsArticle.astro`).
 
 Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
+
+## Le module newsletter
+
+Le site s'occupe de **l'inscription** ; le client **écrit et envoie ses newsletters dans son outil** (Brevo, Resend…).
+
+1. Le visiteur remplit le bloc `<Newsletter />` (prénom facultatif, e-mail, case d'accord obligatoire) → fiche « En attente de confirmation » dans **admin › Abonnés newsletter**, et e-mail **« Confirmez votre inscription »**.
+2. Il clique sur le lien (`/newsletter/confirmation`) → « Inscrit », e-mail de bienvenue avec un lien de désinscription, et **envoi automatique vers l'outil du client** s'il est configuré.
+3. Désinscription : dans les newsletters, c'est l'outil qui gère son lien ; le lien de l'e-mail de bienvenue (`/newsletter/desinscription`) marque « Désinscrit » ici et dans l'outil.
+
+- **Contenu du bloc** : admin › Newsletter (titre, description, icône de la liste `/icones` ou image, texte du bouton, texte de la case d'accord, prénom demandé ou non). Le surtitre, le masquage et le fond se règlent comme toute section (`section="…"`).
+- **Export Excel** des abonnés : `/newsletter/abonnes.csv`, connecté à l'admin. Utile sans outil, ou pour changer d'outil.
+- **Outil du client** (fichier `.env`, voir `.env.example`) :
+  - `NEWSLETTER_OUTIL=brevo` + `BREVO_API_KEY` + `BREVO_LISTE` (numéro de la liste). Gratuit jusqu'à 300 e-mails/jour, interface en français : le plus simple pour un client qui écrit seul.
+  - `NEWSLETTER_OUTIL=resend` + `RESEND_API_KEY` (+ `RESEND_SEGMENT` facultatif). Gratuit jusqu'à 1 000 contacts.
+  - vide : les abonnés restent dans l'admin (export Excel).
+  - La colonne « Envoi vers l'outil » de chaque abonné dit si l'envoi a marché ; en cas d'erreur (clé fausse, outil en panne), l'ajouter à la main dans l'outil.
+- Les e-mails de confirmation partent par l'envoi d'e-mails du site (admin › Paramètres › E-mail, ou `EMAIL_SMTP_*` — par exemple le SMTP de Resend). En local, ils s'affichent dans le terminal.
+- **RGPD** : case d'accord obligatoire, double confirmation, lien vers la politique de confidentialité (à compléter avec la newsletter et l'outil utilisé).
+- Code : `src/modules/newsletter/data.ts` (étapes), `outils.ts` (Brevo, Resend ; pour en ajouter un, écrire une fonction sur le même modèle).
 
 ## Le module étapes
 
@@ -249,6 +269,7 @@ Le logo, lui, est une image : il ne change pas de couleur (prévoir une version 
 | **En-têtes de page** | Changer photo, titre, sous-titre, texte des boutons |
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
 | **Agenda / Inscriptions** | Ajouter un événement (ponctuel ou récurrent), ouvrir les inscriptions, voir et exporter les inscrits (sur la page de l'événement, connectée) |
+| **Newsletter / Abonnés newsletter** | Modifier le bloc (titre, description, icône ou image, texte du bouton, prénom demandé ou non) ; voir les abonnés et leur statut |
 | **Étapes** | Ajouter, modifier, réordonner les étapes : titre, petite description, icône (ou rien = le numéro) |
 | **Services** | Ajouter, modifier, supprimer un service : **icône** (liste visible sur la page `/icones` du site, ou sa propre image), titre, petite description, **prix** et **durée** (laisser vide = non affiché), **catégorie** (crée des onglets, ex. Pour elle / Pour lui), image, ordre |
 | **Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
