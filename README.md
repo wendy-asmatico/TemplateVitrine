@@ -380,6 +380,40 @@ Conseil : créez le compte du client avec le rôle **Éditeur**, pas Administrat
 5. Saisir le contenu réel du client dans l'admin, ou dans les `seed.json` avant `forge init`.
 6. Déployer (voir plus bas).
 
+### Retirer un module : les commandes
+
+Les modules se retirent dans le dépôt **du client** : le template d'origine garde tout. Plusieurs modules d'un coup : `pnpm forge remove blog galerie newsletter`. Toujours finir par `pnpm forge init` (repart d'une base propre, à faire avant de saisir le contenu réel du client).
+
+| Module | Commande | Ce qui disparaît du site | Ce qui disparaît de l'admin |
+|---|---|---|---|
+| Multilingue | `pnpm forge remove multilingue` | Adresses `/en/…`, sélecteur FR / EN, version anglaise | Traductions (le site redevient 100 % français) |
+| Sections | `pnpm forge remove sections` | En-têtes de page, services, chiffres clés, avis, FAQ, équipe | En-têtes de page, Services, Chiffres clés, Témoignages, Questions fréquentes, Équipe |
+| Étapes | `pnpm forge remove etapes` | Blocs « étape par étape » | Étapes |
+| Galerie | `pnpm forge remove galerie` | Galerie photos | Galerie photos |
+| Partenaires | `pnpm forge remove partenaires` | Logos des partenaires | Partenaires |
+| Contact | `pnpm forge remove contact` | Formulaire de contact, carte Google Maps, itinéraire | Formulaire « Contact » |
+| Devis | `pnpm forge remove devis` | Page `/devis` et formulaire de devis | Formulaire « Demande de devis » |
+| Blog | `pnpm forge remove blog` | Pages `/blog`, « Nos derniers articles », flux RSS | Articles du blog, catégories, étiquettes |
+| Apparence | `pnpm forge remove apparence` | Couleurs choisies par le client (le design de `global.css` reste) | Apparence du site |
+| Réseaux sociaux | `pnpm forge remove reseaux` | Carrousel des publications | Réseaux sociaux |
+| Agenda | `pnpm forge remove agenda` | Pages `/agenda`, « Prochains rendez-vous », inscriptions | Agenda, Inscriptions |
+| Newsletter | `pnpm forge remove newsletter` | Bloc d'inscription, page de désinscription | Newsletter, Abonnés newsletter |
+| Offre à durée limitée | `pnpm forge remove bandeau` | Compte à rebours et bandeau en haut des pages | Offre à durée limitée |
+| Cookies | `pnpm forge remove cookies` | Bandeau cookies, lien « Gérer les cookies » | — |
+
+- **Impossible à retirer** : `core` (header, footer, textes, sections des pages) et `infos` (coordonnées, horaires, mentions légales). La commande refuse.
+- **Cookies** : à garder dès que le site affiche une carte Google Maps, des vidéos (YouTube, TikTok…) ou une mesure d'audience. Sans bandeau, le visiteur peut encore accepter une carte ou une vidéo avec son bouton, mais il ne peut plus revenir sur son choix, ce que le RGPD demande.
+- **Formulaires** : le plugin Forms (admin › Forms / Submissions) disparaît tout seul quand ni `contact` ni `devis` ne sont gardés.
+- Les liens du menu, les blocs posés dans les pages (`<Agenda />` sur l'accueil…) et les adresses du plan du site sont retirés automatiquement.
+- Voir les modules présents : `pnpm forge list`.
+
+**Exemple : un client qui veut seulement les inscriptions à ses événements**
+```bash
+pnpm forge remove multilingue sections etapes galerie partenaires devis blog reseaux newsletter bandeau
+pnpm forge init
+```
+Il garde : header, footer, coordonnées, mentions légales, agenda avec inscriptions, contact, cookies, couleurs.
+
 ### Ajouter une nouvelle page
 
 Créer `src/pages/nom-de-la-page.astro`, puis l'ajouter au menu dans l'admin (Menus). Pour un en-tête modifiable par le client, créer une fiche dans « En-têtes de page » avec l'identifiant `nom-de-la-page`, puis utiliser `<Hero page="nom-de-la-page" />`.
