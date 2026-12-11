@@ -73,6 +73,24 @@ export interface Equipe {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Etape {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  description?: string;
+  icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile";
+  icone_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  parcours?: string;
+  ordre?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Evenement {
   id: string;
   slug: string | null;
@@ -307,6 +325,7 @@ declare module "emdash" {
     articles: Article;
     chiffres: Chiffre;
     equipe: Equipe;
+    etapes: Etape;
     evenements: Evenement;
     faq: Faq;
     heros: Hero;

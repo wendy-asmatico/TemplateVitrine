@@ -81,6 +81,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<BoutonAppel />` | Bouton d'appel et WhatsApp flottants sur mobile (dans le Layout) | Informations |
 | `<BandeauCookies />` | Bandeau RGPD (dans le Layout) | — |
 | `<DerniersArticles nombre={3} categorie="…" />` | Les derniers articles du blog (ex. sur l'accueil) | Articles du blog |
+| `<Etapes titre="…" parcours="principal" numeros />` | Suite d'étapes numérotées reliées par une ligne (« Comment se passe votre séance »), avec icône ou numéro | Étapes |
 | `<Agenda titre="…" nombre={3} />` | Les prochains événements (ex. sur l'accueil) ; disparaît s'il n'y en a aucun | Agenda |
 | `<Reseaux titre="…" limite={8} filtres />` | Carrousel des publications (vidéos, photos) avec filtres par réseau | Réseaux sociaux |
 | `<Header />`, `<Footer />` | En-tête (menu, logo, téléphone), pied de page (coordonnées, horaires, réseaux) | Informations (logo), Menus, Réglages (nom du site) |
@@ -126,6 +127,14 @@ Dans le contenu d'un article, le client tape `/` pour insérer :
 - des **boutons** (bloc *Boutons*, ex. « Demander un devis ») : style du site (composant `BoutonsArticle.astro`).
 
 Les articles sont ajoutés automatiquement au `sitemap.xml` (via `src/modules/blog/sitemap.ts`) et le lien « Blog » au menu principal.
+
+## Le module étapes
+
+Rubrique **Étapes** de l'admin : une fiche par étape (titre, petite description, icône, ordre). Composant `<Etapes />` : pastilles avec l'icône (ou le numéro si « Aucune »), « Étape 1, 2… », titre et texte ; une ligne pointillée relie les étapes en grand écran ; en dessous, elles s'empilent.
+
+- `numeros={false}` enlève les « Étape 1, 2… » au-dessus des titres.
+- **Plusieurs suites d'étapes** sur un site (ex. une séance et une formation) : dans l'admin, mettre un autre mot dans « Parcours » (ex. `formation`) pour ces étapes, puis `<Etapes parcours="formation" />`. Par défaut tout est dans `principal`.
+- Design : `src/components/Etapes.astro`.
 
 ## Icônes
 
@@ -193,6 +202,7 @@ Le logo, lui, est une image : il ne change pas de couleur (prévoir une version 
 | **Informations de l'entreprise** | Changer nom, **logo, favicon**, adresse (la carte et l'itinéraire suivent), téléphone (le bouton d'appel suit), e-mail, WhatsApp, horaires, réseaux sociaux (ajouter, retirer, changer un lien), informations légales (reprises dans les mentions légales) |
 | **En-têtes de page** | Changer photo, titre, sous-titre, texte des boutons |
 | **Textes de page** | Changer titres, textes, photos des blocs de présentation |
+| **Étapes** | Ajouter, modifier, réordonner les étapes : titre, petite description, icône (ou rien = le numéro) |
 | **Services** | Ajouter, modifier, supprimer un service : **icône** (liste visible sur la page `/icones` du site, ou sa propre image), titre, petite description, **prix** et **durée** (laisser vide = non affiché), image, ordre |
 | **Témoignages, Questions fréquentes, Équipe, Galerie photos, Partenaires, Chiffres clés** | Ajouter, modifier, supprimer ; l'ordre se règle avec le champ « Ordre d'affichage » |
 | **Apparence du site** | Choisir les couleurs principale, secondaire, foncée, de fond et des cartes ; revenir au design d'origine |
