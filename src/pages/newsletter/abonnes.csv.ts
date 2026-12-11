@@ -9,8 +9,8 @@ export const GET: APIRoute = async ({ locals }) => {
 	if (!user || (user.role ?? 0) < 40) return new Response("Connectez-vous à l'administration pour exporter les abonnés.", { status: 403 });
 	const cellule = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
 	const lignes = [
-		["E-mail", "Prénom", "Statut", "Inscrit le", "Page", "Envoi vers l'outil"],
-		...(await getAbonnes()).map((a) => [a.email, a.prenom, a.statut, a.creeLe ? a.creeLe.toLocaleString("fr-FR", { timeZone: "Europe/Paris" }) : "", a.source, a.synchro]),
+		["E-mail", "Statut", "Inscrit le", "Page", "Envoi vers l'outil"],
+		...(await getAbonnes()).map((a) => [a.email, a.statut, a.creeLe ? a.creeLe.toLocaleString("fr-FR", { timeZone: "Europe/Paris" }) : "", a.source, a.synchro]),
 	];
 	return new Response("﻿" + lignes.map((l) => l.map(cellule).join(";")).join("\r\n"), {
 		headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="abonnes-newsletter.csv"', "Cache-Control": "private, no-store" },

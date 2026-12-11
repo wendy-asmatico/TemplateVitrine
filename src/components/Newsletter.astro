@@ -4,7 +4,7 @@
  * Contenu : admin › Newsletter (bloc) ; abonnés : admin › Abonnés newsletter.
  *   <Newsletter section="accueil-newsletter" />
  *   <Newsletter fond="accent" />
- * Double confirmation par e-mail ; envoi vers Brevo / Resend réglé dans .env (voir outils.ts).
+ * Inscription immédiate ; envoi vers Brevo / Resend réglé dans .env (voir outils.ts).
  * Fonctionne sans JavaScript (on revient sur la page avec un message).
  */
 import { Image } from "emdash/ui";
@@ -19,7 +19,7 @@ const titre = r.titre ?? bloc.titre;
 const description = r.intro ?? bloc.description;
 const retour = Astro.url.searchParams.get("newsletter");
 const MESSAGES: Record<string, { texte: string; ok: boolean }> = {
-	verifiez: { texte: "Presque fini ! Nous venons de vous envoyer un e-mail : cliquez sur le lien qu'il contient pour confirmer votre inscription.", ok: true },
+	ok: { texte: "Merci, vous êtes inscrit·e à la newsletter !", ok: true },
 	deja: { texte: "Cette adresse est déjà inscrite. Merci de votre fidélité !", ok: true },
 	"erreur-champs": { texte: "Merci de vérifier votre adresse e-mail et de cocher la case d'accord.", ok: false },
 	erreur: { texte: "L'inscription n'a pas pu être enregistrée. Réessayez dans un instant.", ok: false },
@@ -54,12 +54,6 @@ const avecVisuel = bloc.image || (bloc.icone && bloc.icone !== "Aucune");
 			)}
 			<form method="post" action="/newsletter/inscription" class="grid gap-4">
 				<input type="hidden" name="retour" value={`${Astro.url.pathname}#${id}`} />
-				{bloc.demanderPrenom && (
-					<label class="grid gap-1.5">
-						<span class="font-semibold">Prénom <span class="font-normal text-attenue">(facultatif)</span></span>
-						<input name="prenom" maxlength="60" autocomplete="given-name" class="rounded-carte border border-bordure bg-transparent px-4 py-3" />
-					</label>
-				)}
 				<label class="grid gap-1.5">
 					<span class="font-semibold">E-mail</span>
 					<input name="email" type="email" required maxlength="200" autocomplete="email" class="rounded-carte border border-bordure bg-transparent px-4 py-3" />

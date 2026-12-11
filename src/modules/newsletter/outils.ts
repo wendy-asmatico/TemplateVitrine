@@ -5,7 +5,7 @@
  *   NEWSLETTER_OUTIL=resend   + RESEND_API_KEY=… (+ RESEND_SEGMENT=…    facultatif)
  *   (vide)                    → les abonnés restent seulement dans l'admin (export Excel)
  *
- * Le site gère lui-même la double confirmation : l'outil ne reçoit que des abonnés confirmés.
+ * Chaque inscription est envoyée à l'outil dès que le visiteur valide le formulaire.
  * Pour ajouter un outil : écrire une fonction comme `brevo` ci-dessous et l'ajouter à OUTILS.
  */
 const env = (nom: string): string => {
@@ -13,7 +13,7 @@ const env = (nom: string): string => {
 	return typeof v === "string" ? v.trim() : "";
 };
 
-type Abonne = { email: string; prenom: string };
+type Abonne = { email: string };
 type Outil = { nom: string; inscrire: (a: Abonne) => Promise<void>; desinscrire: (a: Abonne) => Promise<void> };
 
 async function appel(url: string, init: RequestInit, outil: string) {
@@ -23,7 +23,7 @@ async function appel(url: string, init: RequestInit, outil: string) {
 
 const brevo: Outil = {
 	nom: "Brevo",
-	async inscrire({ email, prenom }) {
+	async inscrire({ email }) {
 		const liste = Number(env("BREVO_LISTE"));
 		await appel(
 			"https://api.brevo.com/v3/contacts",
@@ -34,7 +34,6 @@ const brevo: Outil = {
 					email,
 					updateEnabled: true,
 					emailBlacklisted: false,
-					...(prenom ? { attributes: { PRENOM: prenom, FIRSTNAME: prenom } } : {}),
 					...(liste ? { listIds: [liste] } : {}),
 				}),
 			},
@@ -56,14 +55,14 @@ const brevo: Outil = {
 
 const resend: Outil = {
 	nom: "Resend",
-	async inscrire({ email, prenom }) {
+	async inscrire({ email }) {
 		const segment = env("RESEND_SEGMENT");
 		await appel(
 			"https://api.resend.com/contacts",
 			{
 				method: "POST",
 				headers: { authorization: `Bearer ${env("RESEND_API_KEY")}`, "content-type": "application/json" },
-				body: JSON.stringify({ email, unsubscribed: false, ...(prenom ? { first_name: prenom } : {}), ...(segment ? { segments: [{ id: segment }] } : {}) }),
+				body: JSON.stringify({ email, unsubscribed: false, ...(segment ? { segments: [{ id: segment }] } : {}) }),
 			},
 			"Resend",
 		);

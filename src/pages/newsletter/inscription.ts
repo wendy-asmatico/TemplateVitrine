@@ -12,13 +12,12 @@ export const POST: APIRoute = async ({ request, locals, redirect, url }) => {
 	const [chemin, ancre = "newsletter"] = (brut.startsWith("/") && !brut.startsWith("//") ? brut : "/").split("#");
 	const retour = (etat: string) => redirect(`${chemin}?newsletter=${etat}#${ancre}`, 303);
 
-	if (String(f.get("site_web") ?? "").trim()) return retour("verifiez"); // robot
+	if (String(f.get("site_web") ?? "").trim()) return retour("ok"); // robot
 	const email = String(f.get("email") ?? "").trim().toLowerCase().slice(0, 200);
-	const prenom = String(f.get("prenom") ?? "").trim().slice(0, 60);
 	if (!EMAIL.test(email) || f.get("accord") !== "oui") return retour("erreur-champs");
 
 	try {
-		return retour(await abonner(locals as any, { email, prenom, source: chemin }, url.origin));
+		return retour(await abonner(locals as any, { email, source: chemin }, url.origin));
 	} catch (err) {
 		console.error("[newsletter] erreur d'inscription :", err);
 		return retour("erreur");
