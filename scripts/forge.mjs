@@ -84,6 +84,10 @@ function ajouterTraductions(seed, modules, codes) {
 	}
 	for (const menu of seed.menus.filter((m) => (m.locale ?? defaut) === defaut)) menu.id ??= `menu:${menu.name}`;
 
+	// Dans l'admin, les champs communs le disent (les modifier dans une langue les change partout)
+	for (const c of seed.collections)
+		for (const f of c.fields ?? []) if (f.translatable === false && f.label && !f.label.includes("toutes les langues")) f.label += " · commun à toutes les langues";
+	const communs = (col) => new Set((seed.collections.find((c) => c.slug === col)?.fields ?? []).filter((f) => f.translatable === false).map((f) => f.slug));
 	for (const code of autres) {
 		const libellesMenus = {};
 		const taxos = {};
@@ -101,7 +105,8 @@ function ajouterTraductions(seed, modules, codes) {
 						slug: t.slug ?? fr.slug,
 						locale: code,
 						translationOf: id,
-						data: { ...structuredClone(fr.data), ...(t.data ?? {}) },
+						// Champs communs (translatable: false) : toujours la valeur française
+						data: { ...structuredClone(fr.data), ...Object.fromEntries(Object.entries(t.data ?? {}).filter(([k]) => !communs(col).has(k))) },
 					});
 				}
 			}

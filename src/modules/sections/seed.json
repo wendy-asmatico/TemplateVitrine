@@ -34,7 +34,8 @@
 				{
 					"slug": "image",
 					"label": "Image de fond",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "bouton_label",
@@ -47,7 +48,8 @@
 					"type": "string",
 					"validation": {
 						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
-					}
+					},
+					"translatable": false
 				},
 				{
 					"slug": "bouton2_label",
@@ -60,7 +62,8 @@
 					"type": "string",
 					"validation": {
 						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
-					}
+					},
+					"translatable": false
 				}
 			]
 		},
@@ -92,14 +95,53 @@
 					"type": "string"
 				},
 				{
-					"slug": "prix",
-					"label": "Prix (ex. « 60 € », « À partir de 45 € », « Sur devis ») — vide = non affiché",
-					"type": "string"
+					"slug": "prix_type",
+					"label": "Prix affiché",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Pas de prix affiché",
+							"Prix fixe",
+							"À partir de",
+							"Sur devis"
+						]
+					},
+					"defaultValue": "Pas de prix affiché",
+					"translatable": false
 				},
 				{
-					"slug": "duree",
-					"label": "Durée (ex. « 1 h », « 45 min », « 1 h 30 ») — vide = non affichée",
-					"type": "string"
+					"slug": "prix_montant",
+					"label": "Montant en euros (ex. 1500 ou 49,90) — s'affiche « 1 500 € » en français, « €1,500 » en anglais",
+					"type": "number",
+					"translatable": false
+				},
+				{
+					"slug": "duree_valeur",
+					"label": "Durée (ex. 45, ou 1,5 pour 1 h 30) — vide = non affichée",
+					"type": "number",
+					"translatable": false
+				},
+				{
+					"slug": "duree_max",
+					"label": "Durée maximum (facultatif, pour « 4 à 6 semaines »)",
+					"type": "number",
+					"translatable": false
+				},
+				{
+					"slug": "duree_unite",
+					"label": "Unité de la durée",
+					"type": "select",
+					"validation": {
+						"options": [
+							"minutes",
+							"heures",
+							"jours",
+							"semaines",
+							"mois"
+						]
+					},
+					"defaultValue": "heures",
+					"translatable": false
 				},
 				{
 					"slug": "icone",
@@ -176,27 +218,32 @@
 							"Étoile"
 						]
 					},
-					"defaultValue": "Aucune"
+					"defaultValue": "Aucune",
+					"translatable": false
 				},
 				{
 					"slug": "icone_image",
 					"label": "Icône personnalisée (facultatif — remplace celle de la liste ; SVG ou PNG transparent, carré)",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "image",
 					"label": "Image (facultatif)",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "accueil",
 					"label": "Afficher sur la page d'accueil",
-					"type": "boolean"
+					"type": "boolean",
+					"translatable": false
 				},
 				{
 					"slug": "ordre",
 					"label": "Ordre d'affichage (petit nombre = en premier)",
-					"type": "integer"
+					"type": "integer",
+					"translatable": false
 				}
 			]
 		},
@@ -219,7 +266,8 @@
 					"slug": "valeur",
 					"label": "Valeur (ex. 400)",
 					"type": "string",
-					"required": true
+					"required": true,
+					"translatable": false
 				},
 				{
 					"slug": "suffixe",
@@ -229,7 +277,8 @@
 				{
 					"slug": "ordre",
 					"label": "Ordre d'affichage (petit nombre = en premier)",
-					"type": "integer"
+					"type": "integer",
+					"translatable": false
 				}
 			]
 		},
@@ -246,7 +295,8 @@
 					"slug": "title",
 					"label": "Auteur",
 					"type": "string",
-					"required": true
+					"required": true,
+					"translatable": false
 				},
 				{
 					"slug": "citation",
@@ -271,17 +321,20 @@
 							"4",
 							"5"
 						]
-					}
+					},
+					"translatable": false
 				},
 				{
 					"slug": "photo",
 					"label": "Photo (facultatif)",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "ordre",
 					"label": "Ordre d'affichage (petit nombre = en premier)",
-					"type": "integer"
+					"type": "integer",
+					"translatable": false
 				}
 			]
 		},
@@ -311,12 +364,14 @@
 				{
 					"slug": "rubrique",
 					"label": "Rubrique (ex. general, services — laisser « general » par défaut)",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "ordre",
 					"label": "Ordre d'affichage (petit nombre = en premier)",
-					"type": "integer"
+					"type": "integer",
+					"translatable": false
 				}
 			]
 		},
@@ -333,7 +388,8 @@
 					"slug": "title",
 					"label": "Nom",
 					"type": "string",
-					"required": true
+					"required": true,
+					"translatable": false
 				},
 				{
 					"slug": "role",
@@ -343,7 +399,8 @@
 				{
 					"slug": "photo",
 					"label": "Photo",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "bio",
@@ -353,7 +410,8 @@
 				{
 					"slug": "ordre",
 					"label": "Ordre d'affichage (petit nombre = en premier)",
-					"type": "integer"
+					"type": "integer",
+					"translatable": false
 				}
 			]
 		}
@@ -415,9 +473,12 @@
 					"description": "Dressings, placards, bibliothèques et rangements sur mesure.",
 					"accueil": true,
 					"ordre": 1,
-					"prix": "À partir de 1 500 €",
-					"duree": "4 à 6 semaines",
-					"icone": "Canapé"
+					"icone": "Canapé",
+					"prix_type": "À partir de",
+					"prix_montant": 1500,
+					"duree_valeur": 4,
+					"duree_max": 6,
+					"duree_unite": "semaines"
 				}
 			},
 			{
@@ -429,9 +490,8 @@
 					"description": "Conception et fabrication de cuisines en bois massif ou plaqué.",
 					"accueil": true,
 					"ordre": 2,
-					"prix": "Sur devis",
-					"duree": "",
-					"icone": "Couverts"
+					"icone": "Couverts",
+					"prix_type": "Sur devis"
 				}
 			},
 			{
@@ -443,9 +503,12 @@
 					"description": "Escaliers droits, quart tournant ou suspendus, adaptés à votre espace.",
 					"accueil": true,
 					"ordre": 3,
-					"prix": "À partir de 3 000 €",
-					"duree": "2 à 3 semaines",
-					"icone": "Maison"
+					"icone": "Maison",
+					"prix_type": "À partir de",
+					"prix_montant": 3000,
+					"duree_valeur": 2,
+					"duree_max": 3,
+					"duree_unite": "semaines"
 				}
 			},
 			{
@@ -457,8 +520,6 @@
 					"description": "Menuiseries intérieures et extérieures en bois.",
 					"accueil": false,
 					"ordre": 4,
-					"prix": "",
-					"duree": "",
 					"icone": "Porte"
 				}
 			},
@@ -471,8 +532,6 @@
 					"description": "Comptoirs, présentoirs, mobilier de boutique.",
 					"accueil": false,
 					"ordre": 5,
-					"prix": "",
-					"duree": "",
 					"icone": "Boutique"
 				}
 			},
@@ -485,8 +544,6 @@
 					"description": "Remise en état de meubles anciens.",
 					"accueil": false,
 					"ordre": 6,
-					"prix": "",
-					"duree": "",
 					"icone": "Pinceau"
 				}
 			}

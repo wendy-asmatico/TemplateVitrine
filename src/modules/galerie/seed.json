@@ -19,17 +19,20 @@
 					"slug": "image",
 					"label": "Photo",
 					"type": "image",
-					"required": true
+					"required": true,
+					"translatable": false
 				},
 				{
 					"slug": "album",
 					"label": "Album (ex. realisations — laisser vide pour l'album principal)",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "ordre",
 					"label": "Ordre d'affichage (petit nombre = en premier)",
-					"type": "integer"
+					"type": "integer",
+					"translatable": false
 				}
 			]
 		}

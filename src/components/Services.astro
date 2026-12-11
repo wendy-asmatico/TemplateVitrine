@@ -22,6 +22,7 @@ import Button from "./ui/Button.astro";
 import Icon from "./ui/Icon.astro";
 import IconeChoisie from "./ui/IconeChoisie.astro";
 import Onglets from "./ui/Onglets.astro";
+import { dureeTexte, prixTexte } from "../lib/format";
 interface Props { titre?: string; intro?: string; accueil?: boolean; prix?: boolean; duree?: boolean; onglets?: boolean; tous?: string | false; lienTout?: string; fond?: string; id?: string; section?: string }
 const { titre, intro, accueil, prix: avecPrix = true, duree: avecDuree = true, onglets: avecOnglets = true, tous = false, lienTout, fond, id, section } = Astro.props;
 const services = await getServices({ accueil });
@@ -48,12 +49,12 @@ const categories = avecOnglets ? [...new Set(services.map(categorie).filter(Bool
 							)}
 							<h3 class="text-xl">{s.title}</h3>
 							{toParagraphs(s.description).map((p) => <p class="mt-3 text-attenue">{p}</p>)}
-							{((avecPrix && s.prix?.trim()) || (avecDuree && s.duree?.trim())) && (
+							{((avecPrix && prixTexte(s.prix_type, s.prix_montant)) || (avecDuree && dureeTexte(s.duree_valeur, s.duree_max, s.duree_unite))) && (
 								<div class="mt-auto pt-6"><p class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-bordure pt-4">
-									{avecDuree && s.duree?.trim() ? (
-										<span class="flex items-center gap-1.5 text-sm text-attenue"><Icon name="clock" class="size-4" /><span class="sr-only">{t("Durée :")}</span>{s.duree}</span>
+									{avecDuree && dureeTexte(s.duree_valeur, s.duree_max, s.duree_unite) ? (
+										<span class="flex items-center gap-1.5 text-sm text-attenue"><Icon name="clock" class="size-4" /><span class="sr-only">{t("Durée :")}</span>{dureeTexte(s.duree_valeur, s.duree_max, s.duree_unite)}</span>
 									) : <span />}
-									{avecPrix && s.prix?.trim() && <span class="font-semibold text-primaire"><span class="sr-only">{t("Prix :")}</span>{s.prix}</span>}
+									{avecPrix && prixTexte(s.prix_type, s.prix_montant) && <span class="font-semibold text-primaire"><span class="sr-only">{t("Prix :")}</span>{prixTexte(s.prix_type, s.prix_montant)}</span>}
 								</p></div>
 							)}
 						</div>

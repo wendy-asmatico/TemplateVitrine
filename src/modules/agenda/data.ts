@@ -13,6 +13,7 @@
  */
 import { getCollectionTraduite, getEntreeTraduite } from "../../lib/contenus";
 import { estDefaut, lien, locale, t } from "../../lib/langue";
+import { prixNombre, prixTexte } from "../../lib/format";
 import { getInfos } from "../infos/data";
 import { FUSEAU, calculerOccurrences, cleDuJour, lireDatesExclues, recurrenceTexte, type Occurrence } from "./recurrence";
 
@@ -34,7 +35,10 @@ export type Evenement = {
 	lieu: string;
 	adresse: string;
 	enLigne: boolean;
+	/** Prix affiché, dans la langue de la page (« Gratuit », « 25 € »…), vide si aucun */
 	prix: string;
+	/** Prix pour Google : 0 = gratuit, null = non renseigné */
+	prixNombre: number | null;
 	inscription: string;
 	complet: boolean;
 	annule: boolean;
@@ -90,7 +94,8 @@ function versEvenement(entry: { id: string; data: Data }, maintenant = Date.now(
 		lieu: str(d.lieu),
 		adresse: str(d.adresse),
 		enLigne: !!d.en_ligne,
-		prix: str(d.prix),
+		prix: prixTexte(d.prix_type, d.prix_montant),
+		prixNombre: prixNombre(d.prix_type, d.prix_montant),
 		inscription: str(d.lien_inscription),
 		complet: !!d.complet,
 		annule: !!d.annule,

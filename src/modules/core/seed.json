@@ -42,7 +42,8 @@
 				{
 					"slug": "image",
 					"label": "Image",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "bouton_label",
@@ -55,7 +56,8 @@
 					"type": "string",
 					"validation": {
 						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
-					}
+					},
+					"translatable": false
 				},
 				{
 					"slug": "bouton2_label",
@@ -68,7 +70,8 @@
 					"type": "string",
 					"validation": {
 						"pattern": "^(?:$|(?:https?://|mailto:|tel:|/(?!/)|#).+)$"
-					}
+					},
+					"translatable": false
 				}
 			]
 		},
@@ -90,7 +93,8 @@
 					"slug": "afficher",
 					"label": "Afficher cette section sur le site",
 					"type": "boolean",
-					"defaultValue": true
+					"defaultValue": true,
+					"translatable": false
 				},
 				{
 					"slug": "surtitre",
@@ -117,7 +121,8 @@
 							"Couleur libre (ci-dessous)"
 						]
 					},
-					"defaultValue": "Couleur prévue par le design"
+					"defaultValue": "Couleur prévue par le design",
+					"translatable": false
 				},
 				{
 					"slug": "couleur_fond",
@@ -127,7 +132,8 @@
 					"validation": {
 						"pattern": "^#[0-9a-fA-F]{6}$"
 					},
-					"defaultValue": "#ffffff"
+					"defaultValue": "#ffffff",
+					"translatable": false
 				}
 			]
 		}

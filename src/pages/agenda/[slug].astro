@@ -45,7 +45,6 @@ const inscriptionOuverte = !e.inscriptionSite && e.inscription && !e.passe && !e
 const etat = e.annule ? t("Cet événement est annulé.") : e.passe ? t("Cet événement est terminé.") : e.complet ? t("Cet événement est complet.") : null;
 
 // Données structurées schema.org/Event (affichage enrichi dans Google)
-const prixNombre = /gratuit/i.test(e.prix) ? 0 : Number.parseFloat(e.prix.replace(",", ".").replace(/[^\d.]/g, ""));
 const datesLd = (e.prochaines.length ? e.prochaines : [{ debut: e.debut, fin: e.fin }]).slice(0, 10);
 const jsonLd = datesLd.map((o) => ({
 	"@context": "https://schema.org",
@@ -61,11 +60,11 @@ const jsonLd = datesLd.map((o) => ({
 		? { "@type": "VirtualLocation", url: e.inscription || new URL(e.url, Astro.url.origin).href }
 		: { "@type": "Place", name: lieu || adresse, ...(adresse ? { address: adresse } : {}) },
 	organizer: { "@type": "Organization", name: infos.nomCommercial || "", url: Astro.url.origin },
-	...(e.prix && !Number.isNaN(prixNombre)
+	...(e.prixNombre !== null
 		? {
 				offers: {
 					"@type": "Offer",
-					price: prixNombre,
+					price: e.prixNombre,
 					priceCurrency: "EUR",
 					availability: e.complet ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
 					url: e.inscription || new URL(e.url, Astro.url.origin).href,

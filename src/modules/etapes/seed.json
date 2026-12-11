@@ -97,23 +97,27 @@
 							"Étoile"
 						]
 					},
-					"defaultValue": "Aucune"
+					"defaultValue": "Aucune",
+					"translatable": false
 				},
 				{
 					"slug": "icone_image",
 					"label": "Icône personnalisée (facultatif — remplace celle de la liste)",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "parcours",
 					"label": "Parcours (laisser « principal » — à changer seulement si le site a plusieurs suites d'étapes)",
 					"type": "string",
-					"defaultValue": "principal"
+					"defaultValue": "principal",
+					"translatable": false
 				},
 				{
 					"slug": "ordre",
 					"label": "Ordre (1 = première étape)",
-					"type": "integer"
+					"type": "integer",
+					"translatable": false
 				}
 			]
 		}

@@ -94,12 +94,14 @@
 							"Étoile"
 						]
 					},
-					"defaultValue": "Aucune"
+					"defaultValue": "Aucune",
+					"translatable": false
 				},
 				{
 					"slug": "image",
 					"label": "Image (facultatif — remplace l'icône)",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "texte_bouton",
@@ -117,7 +119,8 @@
 					"slug": "email_bienvenue",
 					"label": "Envoyer un e-mail de bienvenue (avec lien de désinscription)",
 					"type": "boolean",
-					"defaultValue": true
+					"defaultValue": true,
+					"translatable": false
 				}
 			]
 		},

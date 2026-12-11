@@ -3,25 +3,21 @@
 		"partenaires": {
 			"partenaire-1": {
 				"data": {
-					"title": "Partner 1",
 					"description": "Short presentation of the partner."
 				}
 			},
 			"partenaire-2": {
 				"data": {
-					"title": "Partner 2",
 					"description": "Short presentation of the partner."
 				}
 			},
 			"partenaire-3": {
 				"data": {
-					"title": "Partner 3",
 					"description": "Short presentation of the partner."
 				}
 			},
 			"partenaire-4": {
 				"data": {
-					"title": "Partner 4",
 					"description": "Short presentation of the partner."
 				}
 			}

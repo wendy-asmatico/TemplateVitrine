@@ -44,12 +44,21 @@ export async function getEntreeTraduite(collection: string, slug: string, option
 			if (autre.entry) res = autre;
 		}
 	}
+	// Traduction dont la fiche française n'est plus publiée : page masquée, comme en français
+	if (MULTILINGUE && res.entry && (res.entry.data?.locale ?? res.entry.locale) !== LANGUE_DEFAUT && estTraduction(res.entry)) {
+		const { translations } = await getTranslations(collection, String(res.entry.data?.id ?? res.entry.id));
+		const source = translations.find((x) => x.locale === LANGUE_DEFAUT);
+		if (source && source.status !== "published") res = { ...res, entry: null };
+	}
 	if (res.entry) {
 		slugSeul(res.entry);
 		res.entry.slugDefaut = await slugDefaut(collection, res.entry);
 	}
 	return res as Awaited<ReturnType<typeof getEmDashEntry>> & { entry: (Awaited<ReturnType<typeof getEmDashEntry>>["entry"] & { slugDefaut: string }) | null };
 }
+
+/** Fiche traduite depuis une autre fiche (et non créée directement dans sa langue) */
+const estTraduction = (e: any) => !!e.data?.translationGroup && String(e.data.translationGroup) !== String(e.data.id ?? "");
 
 async function slugDefaut(collection: string, entry: any): Promise<string> {
 	const locale = entry.data?.locale ?? entry.locale;
@@ -81,8 +90,12 @@ export async function getCollectionTraduite(collection: string, filtre: Record<s
 		tr.slugDefaut = e.id;
 		return tr;
 	});
-	// Fiches créées seulement dans cette langue
-	for (const e of traduites.entries as any[]) if (!utilisees.has(groupe(e))) entries.push(Object.assign(e, { slugDefaut: e.id }));
+	// Fiches créées directement dans cette langue (sans version française). Une traduction dont la
+	// fiche française a été supprimée ou dépubliée n'est plus affichée, comme en français.
+	for (const e of traduites.entries as any[]) {
+		if (utilisees.has(groupe(e)) || estTraduction(e)) continue;
+		entries.push(Object.assign(e, { slugDefaut: e.id }));
+	}
 	return { ...base, entries };
 }
 

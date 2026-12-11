@@ -72,7 +72,7 @@ Les **titres de section** (« Ce que nous faisons », « Nos réalisations »…
 | `<Texte texte="a-propos-histoire" />` | Texte mis en forme | Textes de page |
 | `<TexteImage texte="accueil-atelier" imageAGauche />` | Texte + image | Textes de page |
 | `<AppelAction texte="appel-devis" />` | Bandeau avec boutons | Textes de page |
-| `<Services titre="…" accueil prix={false} duree={false} />` | Cartes de services : icône, titre, petite description, durée et prix (facultatifs). `accueil` = seulement ceux cochés pour l'accueil ; `prix={false}` / `duree={false}` = ne jamais les afficher sur cette page ; onglets automatiques par **catégorie** (`onglets={false}` pour les couper, `tous="Tous"` pour un onglet qui montre tout) | Services |
+| `<Services titre="…" accueil prix={false} duree={false} />` | Cartes de services : icône, titre, petite description, durée et prix (facultatifs, saisis en nombres : « À partir de » + 1500, durée 4 à 6 semaines). `accueil` = seulement ceux cochés pour l'accueil ; `prix={false}` / `duree={false}` = ne jamais les afficher sur cette page ; onglets automatiques par **catégorie** (`onglets={false}` pour les couper, `tous="Tous"` pour un onglet qui montre tout) | Services |
 | `<Chiffres />` | Chiffres clés | Chiffres clés |
 | `<Temoignages titre="…" />` | Avis clients avec étoiles | Témoignages |
 | `<Faq titre="…" rubrique="services" />` | Questions dépliables + données pour Google | Questions fréquentes |
@@ -221,7 +221,7 @@ Sur l'accueil et la page contact, le site envoie à Google, de façon invisible,
 
 ## Le module agenda (événements)
 
-Rubrique **Agenda** de l'admin : une fiche par événement — nom, début et fin (date + heure), « toute la journée », **récurrence**, résumé, image, lieu et adresse (vides = à l'adresse de l'entreprise), en ligne, prix, **inscription sur le site** et nombre de places, lien d'inscription externe, complet, annulé, description.
+Rubrique **Agenda** de l'admin : une fiche par événement — nom, début et fin (date + heure), « toute la journée », **récurrence**, résumé, image, lieu et adresse (vides = à l'adresse de l'entreprise), en ligne, prix (Gratuit, Prix fixe, À partir de + montant), **inscription sur le site** et nombre de places, lien d'inscription externe, complet, annulé, description.
 
 | Adresse | Contenu |
 |---|---|
@@ -294,7 +294,21 @@ Le français est la langue principale : ses adresses ne changent pas (`/a-propos
 
 **Inscriptions aux événements** : elles sont communes à toutes les langues (les places restantes sont les mêmes en français et en anglais). L'e-mail de confirmation part dans la langue de la page où la personne s'est inscrite.
 
-**Contenu de démo traduit** : `seed.en.json` dans chaque module. On n'y met que les champs à traduire : les images, l'ordre, les prix non traduits, etc. reprennent la valeur française.
+**Champs communs à toutes les langues** : dans les `seed.json`, un champ avec `"translatable": false` (image, icône, ordre, prix, durée, dates, téléphone, liens…) ne se saisit qu'une fois : le modifier dans une langue le change dans toutes les autres. Dans l'admin, son libellé se termine par « commun à toutes les langues ». Seuls les textes sont à traduire.
+
+**Prix, durées, dates et nombres** : saisis une seule fois, ils s'écrivent automatiquement dans la langue de la page (`src/lib/format.ts`).
+
+| Saisie dans l'admin | Français | Anglais |
+|---|---|---|
+| Prix « À partir de » + 1500 | À partir de 1 500 € | From €1,500 |
+| Prix « Gratuit » / « Sur devis » | Gratuit / Sur devis | Free / On quotation |
+| Durée 4, maximum 6, semaines | 4 à 6 semaines | 4 to 6 weeks |
+| Durée 1,5 heures | 1 h 30 | 1 h 30 min |
+| Chiffre clé « 4,9 » | 4,9 | 4.9 |
+
+**Fiche supprimée ou dépubliée en français** : elle disparaît aussi des autres langues. Une fiche créée directement en anglais (sans version française) n'apparaît que sur le site anglais.
+
+**Contenu de démo traduit** : `seed.en.json` dans chaque module. On n'y met que les textes : les champs communs reprennent toujours la valeur française.
 
 ```json
 {

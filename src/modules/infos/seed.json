@@ -17,7 +17,8 @@
 				{
 					"slug": "nom_commercial",
 					"label": "Nom commercial",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "type_activite",
@@ -38,47 +39,56 @@
 							"Formation, cours, école"
 						]
 					},
-					"defaultValue": "Entreprise locale (général)"
+					"defaultValue": "Entreprise locale (général)",
+					"translatable": false
 				},
 				{
 					"slug": "logo",
 					"label": "Logo (affiché dans l'en-tête — PNG transparent ou SVG)",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "favicon",
 					"label": "Favicon (petite icône de l'onglet du navigateur — image carrée, 512 × 512 px)",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "telephone",
 					"label": "Téléphone (ex. 04 78 00 00 00)",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "email",
 					"label": "E-mail de contact",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "whatsapp",
 					"label": "Numéro WhatsApp au format international (ex. 33612345678, facultatif)",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "adresse",
 					"label": "Adresse (rue)",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "code_postal",
 					"label": "Code postal",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "ville",
 					"label": "Ville",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "zone_intervention",
@@ -143,42 +153,50 @@
 								"required": true
 							}
 						]
-					}
+					},
+					"translatable": false
 				},
 				{
 					"slug": "raison_sociale",
 					"label": "Raison sociale",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "forme_juridique",
 					"label": "Forme juridique (SARL, SAS, EI…)",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "capital",
 					"label": "Capital social (facultatif)",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "siret",
 					"label": "SIRET",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "rcs",
 					"label": "RCS / RM (facultatif)",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "tva",
 					"label": "N° TVA intracommunautaire (facultatif)",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "directeur_publication",
 					"label": "Directeur·rice de la publication",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "hebergeur",

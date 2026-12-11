@@ -24,18 +24,21 @@
 					"slug": "debut",
 					"label": "Début (date et heure)",
 					"type": "datetime",
-					"required": true
+					"required": true,
+					"translatable": false
 				},
 				{
 					"slug": "fin",
 					"label": "Fin (facultatif — même jour ou plusieurs jours)",
-					"type": "datetime"
+					"type": "datetime",
+					"translatable": false
 				},
 				{
 					"slug": "journee",
 					"label": "Toute la journée (n'affiche pas les heures)",
 					"type": "boolean",
-					"defaultValue": false
+					"defaultValue": false,
+					"translatable": false
 				},
 				{
 					"slug": "recurrence",
@@ -50,17 +53,20 @@
 							"Chaque mois, le même jour de la semaine (ex. le 2e samedi)"
 						]
 					},
-					"defaultValue": "Non"
+					"defaultValue": "Non",
+					"translatable": false
 				},
 				{
 					"slug": "recurrence_fin",
 					"label": "Se répète jusqu'au (vide = sur les 12 prochains mois)",
-					"type": "datetime"
+					"type": "datetime",
+					"translatable": false
 				},
 				{
 					"slug": "dates_exclues",
 					"label": "Dates à sauter (une par ligne, ex. 14/04/2027) — vacances, jours fériés…",
-					"type": "text"
+					"type": "text",
+					"translatable": false
 				},
 				{
 					"slug": "resume",
@@ -74,7 +80,8 @@
 				{
 					"slug": "image",
 					"label": "Image",
-					"type": "image"
+					"type": "image",
+					"translatable": false
 				},
 				{
 					"slug": "lieu",
@@ -84,46 +91,69 @@
 				{
 					"slug": "adresse",
 					"label": "Adresse du lieu — vide = adresse de l'entreprise",
-					"type": "string"
+					"type": "string",
+					"translatable": false
 				},
 				{
 					"slug": "en_ligne",
 					"label": "Événement en ligne (visio)",
 					"type": "boolean",
-					"defaultValue": false
+					"defaultValue": false,
+					"translatable": false
 				},
 				{
-					"slug": "prix",
-					"label": "Prix (ex. « Gratuit », « 25 € ») — vide = non affiché",
-					"type": "string"
+					"slug": "prix_type",
+					"label": "Prix",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Pas de prix affiché",
+							"Gratuit",
+							"Prix fixe",
+							"À partir de"
+						]
+					},
+					"defaultValue": "Pas de prix affiché",
+					"translatable": false
+				},
+				{
+					"slug": "prix_montant",
+					"label": "Montant en euros (ex. 25 ou 12,50)",
+					"type": "number",
+					"translatable": false
 				},
 				{
 					"slug": "inscription_site",
 					"label": "Inscription sur le site (gratuite : nom, e-mail, téléphone)",
 					"type": "boolean",
-					"defaultValue": false
+					"defaultValue": false,
+					"translatable": false
 				},
 				{
 					"slug": "places",
 					"label": "Nombre de places par date (vide = illimité) — au-delà, liste d'attente",
-					"type": "integer"
+					"type": "integer",
+					"translatable": false
 				},
 				{
 					"slug": "lien_inscription",
 					"label": "Lien d'inscription externe / billetterie (HelloAsso, Billetweb… — pour les événements payants)",
-					"type": "url"
+					"type": "url",
+					"translatable": false
 				},
 				{
 					"slug": "complet",
 					"label": "Complet (ferme les inscriptions sur toutes les dates)",
 					"type": "boolean",
-					"defaultValue": false
+					"defaultValue": false,
+					"translatable": false
 				},
 				{
 					"slug": "annule",
 					"label": "Annulé",
 					"type": "boolean",
-					"defaultValue": false
+					"defaultValue": false,
+					"translatable": false
 				},
 				{
 					"slug": "description",
@@ -232,7 +262,6 @@
 					"lieu": "",
 					"adresse": "",
 					"en_ligne": false,
-					"prix": "Gratuit",
 					"lien_inscription": "",
 					"complet": false,
 					"annule": false,
@@ -254,7 +283,8 @@
 					],
 					"recurrence": "Non",
 					"inscription_site": false,
-					"dates_exclues": ""
+					"dates_exclues": "",
+					"prix_type": "Gratuit"
 				}
 			},
 			{
@@ -277,7 +307,6 @@
 					"lieu": "[Nom du lieu]",
 					"adresse": "[Adresse du lieu]",
 					"en_ligne": false,
-					"prix": "Gratuit",
 					"lien_inscription": "",
 					"complet": false,
 					"annule": false,
@@ -301,7 +330,8 @@
 					"recurrence_fin": "2027-12-31T12:00:00.000Z",
 					"dates_exclues": "14/08/2027",
 					"inscription_site": true,
-					"places": 8
+					"places": 8,
+					"prix_type": "Gratuit"
 				}
 			},
 			{
@@ -324,7 +354,6 @@
 					"lieu": "[Parc des expositions]",
 					"adresse": "[Adresse du salon]",
 					"en_ligne": false,
-					"prix": "",
 					"lien_inscription": "",
 					"complet": false,
 					"annule": false,

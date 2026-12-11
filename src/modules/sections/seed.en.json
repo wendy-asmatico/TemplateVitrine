@@ -32,24 +32,19 @@
 			"service-1": {
 				"data": {
 					"title": "Interior fittings",
-					"description": "Bespoke wardrobes, cupboards, bookcases and storage.",
-					"prix": "From €1,500",
-					"duree": "4 to 6 weeks"
+					"description": "Bespoke wardrobes, cupboards, bookcases and storage."
 				}
 			},
 			"service-2": {
 				"data": {
 					"title": "Kitchens",
-					"description": "Design and making of kitchens in solid or veneered wood.",
-					"prix": "On quotation"
+					"description": "Design and making of kitchens in solid or veneered wood."
 				}
 			},
 			"service-3": {
 				"data": {
 					"title": "Staircases",
-					"description": "Straight, quarter-turn or floating staircases, tailored to your space.",
-					"prix": "From €3,000",
-					"duree": "2 to 3 weeks"
+					"description": "Straight, quarter-turn or floating staircases, tailored to your space."
 				}
 			},
 			"service-4": {
@@ -85,8 +80,7 @@
 			},
 			"chiffre-3": {
 				"data": {
-					"title": "average Google rating",
-					"valeur": "4.9"
+					"title": "average Google rating"
 				}
 			},
 			"chiffre-4": {
@@ -105,7 +99,6 @@
 			},
 			"temoignage-2": {
 				"data": {
-					"title": "Thomas and Julie",
 					"citation": "Our kitchen is exactly as we imagined it. Thank you!",
 					"detail": "Oak kitchen"
 				}
