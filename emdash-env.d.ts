@@ -99,12 +99,17 @@ export interface Evenement {
   debut: string;
   fin?: string;
   journee?: boolean;
+  recurrence?: "Non" | "Chaque semaine" | "Toutes les 2 semaines" | "Chaque mois, à la même date (ex. le 15)" | "Chaque mois, le même jour de la semaine (ex. le 2e samedi)";
+  recurrence_fin?: string;
+  dates_exclues?: string;
   resume?: string;
   image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   lieu?: string;
   adresse?: string;
   en_ligne?: boolean;
   prix?: string;
+  inscription_site?: boolean;
+  places?: number;
   lien_inscription?: string;
   complet?: boolean;
   annule?: boolean;
@@ -285,6 +290,7 @@ export interface Service {
   status: string;
   title: string;
   description?: string;
+  categorie?: string;
   prix?: string;
   duree?: string;
   icone?: "Aucune" | "Main (massage, soin)" | "Main et cœur" | "Cœur" | "Étincelles" | "Fleur" | "Feuille" | "Pousse" | "Goutte" | "Flamme" | "Soleil" | "Lune" | "Sourire" | "Bain" | "Lit" | "Ciseaux" | "Pinceau" | "Palette" | "Diamant" | "Couronne" | "Marteau" | "Clé à molette" | "Règle" | "Maison" | "Canapé" | "Porte" | "Clé" | "Éclair (électricité)" | "Arbres" | "Camion" | "Colis" | "Couverts" | "Toque" | "Café" | "Verre de vin" | "Gâteau" | "Cadeau" | "Boutique" | "Sac" | "Vêtement" | "Voiture" | "Vélo" | "Haltère" | "Personne" | "Groupe" | "Poignée de main" | "Bébé" | "Patte (animaux)" | "Stéthoscope" | "Bouclier (sécurité)" | "Diplôme" | "Livre" | "Ampoule (idée)" | "Ordinateur" | "Graphique" | "Mallette" | "Appareil photo" | "Musique" | "Calendrier" | "Horloge" | "Téléphone" | "Message" | "Globe" | "Lieu" | "Coche" | "Récompense" | "Étoile";
