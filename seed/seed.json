@@ -1074,6 +1074,31 @@
 					"defaultValue": false
 				},
 				{
+					"slug": "recurrence",
+					"label": "Se répète",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Non",
+							"Chaque semaine",
+							"Toutes les 2 semaines",
+							"Chaque mois, à la même date (ex. le 15)",
+							"Chaque mois, le même jour de la semaine (ex. le 2e samedi)"
+						]
+					},
+					"defaultValue": "Non"
+				},
+				{
+					"slug": "recurrence_fin",
+					"label": "Se répète jusqu'au (vide = sur les 12 prochains mois)",
+					"type": "datetime"
+				},
+				{
+					"slug": "dates_exclues",
+					"label": "Dates à sauter (une par ligne, ex. 14/04/2027) — vacances, jours fériés…",
+					"type": "text"
+				},
+				{
 					"slug": "resume",
 					"label": "Résumé (1 à 2 phrases, affiché dans la liste et sur Google)",
 					"type": "text",
@@ -1109,13 +1134,24 @@
 					"type": "string"
 				},
 				{
+					"slug": "inscription_site",
+					"label": "Inscription sur le site (gratuite : nom, e-mail, téléphone)",
+					"type": "boolean",
+					"defaultValue": false
+				},
+				{
+					"slug": "places",
+					"label": "Nombre de places par date (vide = illimité) — au-delà, liste d'attente",
+					"type": "integer"
+				},
+				{
 					"slug": "lien_inscription",
-					"label": "Lien d'inscription / billetterie (facultatif)",
+					"label": "Lien d'inscription externe / billetterie (HelloAsso, Billetweb… — pour les événements payants)",
 					"type": "url"
 				},
 				{
 					"slug": "complet",
-					"label": "Complet",
+					"label": "Complet (ferme les inscriptions sur toutes les dates)",
 					"type": "boolean",
 					"defaultValue": false
 				},
@@ -1130,6 +1166,69 @@
 					"label": "Description complète (tapez « / » pour insérer une image, une vidéo ou des boutons)",
 					"type": "portableText",
 					"searchable": true
+				}
+			]
+		},
+		{
+			"slug": "inscriptions",
+			"label": "Inscriptions",
+			"labelSingular": "Inscription",
+			"supports": [],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Inscription (nom · événement · date)",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "nom",
+					"label": "Nom",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "email",
+					"label": "E-mail",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "telephone",
+					"label": "Téléphone",
+					"type": "string"
+				},
+				{
+					"slug": "personnes",
+					"label": "Nombre de personnes",
+					"type": "integer",
+					"defaultValue": 1
+				},
+				{
+					"slug": "statut",
+					"label": "Statut",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Inscrit",
+							"Liste d'attente",
+							"Annulé"
+						]
+					},
+					"defaultValue": "Inscrit"
+				},
+				{
+					"slug": "evenement",
+					"label": "Événement (identifiant — ne pas modifier)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "date_evenement",
+					"label": "Date de l'événement (AAAA-MM-JJ — ne pas modifier)",
+					"type": "string",
+					"required": true
 				}
 			]
 		}
@@ -2481,7 +2580,10 @@
 								}
 							]
 						}
-					]
+					],
+					"recurrence": "Non",
+					"inscription_site": false,
+					"dates_exclues": ""
 				}
 			},
 			{
@@ -2489,11 +2591,11 @@
 				"slug": "atelier-initiation",
 				"status": "published",
 				"data": {
-					"title": "[Atelier d'initiation]",
-					"debut": "2027-05-22T13:30:00.000Z",
-					"fin": "2027-05-22T16:30:00.000Z",
+					"title": "[Atelier mensuel d'initiation]",
+					"debut": "2027-01-09T13:00:00.000Z",
+					"fin": "2027-01-09T16:00:00.000Z",
 					"journee": false,
-					"resume": "[Résumé : un après-midi pour apprendre les bases, en petit groupe.]",
+					"resume": "[Exemple d'atelier qui revient tous les mois, avec inscription sur le site et 8 places par date.]",
 					"image": {
 						"$media": {
 							"file": "media/agenda/evenement-2.jpg",
@@ -2504,8 +2606,8 @@
 					"lieu": "[Nom du lieu]",
 					"adresse": "[Adresse du lieu]",
 					"en_ligne": false,
-					"prix": "[45 €]",
-					"lien_inscription": "https://example.com/inscription",
+					"prix": "Gratuit",
+					"lien_inscription": "",
 					"complet": false,
 					"annule": false,
 					"description": [
@@ -2523,7 +2625,12 @@
 								}
 							]
 						}
-					]
+					],
+					"recurrence": "Chaque mois, le même jour de la semaine (ex. le 2e samedi)",
+					"recurrence_fin": "2027-12-31T12:00:00.000Z",
+					"dates_exclues": "14/08/2027",
+					"inscription_site": true,
+					"places": 8
 				}
 			},
 			{
@@ -2565,7 +2672,10 @@
 								}
 							]
 						}
-					]
+					],
+					"recurrence": "Non",
+					"dates_exclues": "",
+					"inscription_site": false
 				}
 			}
 		],
